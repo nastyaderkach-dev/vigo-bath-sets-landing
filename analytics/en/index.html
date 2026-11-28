@@ -184,6 +184,80 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 })();
 </script>
 <style>body:not(.vg-show-method) #top > p.vg-note,body:not(.vg-show-method) #media > p.vg-note,body:not(.vg-show-method) #recs > p.vg-note,body:not(.vg-show-method) #products > p.vg-note:first-child{display:block!important;font-size:14px}#attribution td{min-width:200px;max-width:42ch;white-space:normal}</style>
+<style>
+.vg-zone{display:flex;flex-direction:column;gap:20px;scroll-margin-top:84px}
+.vg-part{display:flex;align-items:center;gap:14px;padding:6px 2px 0}
+.vg-part-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--color-fg);color:var(--color-panel);font-weight:700;font-size:15px}
+.vg-part-t{margin:0;font-size:19px;font-weight:700;letter-spacing:.01em}
+.vg-part-s{margin:2px 0 0;font-size:13px;color:var(--color-fg-muted)}
+.vg-zone-ads{background:rgba(76,111,255,.06);border:1px solid rgba(76,111,255,.22);border-radius:18px;padding:18px}
+.vg-zone-ads .vg-part-n{background:var(--vg-accent);color:#fff}
+.vg-zone-ref .vg-part-n{background:var(--color-fg-muted)}
+.vg-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:14px 0 4px}
+.vg-nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--color-border-line);border-radius:12px;background:var(--color-panel);text-decoration:none;color:var(--color-fg);box-shadow:var(--vg-shadow)}
+.vg-nav a:hover{border-color:var(--vg-accent)}
+.vg-nav a b{display:block;font-size:15px}
+.vg-nav a small{display:block;font-size:12px;color:var(--color-fg-muted);margin-top:2px}
+.vg-nav .vg-nav-ads{background:rgba(76,111,255,.06);border-color:rgba(76,111,255,.3)}
+.vg-nav .vg-nav-ads .vg-part-n{background:var(--vg-accent);color:#fff}
+.vg-weeks{margin-top:14px}
+.vg-weeks-t{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vg-week{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:14px 16px;box-shadow:var(--vg-shadow)}
+.vg-week[hidden]{display:none}
+.vg-week-best{border-color:var(--vg-good);box-shadow:inset 0 3px 0 var(--vg-good),var(--vg-shadow)}
+.vg-week-h{margin:0 0 8px;font-size:17px;font-weight:700}
+.vg-week ul{margin:0;padding-left:1.1em;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px 28px;font-size:13px;line-height:1.5}
+.vg-weeks-n{margin:8px 0 0;font-size:12px;color:var(--color-fg-muted)}
+.vg-dec{margin-top:10px}
+.vg-dec ol{margin:6px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5}
+details.vg-ins-fold{padding:0}
+details.vg-ins-fold>summary{cursor:pointer;list-style:none;padding:9px 14px;display:flex;align-items:center;gap:8px}
+details.vg-ins-fold>summary::-webkit-details-marker{display:none}
+details.vg-ins-fold>summary::before{content:'▸';color:var(--vg-accent);transition:transform .15s;display:inline-block}
+details.vg-ins-fold[open]>summary::before{transform:rotate(90deg)}
+details.vg-ins-fold>summary .vg-ins-hint::after{content:'· show';font-weight:400;font-size:12px;color:var(--color-fg-muted)}
+details.vg-ins-fold[open]>summary .vg-ins-hint::after{content:'· hide'}
+details.vg-ins-fold>ul.vg-ins{margin:0;padding:0 14px 10px 2.2em}
+.vg-attr th,.vg-attr td{text-align:left!important;white-space:normal;vertical-align:top;line-height:1.45}
+.vg-attr .vg-pill.tone-none{background:var(--color-bg-subtle,rgba(127,127,127,.12));color:var(--color-fg)}
+.vg-attr td:first-child{font-weight:700;min-width:150px}
+.vg-attr td:nth-child(2){min-width:260px;max-width:340px}
+.vg-attr td:nth-child(n+3){min-width:150px}
+.vg-attr .vg-sub,.vg-jr .vg-sub{display:block;font-size:12px;color:var(--color-fg-muted);margin-top:3px}
+.vg-attr .vg-off{color:var(--color-fg-muted)}
+.vg-facts td:nth-child(2){min-width:90px!important;max-width:none!important}
+.vg-facts td:first-child{min-width:170px}
+.vg-facts .vg-subch{padding-left:14px;color:var(--color-fg-muted);font-weight:600}
+#weekly tr.vg-grp-ch td{background:rgba(76,111,255,.14)!important;color:var(--vg-accent);border-top:2px solid var(--vg-accent)}
+#weekly tr.vg-ch-row td{background:rgba(76,111,255,.045)!important}
+#weekly tr.vg-ch-row td:first-child{box-shadow:inset 3px 0 0 rgba(76,111,255,.5)}
+#weekly tr.vg-grp-ch .vg-grp-note{font-weight:400;color:var(--color-fg-muted);margin-left:6px}
+#weekly tr.vg-ch-tot td{border-top:1px solid rgba(76,111,255,.35)}
+.vg-money{display:block;font-weight:400;font-size:11px;color:var(--color-fg-muted);margin-top:1px}
+.vg-rowdesc{display:block;font-weight:400;font-size:12px;line-height:1.4;color:var(--color-fg-muted);margin-top:2px;max-width:46ch;white-space:normal}
+.vg-jr{display:flex;flex-direction:column;gap:14px}
+.vg-jr-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.vg-jr-k div{border:1px solid var(--color-border-line);border-radius:10px;padding:10px 12px}
+.vg-jr-k b{display:block;font-size:22px;line-height:1.2}
+.vg-jr-k span{font-size:12px;color:var(--color-fg-muted);line-height:1.35;display:block;margin-top:2px}
+.vg-jr table td,.vg-jr table th{text-align:left!important;vertical-align:middle;white-space:normal}
+.vg-jr td:first-child{font-weight:700;min-width:170px}
+.vg-jr td:last-child{min-width:260px}
+.vg-role{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.vg-role.op{background:rgba(31,157,99,.14);color:var(--vg-good)}
+.vg-role.cl{background:rgba(76,111,255,.14);color:var(--vg-accent)}
+.vg-role.bo{background:rgba(127,127,127,.14);color:var(--color-fg)}
+.vg-role.ic{background:rgba(229,72,77,.12);color:var(--vg-bad)}
+.vg-bars{display:flex;flex-direction:column;gap:3px;min-width:150px}
+.vg-bars i{display:block;height:7px;border-radius:4px}
+.vg-bars i.f{background:var(--vg-good)}.vg-bars i.l{background:var(--vg-accent)}
+.vg-jr-p{display:flex;flex-wrap:wrap;gap:8px}
+.vg-jr-p span{border:1px solid var(--color-border-line);border-radius:999px;padding:4px 10px;font-size:12px}
+.vg-small{font-size:12px!important;color:var(--color-fg-muted)}
+.vg-kpi-term{display:block;font-size:11px;font-weight:400;color:var(--color-fg-muted);margin-top:1px;line-height:1.3}
+.vg-kpi-profit{background:rgba(31,157,99,.06)}
+@media (min-width:900px){#kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
 </head>
 <body>
 <main class="vg-page">
@@ -192,13 +266,66 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 
 <header class="vg-head" id="top">
 <h1 class="vg-title" data-read lang="en">VIGO · marketing and sales</h1>
-<p class="vg-period">Status as of November 25, 2026 · data for August 1 — November 22 · November by week, as in Netpeak’s reports: Nov 2–8, 9–15 and 16–22 (Nov 1 counted in October)</p>
-<p class="vg-summary" id="lede" data-read lang="en">Primary source of D2C sales data — Shopify: for August 1 — November 22, D2C Net Sales were <b data-draw="num" data-source="months" data-where="month=all" data-field="net" data-fmt="k">—</b> on <b data-draw="num" data-source="months" data-where="month=all" data-field="orders" data-fmt="int">—</b> orders. <b>The money in brief:</b> before ads VIGO keeps 25% of sales (up to ~30% if shipping is charged per shipment), so ads pay back only at a 4.0× ROAS or higher (Google ≈4.1×), while actual ad ROAS is 2.27×. Shipping eats the most margin — 34% of sales. Details in <a href="#unit">“Margin and unit economics”</a>.</p>
-<details class="vg-more vg-top-more"><summary>How to read these numbers: attribution, scope, data status</summary><div class="vg-more-body">
-<p>Channels use our Shopify + GA4 reconciliation rules described below. Note: a channel shows where the buyer came from before purchasing, but it does not prove the order would not have happened without that channel — some people would have bought anyway (for example, those already searching for VIGO by brand). So “orders from ads” are not the pure sales lift from ads.</p>
-<p id="scope">Scope: D2C only. Seven Shopify B2B orders are excluded; the B2B funnel is analyzed separately.</p>
-<p>Channel figures use our Shopify + GA4 reconciliation, not native Shopify LND. Returns are still being reconciled; ROAS and modeled profit are provisional. Nov 16–22 data is preliminary: ad conversions and returns are still coming in. The November weeks have no Meta add-to-carts and checkouts, no click/view split of Meta purchases and no Microsoft account conversions. See <a href="#attribution">rules and formulas</a>.</p>
-</div></details></header>
+<p class="vg-period">Status as of November 25, 2026 · data for August 1 — November 22; Black Friday week (Nov 23–29) comes in the next update · November by week: Nov 2–8, 9–15 and 16–22 (Nov 1 counted in October)</p>
+<nav class="vg-nav" aria-label="Dashboard sections">
+<a href="#part-biz"><span class="vg-part-n">1</span><span><b>Business</b><small>sales, margin and customers</small></span></a>
+<a href="#part-ads" class="vg-nav-ads"><span class="vg-part-n">2</span><span><b>Ads and channels</b><small>attribution, payback, Google, Meta, Microsoft</small></span></a>
+<a href="#part-site"><span class="vg-part-n">3</span><span><b>Site, products and discounts</b><small>conversion, funnel, categories, returns, codes</small></span></a>
+</nav>
+<section class="vg-weeks" aria-label="Takeaways for the selected period" data-draw="periodConcl">
+<h2 class="vg-weeks-t">Takeaways · <span data-draw="selName">—</span></h2>
+<article class="vg-week" data-period="all"><p class="vg-week-h">Ads don’t pay back yet; Direct and search carry sales</p><ul>
+<li><b>Money:</b> sales $343.6K; before ads VIGO keeps 25% of sales, after all marketing — 17%. Shipping eats the most margin — 34% of sales.</li>
+<li><b>Ads:</b> every $1 of ads brings $2.27 of sales, while ads need $4 to pay back at a 25% margin (2.27× ROAS vs 4.0×, Sep 2 — Nov 22). Ads on the VIGO brand name come closest (3.65×). A new customer from ads costs $251, while their first order earns ≈$135.</li>
+<li><b>Where sales come from:</b> Direct and search — 61% of order value, paid channels per the reconciliation — 11%.</li>
+<li><b>Weak spots:</b> 52% of shower-enclosure sales were cancelled or returned; on mobile 1.8% of sessions add to cart vs 3.6% on desktop.</li>
+</ul></article>
+<article class="vg-week" data-period="2026-08" hidden><p class="vg-week-h">The most expensive ads — the least left over</p><ul>
+<li><b>Sales:</b> $90.7K, 7.7 orders a day, 0.78 purchases per 100 sessions.</li>
+<li><b>Marketing — $11.2K, 10% of sales</b>, the most in the period (Google — $9.4K, mostly campaigns set up before Netpeak). After ads 13% of sales was left — the lowest.</li>
+<li><b>No reconciled channels for August:</b> GA4 was not collecting data yet. Half of order value is Direct.</li>
+<li><b>Losses:</b> 10% of orders were cancelled before shipping; orders under $100 lose money on average (−$3 per order).</li>
+</ul></article>
+<article class="vg-week" data-period="2026-09" hidden><p class="vg-week-h">Little advertising — the best margin</p><ul>
+<li><b>Sales:</b> $93.2K, 7.3 orders a day; AOV $523 — the highest of the period.</li>
+<li><b>Ad spend was a third of August’s</b> ($3.9K, 3% of sales), yet new customers fell only 12% (175 vs 200). After ads 23% of sales was left — the best month.</li>
+<li><b>Ads:</b> Google — 5.3× reconciled (8 orders on $1.4K spend), Microsoft — 2.5×, Meta — 2 orders, 0.7×. Customer from ads — $236.</li>
+<li><b>Google’s September account data is unreliable:</b> purchases were not recorded Sep 2–27, so the account cannot be compared with the reconciliation.</li>
+</ul></article>
+<article class="vg-week" data-period="2026-10" hidden><p class="vg-week-h">The weakest month, Google got more expensive</p><ul>
+<li><b>Sales:</b> $89.7K, 6.9 orders a day — the fewest among months; 0.64 purchases per 100 sessions.</li>
+<li><b>Google spend quadrupled ($5.3K) while ROAS fell to 2.4×:</b> PMax and Shopping — 1.9×, Brand Search — 3.6×. Meta — 1 order on $1.7K spend (0.2×), Microsoft — 2.2×.</li>
+<li><b>Customer from ads — $268</b> (31 new customers) vs a ≈$118 first-order margin.</li>
+<li><b>17% of sales was left after ads;</b> fewer cancellations before shipping — 6%.</li>
+</ul></article>
+<article class="vg-week" data-period="2026-11a" hidden><p class="vg-week-h">A weak start to November</p><ul>
+<li><b>Fewest orders:</b> 6.0 a day vs a 7.5 average and 0.51 purchases per 100 sessions — the low for all periods. Sessions held up (~990 a day), but only 2.2% of sessions added to cart and 63% of carts reached checkout.</li>
+<li><b>Money was fine:</b> sales $20.7K, margin before ads 27%, $3.9K left after ads (19% of sales).</li>
+<li><b>Ads:</b> Google — 2.3× vs a 4.0× break-even, Brand Search spent $369 with no orders; Meta — no orders from clicks; Microsoft — 2 orders, 3.5×. Customer from ads — $224.</li>
+<li><b>Glass takes longer:</b> 29% of door and enclosure buyers thought it over for more than 7 days.</li>
+</ul></article>
+<article class="vg-week" data-period="2026-11b" hidden><p class="vg-week-h">More sales, thinner margin</p><ul>
+<li><b>Sales grew:</b> 7.9 orders a day, $25.5K, 0.66 purchases per 100 sessions.</li>
+<li><b>Margin before ads fell to 18%:</b> 8 free orders (100% codes) cost VIGO $1.8K, without them it would be ≈25%. A discount code was used in 49% of orders, the most in the period.</li>
+<li><b>Ads:</b> Google — 3.0×, but held up by brand (6.9×), while PMax and Shopping fell to 1.4×. Microsoft — 1 order (5.3×), Meta — 0. Customer from ads — $370, the most expensive in November.</li>
+<li><b>16% of orders have no visit data</b> — where those buyers came from is unknown.</li>
+</ul></article>
+<article class="vg-week vg-week-best" data-period="2026-11c" hidden><p class="vg-week-h">The best week of the period</p><ul>
+<li><b>Record orders and conversion:</b> 10.4 orders a day, $29.7K of sales, 0.89 purchases per 100 sessions. Growth came from conversion, not traffic: 3.1% of sessions added to cart, 45% of checkouts were completed, and mobile conversion almost doubled (0.40% → 0.72%).</li>
+<li><b>Money:</b> margin before ads 27%, $5.9K left after ads (20% of sales). AOV fell to $414 as panel sales grew (17% of the week’s sales).</li>
+<li><b>Ads:</b> Google — 3.0×, PMax and Shopping — 3.6×, closest to break-even. Customer from ads — $190, the cheapest of the period, but still above the first-order margin (≈$119). Meta — November’s first order from an ad click ($882), Microsoft — no orders.</li>
+<li><b>Preliminary numbers:</b> returns and cancellations on November orders are still to come.</li>
+</ul></article>
+<details class="vg-more vg-dec"><summary>What to decide in December: 5 business decisions</summary><div class="vg-more-body"><ol>
+<li><b>Ads — only what pays back.</b> PMax payback target of at least 460–500% (now 300–400% — below break-even), brand as a negative keyword in PMax. Meta — boosts and retargeting on a small budget, with no sales expectations.</li>
+<li><b>Glass shipping eats the margin.</b> Answer whether the $300 rate is per unit or per shipment (it decides 25% vs 30% margin), and choose: a freight surcharge or a price floor for doors and screens.</li>
+<li><b>Shower enclosures: 52% of sales cancelled or returned.</b> Investigate the reasons and stop advertising enclosures where delivery doesn’t pay.</li>
+<li><b>Discounts — per the December Sale plan, with no leaks.</b> DECEMBER5 and LASTCALL10 from December 3, other codes paused for the sale; CJ rates of 3–6% for coupon sites — they never brought a buyer in first.</li>
+<li><b>Mobile.</b> On mobile, sessions add to cart half as often as on desktop (1.8% vs 3.6%): check the product page and cart on mobile before the sale starts.</li>
+</ol></div></details>
+<p class="vg-weeks-n">Takeaways change with the period in the “Period” bar. Details for every number are in the sections below.</p>
+</section>
+</header>
 
 <nav class="vg-bar" id="month-bar" aria-label="Select month">
 <p class="vg-bar-label">Period:</p>
@@ -215,26 +342,27 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 </nav>
 <section id="kpis-sec" style="display:flex;flex-direction:column;gap:8px">
 <div class="vg-kpis" id="kpis">
-<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">D2C Net Sales, Shopify</p><p class="vg-kpi-val" data-draw="kpi" data-k="net" data-fmt="k">—</p><p class="vg-delta" data-draw="kdelta" data-k="net" data-mode="day" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">D2C orders</p><p class="vg-kpi-val" data-draw="kpi" data-k="orders" data-fmt="int">—</p><p class="vg-delta" data-draw="kdelta" data-k="orders" data-mode="day" data-good="up">—</p></div></div>
+<div class="vg-kpi vg-kpi-profit"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Left after all costs and ads<span class="vg-kpi-term">before salaries, warehouse and agency</span></p><p class="vg-kpi-val" data-draw="afterAds">—</p><p class="vg-delta" data-draw="afterAdsPct">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Website sales after discounts and refunds<span class="vg-kpi-term">Net Sales, Shopify</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="net" data-fmt="k">—</p><p class="vg-delta" data-draw="kdelta" data-k="net" data-mode="day" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Website orders<span class="vg-kpi-term">excluding B2B</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="orders" data-fmt="int">—</p><p class="vg-delta" data-draw="kdelta" data-k="orders" data-mode="day" data-good="up">—</p></div></div>
 <div class="vg-kpi"><span class="vg-kpi-ic t-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Average order value before returns</p><p class="vg-kpi-val" data-draw="kpi" data-k="aov" data-fmt="money">—</p><p class="vg-delta" data-draw="kdelta" data-k="aov" data-mode="rel" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Returns in period ÷ gross sales in period</p><p class="vg-kpi-val" data-draw="kpi" data-k="return_rate" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="return_rate" data-mode="pp" data-good="down">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Returns and cancellations, % of sales<span class="vg-kpi-term">refunds in period ÷ gross sales</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="return_rate" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="return_rate" data-mode="pp" data-good="down">—</p></div></div>
 <div class="vg-kpi"><span class="vg-kpi-ic t-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Ad spend: Google, Meta, Microsoft</p><p class="vg-kpi-val" data-draw="kpi" data-k="spend" data-fmt="k">—</p><p class="vg-delta" data-draw="kdelta" data-k="spend" data-mode="day" data-good="none">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">MER: Net Sales ÷ ad spend</p><p class="vg-kpi-val" data-draw="kpi" data-k="mer" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="mer" data-mode="rel" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Shopify + GA4 reconciliation ROAS</p><p class="vg-kpi-val" data-draw="kpi" data-k="roas" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="roas" data-mode="rel" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">ROMI at 25% margin</p><p class="vg-kpi-val" data-draw="kpi" data-k="romi" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="romi" data-mode="pp" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">All sales per $1 of ads<span class="vg-kpi-term">MER</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="mer" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="mer" data-mode="rel" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Sales from ads per $1 of ads<span class="vg-kpi-term">reconciled ROAS; pays back from 4.0×</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="roas" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="roas" data-mode="rel" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">What ads earned or lost<span class="vg-kpi-term">ROMI at a 25% margin: −43% = $0.43 lost per $1</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="romi" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="romi" data-mode="pp" data-good="up">—</p></div></div>
 </div>
 <p class="vg-note">Showing: <b data-draw="selName">—</b>. Daily comparisons use the previous interval. ROAS = reconciled order value / channel spend; MER uses only Google, Meta and Microsoft spend. ROMI uses the actual 25% contribution margin before ads; break-even is a 4.0× ROAS. Returns and source discrepancies remain open. <a href="#attribution">Full definitions and scope</a>.</p>
 </section>
 
+<div class="vg-zone" id="part-biz"><div class="vg-part"><span class="vg-part-n">1</span><div><p class="vg-part-t">Business: sales, margin and customers</p><p class="vg-part-s">Shopify: how much we sold, what was left after costs and what a customer costs</p></div></div>
 <section class="vg-card" id="weekly">
-<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">#</i><h2 class="vg-card-title">Unified report metrics · weekly, in line with Netpeak</h2></div><span class="vg-note">Aug 1 — Nov 22 · D2C excl. B2B · all periods</span></div>
-<p class="vg-note">The metrics agreed for the unified report, with definitions and scope as in Terry’s report: orders and sales per day, AOV, share of sales kept, marketing, completed checkouts per 100 sessions, glass, new customers, discount codes, touches, time to purchase. Sources — Shopify (orders, sessions, customer journey); spend — Google, Meta and Microsoft accounts plus CJ commissions.</p>
-<div class="vg-insight"><b>Key points</b><ul class="vg-ins"><li><b>Nov 16–22 was the best week:</b> 10.4 orders a day vs a 7.5 average, and 0.89 purchases per 100 sessions vs 0.68.</li><li><b>Growth came from conversion, not traffic:</b> sessions are still about 1,000 a day, but 3.1% of sessions add to cart (2.5% on average) and 45% complete checkout (38% on average).</li><li><b>Direct and search bring the sales</b> — 71% of order value on Nov 16–22. Google Ads — 16% at a 3.0× ROAS (break-even 4.0×), Meta — 1 order, Microsoft — none.</li></ul></div><style>#weekly tr[hidden]{display:none!important}#weekly tr.vg-grp td{background:var(--color-bg-subtle,rgba(127,127,127,.08));font-weight:700;font-size:12px;padding-top:10px}#weekly tr.vg-fold{cursor:pointer}#weekly tr.vg-fold:hover td{color:var(--vg-accent)}#weekly .vg-fold-hint{font-weight:400;opacity:.7}#weekly tr.vg-fold[aria-expanded="true"] .vg-fold-ic{display:inline-block;transform:rotate(90deg)}</style><div class="vg-tablewrap"><table class="vg-table"><thead><tr><th>Metric</th><th>Aug</th><th>Sep</th><th>Oct*</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>All period</th></tr></thead><tbody><tr class="vg-grp"><td colspan="8">Main metrics</td></tr><tr><td><b>Paying orders per day</b></td><td><b>7.7</b></td><td><b>7.3</b></td><td><b>6.9</b></td><td><b>6.0</b></td><td><b>7.9</b></td><td><b>10.4</b></td><td><b>7.5</b></td></tr><tr><td><b>Sales after discounts per day (before cancellations and refunds)</b></td><td><b>$3,583</b></td><td><b>$3,798</b></td><td><b>$3,295</b></td><td><b>$3,067</b></td><td><b>$3,880</b></td><td><b>$4,313</b></td><td><b>$3,590</b></td></tr><tr><td>AOV before returns</td><td>$463</td><td>$523</td><td>$477</td><td>$511</td><td>$494</td><td>$414</td><td>$482</td></tr><tr><td><b>Completed checkouts per 100 human sessions (excl. China)</b></td><td><b>0.78</b></td><td><b>0.62</b></td><td><b>0.64</b></td><td><b>0.51</b></td><td><b>0.66</b></td><td><b>0.89</b></td><td><b>0.68</b></td></tr><tr><td><b>Marketing cost, % of sales after discounts</b></td><td><b>10.1%</b></td><td><b>3.4%</b></td><td><b>8.1%</b></td><td><b>8.3%</b></td><td><b>6.8%</b></td><td><b>6.9%</b></td><td><b>7.2%</b></td></tr><tr class="vg-grp"><td colspan="8">Channels: share of order value</td></tr><tr><td><b>Direct</b></td><td><b>50%</b></td><td><b>41%</b></td><td><b>38%</b></td><td><b>28%</b></td><td><b>33%</b></td><td><b>36%</b></td><td><b>41%</b></td></tr><tr><td><b>Search and Google Shopping without ad tags*</b></td><td><b>30%</b></td><td><b>21%</b></td><td><b>25%</b></td><td><b>28%</b></td><td><b>16%</b></td><td><b>35%</b></td><td><b>26%</b></td></tr><tr><td><b>Google Ads</b></td><td><b>0%</b></td><td><b>7%</b></td><td><b>13%</b></td><td><b>14%</b></td><td><b>16%</b></td><td><b>16%</b></td><td><b>9%</b></td></tr><tr><td>Microsoft Ads</td><td>0%</td><td>3%</td><td>3%</td><td>3%</td><td>3%</td><td>0%</td><td>2%</td></tr><tr><td>Meta Ads</td><td>0%</td><td>1%</td><td>0%</td><td>0%</td><td>0%</td><td>3%</td><td>1%</td></tr><tr><td>No visit data</td><td>14%</td><td>14%</td><td>9%</td><td>7%</td><td>16%</td><td>9%</td><td>12%</td></tr><tr><td>Other: coupons, Shop, AI assistants, email, social</td><td>7%</td><td>12%</td><td>12%</td><td>19%</td><td>16%</td><td>1%</td><td>11%</td></tr><tr class="vg-grp"><td colspan="8">Ads by channel</td></tr><tr><td>Google Ads: spend · ROAS</td><td>$9,387 · —</td><td>$1,369 · 5.3×</td><td>$5,257 · 2.4×</td><td>$1,305 · 2.3×</td><td>$1,350 · 3.0×</td><td>$1,568 · 3.0×</td><td>$20,236 · 2.9×</td></tr><tr><td>Meta Ads: spend · ROAS</td><td>$757 · —</td><td>$1,267 · 0.7×</td><td>$1,719 · 0.2×</td><td>$288 · 0×</td><td>$357 · 0×</td><td>$381 · 2.3×</td><td>$4,769 · 0.5×</td></tr><tr><td>Microsoft Ads: spend · ROAS</td><td>$679 · —</td><td>$1,144 · 2.5×</td><td>$1,345 · 2.1×</td><td>$195 · 3.5×</td><td>$143 · 5.3×</td><td>$145 · 0×</td><td>$3,651 · 2.4×</td></tr><tr class="vg-grp vg-fold" data-fold="fun" tabindex="0" role="button" aria-expanded="false"><td colspan="8"><span class="vg-fold-ic">▸</span> Site funnel: sessions → cart → checkout → purchase <span class="vg-fold-hint">· show</span></td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td><b>Sessions per day (humans, excl. China)</b></td><td><b>826</b></td><td><b>976</b></td><td><b>961</b></td><td><b>990</b></td><td><b>1,035</b></td><td><b>1,022</b></td><td><b>938</b></td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td>Added to cart, % of sessions</td><td>3.0%</td><td>2.2%</td><td>2.4%</td><td>2.2%</td><td>2.5%</td><td>3.1%</td><td>2.5%</td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td>Reached checkout, % of carts</td><td>72%</td><td>78%</td><td>69%</td><td>63%</td><td>68%</td><td>64%</td><td>71%</td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td>Completed checkout, % of started</td><td>36%</td><td>36%</td><td>38%</td><td>35%</td><td>39%</td><td>45%</td><td>38%</td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td><b>Purchases per 100 sessions</b></td><td><b>0.78</b></td><td><b>0.62</b></td><td><b>0.64</b></td><td><b>0.51</b></td><td><b>0.66</b></td><td><b>0.89</b></td><td><b>0.68</b></td></tr><tr class="vg-grp vg-fold" data-fold="more" tabindex="0" role="button" aria-expanded="false"><td colspan="8"><span class="vg-fold-ic">▸</span> Other metrics from Terry’s report: share of sales kept, glass, new customers, discount codes, touches, time to purchase <span class="vg-fold-hint">· show</span></td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>D2C net sales per day (as in KPIs)</td><td>$2,908</td><td>$3,077</td><td>$2,786</td><td>$2,665</td><td>$3,627</td><td>$3,993</td><td>$3,014</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Share of sales kept after cancellations and refunds</td><td>85.0%</td><td>84.8%</td><td>88.8%</td><td>96.4%</td><td>93.8%</td><td>98.4%</td><td>88.1%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Glass share of paying orders (doors, enclosures, screens)</td><td>33%</td><td>35%</td><td>35%</td><td>36%</td><td>42%</td><td>30%</td><td>35%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>First orders (new customers)</td><td>92%</td><td>88%</td><td>95%</td><td>90%</td><td>93%</td><td>93%</td><td>92%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Orders with a discount code</td><td>39%</td><td>40%</td><td>38%</td><td>36%</td><td>49%</td><td>37%</td><td>39%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Orders with a recorded visit</td><td>85%</td><td>84%</td><td>90%</td><td>86%</td><td>82%</td><td>90%</td><td>86%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Google as first touch</td><td>54%</td><td>46%</td><td>54%</td><td>53%</td><td>47%</td><td>55%</td><td>52%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Google as last touch</td><td>34%</td><td>28%</td><td>36%</td><td>44%</td><td>36%</td><td>45%</td><td>35%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Direct or source lost as last touch</td><td>55%</td><td>55%</td><td>50%</td><td>39%</td><td>44%</td><td>47%</td><td>52%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Bought within 1 day of the first visit</td><td>73%</td><td>73%</td><td>73%</td><td>83%</td><td>80%</td><td>71%</td><td>74%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Glass: bought within 1 day</td><td>62%</td><td>70%</td><td>67%</td><td>64%</td><td>78%</td><td>50%</td><td>66%</td></tr><tr class="vg-fold-row" data-fold-of="more" hidden><td>Glass: took more than 7 days</td><td>16%</td><td>11%</td><td>14%</td><td>29%</td><td>6%</td><td>25%</td><td>15%</td></tr></tbody></table></div><p class="vg-note">Order channel follows the Shopify + GA4 reconciliation rules (see “Where purchases came from”). ROAS = reconciled order value ÷ channel spend; break-even is 4.0×. * GA4 was not collecting data in August, so orders from Google ads fell into search and Google Shopping, and August ROAS is not calculated; the all-period ROAS covers Sep 2 — Nov 22.</p>
-<p class="vg-note">* October is October 1 — November 1 (32 days): November 1 is a Sunday and belongs to October’s last week. Definitions follow Terry’s report: paying orders are D2C orders above zero, including those later cancelled; share kept is product sales of the period’s orders after cancellations and refunds ÷ sales after discounts; sessions are human sessions outside China (bots and China excluded, as in Terry’s report; the whole dashboard uses these sessions); touches and time to purchase use Shopify’s recorded visits, time in Shopify days (“1 day” = within a day). Marketing — Google, Meta, Microsoft Ads and CJ, excluding agency fees.</p>
+<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">#</i><h2 class="vg-card-title">Unified report metrics</h2></div><span class="vg-note">Aug 1 — Nov 22 · D2C excl. B2B · all periods</span></div>
+<p class="vg-note">The week’s headline numbers are on top: orders and sales per day, AOV, conversion, marketing share, channels and ads. Below, folded by group: site funnel, sales after cancellations and refunds, customers and codes, glass. Sources — Shopify (orders, sessions, customer journey); spend — Google, Meta and Microsoft accounts plus CJ commissions.</p>
+<details class="vg-insight vg-ins-fold"><summary><b>Key points</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>Nov 16–22 was the best week:</b> 10.4 orders a day vs a 7.5 average, and 0.89 purchases per 100 sessions vs 0.68.</li><li><b>Growth came from conversion, not traffic:</b> sessions are still about 1,000 a day, but 3.1% of sessions add to cart (2.5% on average) and 45% complete checkout (38% on average).</li><li><b>Direct and search bring the sales</b> — 71% of order value on Nov 16–22. Google Ads — 16% at a 3.0× ROAS (break-even 4.0×), Meta — 1 order, Microsoft — none.</li></ul></details><style>#weekly tr[hidden]{display:none!important}#weekly tr.vg-grp td{background:var(--color-bg-subtle,rgba(127,127,127,.08));font-weight:700;font-size:12px;padding-top:10px}#weekly tr.vg-fold{cursor:pointer}#weekly tr.vg-fold:hover td{color:var(--vg-accent)}#weekly .vg-fold-hint{font-weight:400;opacity:.7}#weekly tr.vg-fold[aria-expanded="true"] .vg-fold-ic{display:inline-block;transform:rotate(90deg)}</style><div class="vg-tablewrap"><table class="vg-table"><thead><tr><th>Metric</th><th>Aug</th><th>Sep</th><th>Oct*</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>All period</th></tr></thead><tbody><tr class="vg-grp"><td colspan="8">Main metrics</td></tr><tr><td><b>Paying orders per day</b></td><td><b>7.7</b></td><td><b>7.3</b></td><td><b>6.9</b></td><td><b>6.0</b></td><td><b>7.9</b></td><td><b>10.4</b></td><td><b>7.5</b></td></tr><tr><td><b>Sales after discounts per day (before cancellations and refunds)</b></td><td><b>$3,583</b></td><td><b>$3,798</b></td><td><b>$3,295</b></td><td><b>$3,067</b></td><td><b>$3,880</b></td><td><b>$4,313</b></td><td><b>$3,590</b></td></tr><tr><td>AOV before returns</td><td>$463</td><td>$523</td><td>$477</td><td>$511</td><td>$494</td><td>$414</td><td>$482</td></tr><tr><td><b>Completed checkouts per 100 human sessions (excl. China)</b></td><td><b>0.78</b></td><td><b>0.62</b></td><td><b>0.64</b></td><td><b>0.51</b></td><td><b>0.66</b></td><td><b>0.89</b></td><td><b>0.68</b></td></tr><tr><td><b>Marketing cost, % of sales after discounts</b></td><td><b>10.1%</b></td><td><b>3.4%</b></td><td><b>8.1%</b></td><td><b>8.3%</b></td><td><b>6.8%</b></td><td><b>6.9%</b></td><td><b>7.2%</b></td></tr><tr class="vg-grp vg-grp-ch"><td colspan="8">Channels · where orders came from<span class="vg-grp-note">share of order value by the channel of the last visit</span></td></tr><tr class="vg-ch-row"><td><b>Direct</b></td><td><b>50%</b><span class="vg-money">$47.0K</span></td><td><b>41%</b><span class="vg-money">$39.3K</span></td><td><b>38%</b><span class="vg-money">$35.2K</span></td><td><b>28%</b><span class="vg-money">$5.8K</span></td><td><b>33%</b><span class="vg-money">$8.4K</span></td><td><b>36%</b><span class="vg-money">$10.6K</span></td><td><b>41%</b><span class="vg-money">$146.3K</span></td></tr><tr class="vg-ch-row"><td><b>Search and Google Shopping without ad tags*</b></td><td><b>30%</b><span class="vg-money">$28.0K</span></td><td><b>21%</b><span class="vg-money">$20.5K</span></td><td><b>25%</b><span class="vg-money">$22.9K</span></td><td><b>28%</b><span class="vg-money">$5.9K</span></td><td><b>16%</b><span class="vg-money">$4.2K</span></td><td><b>35%</b><span class="vg-money">$10.4K</span></td><td><b>26%</b><span class="vg-money">$91.9K</span></td></tr><tr class="vg-ch-row"><td><b>Google Ads</b></td><td><b>0%</b><span class="vg-money">$0</span></td><td><b>7%</b><span class="vg-money">$7.2K</span></td><td><b>13%</b><span class="vg-money">$12.3K</span></td><td><b>14%</b><span class="vg-money">$3.0K</span></td><td><b>16%</b><span class="vg-money">$4.0K</span></td><td><b>16%</b><span class="vg-money">$4.7K</span></td><td><b>9%</b><span class="vg-money">$31.2K</span></td></tr><tr class="vg-ch-row"><td>Microsoft Ads</td><td>0%<span class="vg-money">$40</span></td><td>3%<span class="vg-money">$2.8K</span></td><td>3%<span class="vg-money">$2.9K</span></td><td>3%<span class="vg-money">$690</span></td><td>3%<span class="vg-money">$756</span></td><td>0%<span class="vg-money">$0</span></td><td>2%<span class="vg-money">$7.2K</span></td></tr><tr class="vg-ch-row"><td>Meta Ads</td><td>0%<span class="vg-money">$0</span></td><td>1%<span class="vg-money">$884</span></td><td>0%<span class="vg-money">$348</span></td><td>0%<span class="vg-money">$0</span></td><td>0%<span class="vg-money">$0</span></td><td>3%<span class="vg-money">$882</span></td><td>1%<span class="vg-money">$2.1K</span></td></tr><tr class="vg-ch-row"><td>No visit data</td><td>14%<span class="vg-money">$13.0K</span></td><td>14%<span class="vg-money">$13.9K</span></td><td>9%<span class="vg-money">$8.6K</span></td><td>7%<span class="vg-money">$1.4K</span></td><td>16%<span class="vg-money">$4.1K</span></td><td>9%<span class="vg-money">$2.7K</span></td><td>12%<span class="vg-money">$43.8K</span></td></tr><tr class="vg-ch-row"><td>Other: coupons, Shop, AI assistants, email, social</td><td>7%<span class="vg-money">$6.4K</span></td><td>12%<span class="vg-money">$12.0K</span></td><td>12%<span class="vg-money">$11.3K</span></td><td>19%<span class="vg-money">$3.9K</span></td><td>16%<span class="vg-money">$4.0K</span></td><td>1%<span class="vg-money">$387</span></td><td>11%<span class="vg-money">$38.0K</span></td></tr><tr class="vg-ch-row vg-ch-tot"><td><b>Order value of the period</b><span class="vg-rowdesc">by order date, after cancellations and refunds; the shares above are of this total (so it differs from Net Sales in the KPIs)</span></td><td><b>$94.5K</b></td><td><b>$96.6K</b></td><td><b>$93.6K</b></td><td><b>$20.7K</b></td><td><b>$25.5K</b></td><td><b>$29.7K</b></td><td><b>$360.5K</b></td></tr><tr class="vg-grp vg-grp-ch"><td colspan="8">Channels · ad spend and payback<span class="vg-grp-note">ROAS per the Shopify + GA4 reconciliation, break-even 4.0×; “All period”: spend from Aug 1, ROAS from Sep 2</span></td></tr><tr class="vg-ch-row"><td>Google Ads: spend · ROAS</td><td>$9,387 · —</td><td>$1,369 · 5.3×</td><td>$5,257 · 2.4×</td><td>$1,305 · 2.3×</td><td>$1,350 · 3.0×</td><td>$1,568 · 3.0×</td><td>$20,236 · 2.9×</td></tr><tr class="vg-ch-row"><td>Meta Ads: spend · ROAS</td><td>$757 · —</td><td>$1,267 · 0.7×</td><td>$1,719 · 0.2×</td><td>$288 · 0×</td><td>$357 · 0×</td><td>$381 · 2.3×</td><td>$4,769 · 0.5×</td></tr><tr class="vg-ch-row"><td>Microsoft Ads: spend · ROAS</td><td>$679 · —</td><td>$1,144 · 2.5×</td><td>$1,345 · 2.1×</td><td>$195 · 3.5×</td><td>$143 · 5.3×</td><td>$145 · 0×</td><td>$3,651 · 2.4×</td></tr><tr class="vg-grp vg-fold" data-fold="fun" tabindex="0" role="button" aria-expanded="false"><td colspan="8"><span class="vg-fold-ic">▸</span> Site funnel: sessions → cart → checkout → purchase <span class="vg-fold-hint">· show</span></td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td><b>Sessions per day (humans, excl. China)</b></td><td><b>826</b></td><td><b>976</b></td><td><b>961</b></td><td><b>990</b></td><td><b>1,035</b></td><td><b>1,022</b></td><td><b>938</b></td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td>Added to cart, % of sessions</td><td>3.0%</td><td>2.2%</td><td>2.4%</td><td>2.2%</td><td>2.5%</td><td>3.1%</td><td>2.5%</td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td>Reached checkout, % of carts</td><td>72%</td><td>78%</td><td>69%</td><td>63%</td><td>68%</td><td>64%</td><td>71%</td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td>Completed checkout, % of started</td><td>36%</td><td>36%</td><td>38%</td><td>35%</td><td>39%</td><td>45%</td><td>38%</td></tr><tr class="vg-fold-row" data-fold-of="fun" hidden><td><b>Purchases per 100 sessions</b></td><td><b>0.78</b></td><td><b>0.62</b></td><td><b>0.64</b></td><td><b>0.51</b></td><td><b>0.66</b></td><td><b>0.89</b></td><td><b>0.68</b></td></tr><tr class="vg-grp vg-fold" data-fold="ret" tabindex="0" role="button" aria-expanded="false"><td colspan="8"><span class="vg-fold-ic">▸</span> Sales after cancellations and refunds <span class="vg-fold-hint">· show</span></td></tr><tr class="vg-fold-row" data-fold-of="ret" hidden><td>D2C net sales per day (as in KPIs)</td><td>$2,908</td><td>$3,077</td><td>$2,786</td><td>$2,665</td><td>$3,627</td><td>$3,993</td><td>$3,014</td></tr><tr class="vg-fold-row" data-fold-of="ret" hidden><td>Share of sales kept after cancellations and refunds</td><td>85.0%</td><td>84.8%</td><td>88.8%</td><td>96.4%</td><td>93.8%</td><td>98.4%</td><td>88.1%</td></tr><tr class="vg-grp vg-fold" data-fold="cust" tabindex="0" role="button" aria-expanded="false"><td colspan="8"><span class="vg-fold-ic">▸</span> Customers and discount codes <span class="vg-fold-hint">· show</span></td></tr><tr class="vg-fold-row" data-fold-of="cust" hidden><td>First orders (new customers)</td><td>92%</td><td>88%</td><td>95%</td><td>90%</td><td>93%</td><td>93%</td><td>92%</td></tr><tr class="vg-fold-row" data-fold-of="cust" hidden><td>Orders with a discount code</td><td>39%</td><td>40%</td><td>38%</td><td>36%</td><td>49%</td><td>37%</td><td>39%</td></tr><tr class="vg-grp vg-jlink"><td colspan="8">Path to purchase: who brings buyers in and who closes the sale — see <a href="#journey">“Customer journey”</a> in the “Ads and channels” section, for the selected period</td></tr><tr class="vg-grp vg-fold" data-fold="glass" tabindex="0" role="button" aria-expanded="false"><td colspan="8"><span class="vg-fold-ic">▸</span> Glass: doors, enclosures, screens <span class="vg-fold-hint">· show</span></td></tr><tr class="vg-fold-row" data-fold-of="glass" hidden><td><b>Orders with glass: doors, enclosures, screens</b><span class="vg-rowdesc">heavy items shipped by freight — the most expensive for VIGO to deliver</span></td><td>33%</td><td>35%</td><td>35%</td><td>36%</td><td>42%</td><td>30%</td><td>35%</td></tr><tr class="vg-fold-row" data-fold-of="glass" hidden><td><b>Glass: bought the same day as the first visit</b><span class="vg-rowdesc">share among glass orders</span></td><td>62%</td><td>70%</td><td>67%</td><td>64%</td><td>78%</td><td>50%</td><td>66%</td></tr><tr class="vg-fold-row" data-fold-of="glass" hidden><td><b>Glass: chose for more than a week</b><span class="vg-rowdesc">more than 7 days from the first visit to the order. These buyers need reminders: retargeting and emails for up to 14 days</span></td><td>16%</td><td>11%</td><td>14%</td><td>29%</td><td>6%</td><td>25%</td><td>15%</td></tr></tbody></table></div><p class="vg-note">Order channel follows the Shopify + GA4 reconciliation rules (see “Where purchases came from”). ROAS = reconciled order value ÷ channel spend; break-even is 4.0×. * GA4 was not collecting data in August, so orders from Google ads fell into search and Google Shopping, and August ROAS is not calculated; the all-period ROAS covers Sep 2 — Nov 22.</p>
+<p class="vg-note">* October is October 1 — November 1 (32 days): November 1 is a Sunday and belongs to October’s last week. Definitions: paying orders are D2C orders above zero, including those later cancelled; share kept is product sales of the period’s orders after cancellations and refunds ÷ sales after discounts; sessions are human sessions outside China (bots and China excluded; the whole dashboard uses these sessions); touches and time to purchase use Shopify’s recorded visits, time in Shopify days (“1 day” = within a day). Marketing — Google, Meta, Microsoft Ads and CJ, excluding agency fees.</p>
 <script>(function(){var hide='hide',show='show';document.querySelectorAll("#weekly tr.vg-fold").forEach(function(h){function t(){var o=h.getAttribute("aria-expanded")!=="true";h.setAttribute("aria-expanded",o);document.querySelectorAll('#weekly tr[data-fold-of="'+h.dataset.fold+'"]').forEach(function(r){r.hidden=!o;});var s=h.querySelector(".vg-fold-hint");if(s)s.textContent="· "+(o?hide:show);}h.addEventListener("click",t);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});});})();</script></section>
 
-<div class="vg-grid2">
 <section class="vg-card" id="sales">
 <div class="vg-card-head"><h2 class="vg-card-title">Sales by month</h2></div>
 <ul class="vg-legend" aria-hidden="true"><li><span class="vg-sw" data-swatch="0"></span>Net sales</li><li><span class="vg-sw" data-swatch="1"></span>Returns</li><li><span class="vg-sw" data-swatch="2"></span>Discounts</li></ul>
@@ -242,21 +370,13 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <p class="vg-note">Bar height — gross sales, label — net. November is shown in 7-day weeks (Nov 2–8, 9–15 and 16–22), so its bars are lower than the monthly ones; October is October 1 — November 1.</p>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Net Sales per day", "net_day", "money"], ["Orders per day", "orders_day", "num1"], ["Average order value", "aov", "money"], ["Discounts ÷ gross", "disc_rate", "pct", "pp", "down"], ["Returns ÷ gross", "ret_rate", "pct", "pp", "down"], ["Repeat-order share", "ret_share", "pct", "pp", "up"]]'></div></div></details>
 </section>
-<section class="vg-card" id="crosschannel">
-<div class="vg-card-head"><h2 class="vg-card-title">Ad account attribution vs Shopify + GA4 reconciliation</h2><span class="vg-note" data-draw="adsPeriod">—</span></div>
-<ul class="vg-legend" aria-hidden="true"><li><span class="vg-sw" data-swatch="0"></span>Claimed by the platform</li><li><span class="vg-sw" data-swatch="1"></span>Shopify + GA4 reconciliation: order value</li></ul>
-<div class="vg-chart" id="claims-chart" data-draw="claimsChart" data-source="xpaid"></div>
-<p class="vg-note">Revenue Google Ads, Meta and Microsoft Ads claimed versus Shopify orders attributed to these channels. Period — September 2 — November 22: there is no GA4 data for August. Microsoft’s account figure covers September and October only: its conversions were not exported for the November weeks.</p>
-</section>
-</div>
 
 <section class="vg-card" id="unit">
 <div class="vg-card-head"><div class="vg-chan"><i class="ic-s">%</i><h2 class="vg-card-title">Margin and unit economics</h2></div><span class="vg-note">Aug 1 — Nov 22 · D2C excl. B2B · all periods</span></div>
-<p class="vg-note">Sales — Shopify order lines. Product cost (LC), shipping and pick &amp; pack — per SKU from VIGO’s cost file (428 of 433 SKUs sold matched, 97% of sales). Payment fees are estimated at 2.5%. Agency fees, partner-code commissions, return shipping, warehouse and staff are not included: this is contribution before fixed costs, not net profit. <b>Shipping in the file is per unit; if VIGO pays per shipment, the margin is closer to 30% and the break-even ROAS closer to 3.4×.</b></p>
-<div class="vg-insight"><b>Key points</b><ul class="vg-ins"><li><b>Before ads VIGO keeps 25% of net sales, after all marketing — 17%</b> (Aug 1 — Nov 22).</li><li><b>A customer from ads costs $251, while their first order earns ≈$135</b> (Sep 2 — Nov 22): ads do not pay back on the first order, ROAS 2.3× vs a 4.0× break-even. Best week — Nov 16–22: $190 per customer.</li><li><b>Shipping eats the most margin</b> — 34% of sales including pick &amp; pack, vs 9% for ads.</li></ul></div><div class="vg-tablewrap"><table class="vg-table"><thead><tr><th>Metric</th><th>Aug</th><th>Sep</th><th>Oct*</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>All period</th></tr></thead><tbody><tr><td><b>D2C net sales</b></td><td><b>$90,730</b></td><td><b>$93,186</b></td><td><b>$89,702</b></td><td><b>$20,693</b></td><td><b>$25,480</b></td><td><b>$29,701</b></td><td><b>$343,610</b></td></tr><tr><td><b>Contribution before ads, % of net sales</b></td><td><b>25%</b></td><td><b>27%</b></td><td><b>27%</b></td><td><b>27%</b></td><td><b>18%</b></td><td><b>27%</b></td><td><b>25%</b></td></tr><tr><td>Marketing: Google, Meta, Microsoft, CJ</td><td>$11,229</td><td>$3,873</td><td>$8,552</td><td>$1,788</td><td>$1,849</td><td>$2,094</td><td>$29,385</td></tr><tr><td><b>Contribution after marketing, % of net sales</b></td><td><b>13%</b></td><td><b>23%</b></td><td><b>17%</b></td><td><b>19%</b></td><td><b>10%</b></td><td><b>20%</b></td><td><b>17%</b></td></tr><tr><td>New customers from ads (Google, Meta, Microsoft)</td><td>—</td><td>16</td><td>31</td><td>8</td><td>5</td><td>11</td><td>71**</td></tr><tr><td><b>Cost per customer from ads (paid CAC)</b></td><td><b>—</b></td><td><b>$236</b></td><td><b>$268</b></td><td><b>$224</b></td><td><b>$370</b></td><td><b>$190</b></td><td><b>$251**</b></td></tr><tr><td>First-order contribution of a customer from ads</td><td>—</td><td>$157</td><td>$118</td><td>$114</td><td>$231</td><td>$119</td><td>$135**</td></tr><tr><td>Break-even ad ROAS</td><td>3.9×</td><td>3.7×</td><td>3.8×</td><td>3.6×</td><td>5.7×</td><td>3.7×</td><td>4.0×</td></tr></tbody></table></div><p class="vg-note">Contribution = net sales minus product cost, shipping, pick &amp; pack and payment fees; it is not net profit (agency, warehouse and staff are not included). Cost per customer from ads = Google, Meta and Microsoft spend ÷ new customers who came from those ads per the Shopify + GA4 reconciliation (excluding cancelled and fully refunded orders); first-order contribution ≈ 25% of its value. The reconciliation does not see every ad-driven purchase, so the real cost is probably lower. GA4 was not running in August. ** Sep 2 — Nov 22. Nov 9–15 is lower because of 8 $0 orders (≈$1.8K of cost). November weeks are preliminary: refunds are still coming in. * October is October 1 — November 1.</p><details class="vg-more"><summary>More: what makes up the contribution, ROAS thresholds, conclusions and next steps</summary><div class="vg-more-body"><div class="vg-insight"><b>Key points</b><ul class="vg-ins">
-<li><b>The business overall:</b> before ads VIGO keeps 25% of net sales — $86K of $344K (up to ~30% if the shipping rates in VIGO’s file are per shipment rather than per unit). After all marketing ($29K) — $57K, or 17%.</li>
+<p class="vg-note">Sales — Shopify order lines. Product cost (LC), shipping and pick &amp; pack — per SKU from VIGO’s cost file (428 of 433 SKUs sold matched, 97% of sales). Payment fees are estimated at 2.5%. Agency fees, partner-code commissions, return shipping, warehouse and staff are not included: this is margin before fixed costs, not net profit. <b>Shipping in the file is per unit; if VIGO pays per shipment, the margin is closer to 30% and the break-even ROAS closer to 3.4×.</b></p>
+<details class="vg-insight vg-ins-fold"><summary><b>Key points</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>Before ads VIGO keeps 25% of sales, after all marketing — 17%</b> (Aug 1 — Nov 22).</li><li><b>Shipping eats the most margin</b> — 34% of sales including pick &amp; pack, vs 9% for ads.</li></ul></details><div class="vg-tablewrap"><table class="vg-table"><thead><tr><th>Metric</th><th>Aug</th><th>Sep</th><th>Oct*</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>All period</th></tr></thead><tbody><tr><td><b>D2C net sales</b></td><td><b>$90,730</b></td><td><b>$93,186</b></td><td><b>$89,702</b></td><td><b>$20,693</b></td><td><b>$25,480</b></td><td><b>$29,701</b></td><td><b>$343,610</b></td></tr><tr><td><b>Margin before ads, % of sales</b><span class="vg-rowdesc">what is left from sales after product cost, shipping, pick &amp; pack and payment fees: 25% = $25 of every $100</span></td><td><b>25%</b></td><td><b>27%</b></td><td><b>27%</b></td><td><b>27%</b></td><td><b>18%</b></td><td><b>27%</b></td><td><b>25%</b></td></tr><tr><td>Marketing: Google, Meta, Microsoft, CJ</td><td>$11,229</td><td>$3,873</td><td>$8,552</td><td>$1,788</td><td>$1,849</td><td>$2,094</td><td>$29,385</td></tr><tr><td><b>Left after ads, % of sales</b><span class="vg-rowdesc">what is left after that and after ads (Google, Meta, Microsoft, CJ) — for salaries, warehouse, agency and profit: 17% = $17 of every $100</span></td><td><b>13%</b></td><td><b>23%</b></td><td><b>17%</b></td><td><b>19%</b></td><td><b>10%</b></td><td><b>20%</b></td><td><b>17%</b></td></tr><tr><td>Break-even ad ROAS</td><td>3.9×</td><td>3.7×</td><td>3.8×</td><td>3.6×</td><td>5.7×</td><td>3.7×</td><td>4.0×</td></tr></tbody></table></div><p class="vg-def"><b>Margin before ads</b> — what is left from sales after product cost, shipping, pick &amp; pack and payment fees: 25% means $25 of every $100 of sales is left for ads, other costs and profit. <b>Left after ads</b> — the same after Google, Meta, Microsoft and CJ spend. This is not net profit: agency, warehouse and staff are not included.</p><p class="vg-note"> Nov 9–15 is lower because of 8 $0 orders (≈$1.8K of cost). November weeks are preliminary: refunds are still coming in. * October is October 1 — November 1.</p><p class="vg-def">What a new customer from ads costs and what their first order earns — in the next block, <a href="#cac">“Customer acquisition cost”</a>.</p><details class="vg-more"><summary>More: what makes up the margin, ROAS thresholds, conclusions and next steps</summary><div class="vg-more-body"><div class="vg-insight"><b>Key points</b><ul class="vg-ins">
+<li><b>The business overall:</b> before ads VIGO keeps 25% of sales — $86K of $344K (up to ~30% if the shipping rates in VIGO’s file are per shipment rather than per unit). After all marketing ($29K) — $57K, or 17%.</li>
 <li><b>Ads do not pay back on visible purchases.</b> Break-even is a 4.0× ROAS in this dashboard and ≈4.6× in the accounts; for Google ≈4.1×, because its orders are mostly doors at a 25% margin. Actual ad ROAS is 2.27× (Sep 2 — Nov 22). Google Brand Search is closest to break-even (3.6×, −9% ROMI); PMax and Shopping −36%, Microsoft −40%, Meta −87%. PMax tROAS targets of 300–400% sit below break-even.</li>
-<li><b>A paid customer costs more than they bring.</b> A customer from ads costs $251 under the reconciliation, while their first order earns ≈$135. Repeat orders are 8%, so the first order has to pay back acquisition. In September ad spend was a third of August’s, yet new customers fell only 12%: ads add few customers beyond those who would come anyway. Part of this is seasonality — confirm with a test.</li>
 <li><b>Shipping, not advertising, eats most of the margin:</b> with pick &amp; pack it is 34% of sales (ads — 9%), while customers paid only $4.0K for shipping. Freight for glass is $300 a unit, 35% of its price: doors earn 18–22%, screens 5%, and 52% of shower-enclosure sales were cancelled or returned.</li>
 <li><b>Orders under $100</b> earn $4.4 on average, and they are almost one in five first orders from new customers (19%). The most profitable products are shower panels (40%) and faucets (30–36%), but ads barely push them; accessories (13%), liquidation (16%) and screens (5%) carry thin margins, and some items sell at a loss.</li>
 <li><b>Possible missing costs:</b> partner and ambassador codes drove $51.6K of gross sales. If they carry commissions, real marketing costs are higher.</li>
@@ -264,7 +384,7 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 </ul></div>
 <div class="vg-grid2">
 <div class="vg-tablewrap"><table class="vg-nw vg-table">
-<thead><tr><th>Contribution build-up</th><th>$</th><th>% of net sales</th></tr></thead>
+<thead><tr><th>Margin build-up</th><th>$</th><th>% of sales</th></tr></thead>
 <tbody>
 <tr><td>Net sales (after discounts, cancellations and returns)</td><td>$343,610</td><td>100%</td></tr>
 <tr><td>Product cost</td><td>−$135,808</td><td>40%</td></tr>
@@ -272,9 +392,9 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tr><td>Pick &amp; pack</td><td>−$16,240</td><td>5%</td></tr>
 <tr><td>Payment fees (estimate)</td><td>−$8,850</td><td>3%</td></tr>
 <tr><td>Shipping paid by customers</td><td>+$3,979</td><td>1%</td></tr>
-<tr><td><b>Contribution before ads</b></td><td><b>$86,204</b></td><td><b>25%</b></td></tr>
+<tr><td><b>Margin before ads, $</b></td><td><b>$86,204</b></td><td><b>25%</b></td></tr>
 <tr><td>Marketing: Google, Meta, Microsoft, CJ</td><td>−$29,385</td><td>9%</td></tr>
-<tr><td><b>Contribution after ads</b></td><td><b>$56,819</b></td><td><b>17%</b></td></tr>
+<tr><td><b>Left after ads</b><span class="vg-rowdesc">what is left after that and after ads (Google, Meta, Microsoft, CJ) — for salaries, warehouse, agency and profit</span></td><td><b>$56,819</b></td><td><b>17%</b></td></tr>
 </tbody></table></div>
 <div class="vg-tablewrap"><table class="vg-table">
 <thead><tr><th>Thresholds and comparison</th><th>Value</th></tr></thead>
@@ -283,14 +403,13 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tr><td>Break-even ROAS in ad accounts (value before cancellations)</td><td><b>≈4.6×</b>; PMax tROAS is 300–400% today</td></tr>
 <tr><td>Margin of ad orders (reconciliation, Sep 2 — Nov 22)</td><td>Google 25% → break-even ≈4.1×; Microsoft 33% → ≈3×; Meta — 4 orders</td></tr>
 <tr><td>Actual ad ROAS (Sep 2 — Nov 22)</td><td>2.27× — below break-even in every channel</td></tr>
-<tr><td>Cost per customer from ads, reconciled (Sep 2 — Nov 22)</td><td>$251 vs ≈$135 first-order contribution</td></tr>
 <tr><td>Repeat orders</td><td>8%</td></tr>
 <tr><td>Orders with a 100% code (34)</td><td>cost VIGO $3.7K</td></tr>
 </tbody></table></div>
 </div>
 </div></details><details class="vg-more"><summary>Margin by order type and product group</summary><div class="vg-more-body"><div class="vg-grid2">
 <div class="vg-tablewrap"><table class="vg-table">
-<thead><tr><th>Paid orders</th><th>Orders</th><th>Average order</th><th>Contribution per order</th><th>Margin</th></tr></thead>
+<thead><tr><th>Paid orders</th><th>Orders</th><th>Average order</th><th>Margin per order</th><th>Margin</th></tr></thead>
 <tbody>
 <tr><td>With freight (LTL) delivery</td><td>204</td><td>$1,028</td><td>$261</td><td>25%</td></tr>
 <tr><td>Ground shipping only</td><td>569</td><td>$246</td><td>$83</td><td>34%</td></tr>
@@ -313,34 +432,29 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 </tbody></table></div>
 </div></div></details>
 <h3 class="vg-card-sub">Margin and customers by period</h3>
-<div class="vg-insight"><b>Weekly highlights</b><ul class="vg-ins">
-<li><b>Nov 16–22</b> was November’s best week for money: a 27.1% margin before ads and $5.9K left after marketing (20% of sales). Marketing per new customer — $31 against a $112 first-order contribution.</li>
+<details class="vg-insight vg-ins-fold"><summary><b>Weekly highlights</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins">
+<li><b>Nov 16–22</b> was November’s best week for money: a 27.1% margin before ads and $5.9K left after marketing (20% of sales).</li>
 <li><b>The margin dipped to 17.7% on Nov 9–15</b> (break-even ROAS 5.7×): 8 orders with a 100% code cost VIGO $1.8K, and shipping with pick &amp; pack took 38% of sales. Without the free orders the margin would be ≈25%.</li>
-<li><b>A paid customer still costs more than the first order brings:</b> reconciled paid CAC was $190 for Nov 16–22 (from $370) against a ≈$119 first-order contribution. The average first order fell to $406 as panels and faucets grow.</li>
 <li><b>Returns and cancellations on November orders are still to come:</b> the margin is calculated by order date, so the latest weeks are overstated — August to October orders already show 6–10% cancellations, November ones 1–5%.</li>
-</ul></div>
+</ul></details>
 <div class="vg-tablewrap"><table class="vg-table">
 <thead><tr><th>Metric</th><th>Aug</th><th>Sep</th><th>Oct*</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>All period</th></tr></thead>
 <tbody>
 <tr><td>Net sales of the period’s orders</td><td>$90,730</td><td>$93,186</td><td>$89,702</td><td>$20,693</td><td>$25,480</td><td>$29,701</td><td>$343,610</td></tr>
-<tr><td>Contribution before ads</td><td>$23,050</td><td>$25,310</td><td>$23,896</td><td>$5,674</td><td>$4,502</td><td>$8,037</td><td>$86,204</td></tr>
-<tr><td><b>Margin before ads</b></td><td><b>25.4%</b></td><td><b>27.2%</b></td><td><b>26.6%</b></td><td><b>27.4%</b></td><td><b>17.7%</b></td><td><b>27.1%</b></td><td><b>25.1%</b></td></tr>
+<tr><td>Margin before ads, $</td><td>$23,050</td><td>$25,310</td><td>$23,896</td><td>$5,674</td><td>$4,502</td><td>$8,037</td><td>$86,204</td></tr>
+<tr><td><b>Margin before ads, %</b></td><td><b>25.4%</b></td><td><b>27.2%</b></td><td><b>26.6%</b></td><td><b>27.4%</b></td><td><b>17.7%</b></td><td><b>27.1%</b></td><td><b>25.1%</b></td></tr>
 <tr><td>Break-even ROAS (1 ÷ margin)</td><td>3.9×</td><td>3.7×</td><td>3.8×</td><td>3.6×</td><td>5.7×</td><td>3.7×</td><td>4.0×</td></tr>
 <tr><td>Marketing: Google, Meta, Microsoft, CJ</td><td>$11,229</td><td>$3,873</td><td>$8,552</td><td>$1,788</td><td>$1,849</td><td>$2,094</td><td>$29,385</td></tr>
-<tr><td><b>Contribution after marketing</b></td><td><b>$11,821 (13%)</b></td><td><b>$21,438 (23%)</b></td><td><b>$15,343 (17%)</b></td><td><b>$3,885 (19%)</b></td><td><b>$2,654 (10%)</b></td><td><b>$5,944 (20%)</b></td><td><b>$56,819 (17%)</b></td></tr>
+<tr><td><b>Left after ads</b><span class="vg-rowdesc">what is left after that and after ads (Google, Meta, Microsoft, CJ) — for salaries, warehouse, agency and profit</span></td><td><b>$11,821 (13%)</b></td><td><b>$21,438 (23%)</b></td><td><b>$15,343 (17%)</b></td><td><b>$3,885 (19%)</b></td><td><b>$2,654 (10%)</b></td><td><b>$5,944 (20%)</b></td><td><b>$56,819 (17%)</b></td></tr>
 <tr><td>Paid orders</td><td>212</td><td>194</td><td>202</td><td>41</td><td>52</td><td>72</td><td>773</td></tr>
-<tr><td>New customers (first order)</td><td>196</td><td>172</td><td>191</td><td>37</td><td>48</td><td>67</td><td>711</td></tr>
-<tr><td>New customers from ads (reconciled)</td><td>—</td><td>16</td><td>31</td><td>8</td><td>5</td><td>11</td><td>71**</td></tr> <tr><td><b>Cost per customer from ads</b></td><td>—</td><td><b>$236</b></td><td><b>$268</b></td><td><b>$224</b></td><td><b>$370</b></td><td><b>$190</b></td><td><b>$251**</b></td></tr>
-<tr><td>Average first order</td><td>$438</td><td>$487</td><td>$452</td><td>$520</td><td>$520</td><td>$406</td><td>$460</td></tr>
-<tr><td><b>First-order contribution</b></td><td><b>$121</b></td><td><b>$142</b></td><td><b>$135</b></td><td><b>$152</b></td><td><b>$125</b></td><td><b>$112</b></td><td><b>$131</b></td></tr>
-<tr><td>Contribution per paid order</td><td>$120</td><td>$142</td><td>$134</td><td>$147</td><td>$121</td><td>$112</td><td>$130</td></tr>
+<tr><td>Margin per paid order</td><td>$120</td><td>$142</td><td>$134</td><td>$147</td><td>$121</td><td>$112</td><td>$130</td></tr>
 <tr><td>Repeat orders</td><td>8%</td><td>11%</td><td>5%</td><td>10%</td><td>8%</td><td>7%</td><td>8%</td></tr>
 <tr><td>Cancelled before shipping</td><td>24 (10%)</td><td>22 (10%)</td><td>13 (6%)</td><td>1 (2%)</td><td>3 (5%)</td><td>1 (1%)</td><td>64 (7%)</td></tr>
 <tr><td>100%-code orders: count / cost to VIGO</td><td>4 / $581</td><td>11 / $589</td><td>7 / $380</td><td>4 / $373</td><td>8 / $1,784</td><td>0 / $0</td><td>34 / $3,707</td></tr>
-<tr><td>Orders under $100: count / contribution each</td><td>35 / $-3.1</td><td>47 / $1.6</td><td>39 / $6.9</td><td>6 / $17.1</td><td>6 / $5.7</td><td>17 / $16.5</td><td>150 / $4.4</td></tr>
+<tr><td>Orders under $100: count / margin each</td><td>35 / $-3.1</td><td>47 / $1.6</td><td>39 / $6.9</td><td>6 / $17.1</td><td>6 / $5.7</td><td>17 / $16.5</td><td>150 / $4.4</td></tr>
 <tr><td>Margin of freight (LTL) orders</td><td>25%</td><td>26%</td><td>28%</td><td>26%</td><td>22%</td><td>21%</td><td>25%</td></tr>
 </tbody></table></div>
-<p class="vg-note">* October is October 1 — November 1 (32 days); November uses Monday–Sunday weeks, as in Netpeak’s reports. Margin is by orders placed in the period: returns and cancellations are tied to the order date, not the refund date, so totals differ from Shopify Net Sales. Adjustments on orders before August 1 (−$5.9K) are only in the “All period” column. Cost per customer from ads — Google, Meta and Microsoft spend ÷ new customers from ads per the reconciliation (excluding cancelled and fully refunded); GA4 was not running in August. ** Sep 2 — Nov 22.</p>
+<p class="vg-note">* October is October 1 — November 1 (32 days); November uses Monday–Sunday weeks. Margin is by orders placed in the period: returns and cancellations are tied to the order date, not the refund date, so totals differ from Shopify Net Sales. Adjustments on orders before August 1 (−$5.9K) are only in the “All period” column.</p>
 <details class="vg-more"><summary>What to confirm with VIGO to make the model exact</summary><div class="vg-more-body">
 <ol class="vg-def" style="margin:0;padding-left:1.3em">
 <li><b>Shipping:</b> are the file’s rates ($300 LTL, $15–200 Ground) per unit or per shipment? Do they include residential and liftgate fees, and do they vary by zone? If per shipment, costs are overstated by about $15K and the margin is closer to 30%.</li>
@@ -354,37 +468,22 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 </ol>
 </div></details>
 <details class="vg-more vg-method"><summary>Methodology</summary><div class="vg-more-body">
-<p class="vg-note">Period — August 1 to November 22, 2026; 7 B2B orders excluded. Shipping and pick &amp; pack apply only to shipped units: orders cancelled before shipping (64) carry none. Items returned after delivery go back to stock, but the shipping is lost. The LTL rate in the file is $300 per unit; if several doors travel on one truck, the real cost is lower (19 such orders). Shipping Protection and Glass Protection have no cost in the file, so their contribution is overstated. A new customer is a buyer’s first Shopify order that was not cancelled. Marketing — Google, Meta, Microsoft Ads and CJ commissions (from Terry’s report), excluding agency fees. Ad-order margins use the channel from the Shopify + GA4 reconciliation; the sample is small (73 orders). November cancellations are still coming in: 1–5% in November vs 6–10% in August to October.</p>
+<p class="vg-note">Period — August 1 to November 22, 2026; 7 B2B orders excluded. Shipping and pick &amp; pack apply only to shipped units: orders cancelled before shipping (64) carry none. Items returned after delivery go back to stock, but the shipping is lost. The LTL rate in the file is $300 per unit; if several doors travel on one truck, the real cost is lower (19 such orders). Shipping Protection and Glass Protection have no cost in the file, so their margin is overstated. A new customer is a buyer’s first Shopify order that was not cancelled. Marketing — Google, Meta, Microsoft Ads and CJ commissions, excluding agency fees. Ad-order margins use the channel from the Shopify + GA4 reconciliation; the sample is small (73 orders). November cancellations are still coming in: 1–5% in November vs 6–10% in August to October.</p>
 </div></details>
-</section>
-
-<section class="vg-card" id="romi">
-<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">%</i><h2 class="vg-card-title">ROMI by channel · <span data-draw="selName">—</span></h2></div><span class="vg-note">Shopify + GA4 reconciliation · 25% margin · “all period” starts September 2: GA4 was not running in August</span></div>
-<div class="vg-tablewrap">
-<table class="vg-table" id="romi-table" data-source="xpaid" data-row-key="channel" data-by-month data-no-aug>
-<thead><tr><th data-field="channel">Channel</th><th data-field="spend" data-fmt="money">Spend</th><th data-field="orders" data-fmt="int">Shopify orders</th><th data-field="net" data-fmt="money">Order value</th><th data-field="roas" data-fmt="x" data-tone="roas">Shopify ROAS</th><th data-field="profit" data-fmt="money">25% profit − spend</th><th data-field="romi" data-fmt="pct" data-tone="romi">Shopify ROMI</th><th data-field="pf_roas" data-fmt="x">Account ROAS</th><th data-field="pf_romi" data-fmt="pct">Account ROMI</th></tr></thead>
-<tbody data-draw="tbl"></tbody>
-</table>
-</div>
-<p class="vg-def"><b>ROAS and ROMI.</b> ROAS = order value ÷ spend: revenue per $1 of ads — revenue, not profit. ROMI = (order value × margin − spend) ÷ spend: how much ads earned or lost after paying for themselves. At a 25% margin ads break even at a 4.0× ROAS (ROMI = 0%): above it ROMI is positive, below it negative. Example: Google for Nov 16–22 — $4,722 of orders on $1,568 spend, 3.01× ROAS; $4,722 × 25% − $1,568 = −$388, −25% ROMI.</p>
-<p class="vg-note">ROMI = (Shopify + GA4 reconciliation order value × 25% − spend) ÷ spend; the 25% margin is actual — see “Margin and unit economics”. Account ROMI — the same using the value the platform claimed. Break-even at a 25% margin is a 4.0× ROAS. Brand Search is people already searching for VIGO, so its ROMI is not incremental lift. The all-period window for ads is September 2 — November 22: GA4 wasn’t running in August.</p>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> the reconciliation attributes $40.5K on $17.8K spend — 2.27× ROAS, −43% ROMI at a 25% margin. No channel breaks even: Google Brand Search is closest (3.65× ROAS, −9% ROMI), but these are people already searching for VIGO. PMax and Shopping — −36%, Microsoft — −40%, Meta — −87%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> all-channel ROMI −35% → −33%, ROAS 2.58× → 2.68×. Google 2.98× → 3.01×: PMax and Shopping rose from 1.44× to 3.61×, brand fell from 6.9× to 1.8× (more orders — 6 vs 2 — but smaller ones). Meta — 1 order worth $882 (2.3×), Microsoft — no orders (was 5.3×).</li>
-<li><b>Meta from December:</b> as agreed with Netpeak, after Black Friday Meta is not judged directly on ROAS or ROMI: most of its budget moves to boosts (reach, engagement) and background retargeting. Meta’s −87% is the fact for September 2 — November 22, not a December target; return expectations sit with Google and Bing.</li></ul></div>
-<details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Spend per day", "spend_day", "money", "rel", "none"], ["Ad-attributed order value per day", "ads_net_day", "money"], ["Shopify ROAS", "roas", "x", "x"], ["Shopify ROMI (25%)", "romi", "pct", "pp"], ["Account ROAS", "x_pfroas:all", "x", "x", "none"], ["Google ROMI", "x_romi:Google Ads", "pct", "pp"], ["Meta ROMI", "x_romi:Meta Ads", "pct", "pp"], ["Microsoft ROMI", "x_romi:Microsoft Ads", "pct", "pp"], ["MER", "mer", "x", "x"]]'></div></div></details>
 </section>
 
 <section class="vg-card" id="cac">
 <div class="vg-card-head"><div class="vg-chan"><i class="ic-s">$</i><h2 class="vg-card-title">Customer acquisition cost</h2></div><span class="vg-note">all months · filter does not apply · new customers</span></div>
-<p class="vg-note">Customer acquisition cost — ad spend per new customer (first order in the store). Next to it — what that first order earns at a 25% margin: if acquisition cost is higher, the ads lose money on the first order. <b>25% is the actual contribution before ads, after product cost, shipping, pick &amp; pack and payment fees (agency fees excluded).</b></p>
+<p class="vg-note">Customer acquisition cost — ad spend per new customer (first order in the store). Next to it — what that first order earns at a 25% margin: if acquisition cost is higher, the ads lose money on the first order. <b>25% is the actual margin before ads, after product cost, shipping, pick &amp; pack and payment fees (agency fees excluded).</b></p>
 <div class="vg-tablewrap">
 <table class="vg-table vg-th-wrap" data-source="cac_v">
-<thead><tr><th data-field="label">Month</th><th data-field="new_all" data-fmt="int">New customers</th><th data-field="p_new" data-fmt="int">Of them, from Google, Meta and Microsoft ads (reconciled)</th><th data-field="spend" data-fmt="money">Ad spend</th><th data-field="p_cac" data-fmt="money" data-tone="cac" data-ref="p_gp">Cost per customer from ads (paid CAC)</th><th data-field="p_gp" data-fmt="money">1st-order contribution (25%)</th></tr></thead>
+<thead><tr><th data-field="label">Month</th><th data-field="new_all" data-fmt="int">New customers</th><th data-field="p_new" data-fmt="int">Of them, from Google, Meta and Microsoft ads (reconciled)</th><th data-field="spend" data-fmt="money">Ad spend</th><th data-field="p_cac" data-fmt="money" data-tone="cac" data-ref="p_gp">Cost per customer from ads (paid CAC)</th><th data-field="p_gp" data-fmt="money">1st-order margin (25%)</th></tr></thead>
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<p class="vg-note">Cost per customer from ads (paid CAC) — Google, Meta and Microsoft spend ÷ new customers who came from those ads under the Shopify + GA4 reconciliation. A new customer is a first order in the store that was not cancelled or fully refunded. The reconciliation does not see every ad-driven purchase (12% of orders have no visit data), so the real cost per customer from ads is probably lower; the metric does not prove incrementality. Green — first-order contribution covers the cost per customer, yellow — up to 1.5× more expensive, red — more than 1.5× more expensive. August is not calculated because GA4 wasn’t running; the total is the “Sep 2 — Nov 22” row.</p>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>Sep 2 — Nov 22:</b> 71 new customers from ads; cost per customer from ads — $251 against ≈$135 first-order contribution: ads do not pay back on the first order. Google — $209 per customer (52 customers), Microsoft — $198 (15), Meta — $1,003 (4). Repeat orders — 8%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> cost per customer from ads $370 → $190, Google $337 → $157 (10 new customers vs 4) — the best week of the period, but still above the first-order contribution (≈$119). One new Meta customer cost $381.</li>
-</ul></div>
+<p class="vg-note">Cost per customer from ads (paid CAC) — Google, Meta and Microsoft spend ÷ new customers who came from those ads under the Shopify + GA4 reconciliation. A new customer is a first order in the store that was not cancelled or fully refunded. The reconciliation does not see every ad-driven purchase (12% of orders have no visit data), so the real cost per customer from ads is probably lower; the metric does not prove incrementality. Green — first-order margin covers the cost per customer, yellow — up to 1.5× more expensive, red — more than 1.5× more expensive. August is not calculated because GA4 wasn’t running; the total is the “Sep 2 — Nov 22” row.</p>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>Sep 2 — Nov 22:</b> 71 new customers from ads; cost per customer from ads — $251 against ≈$135 first-order margin: ads do not pay back on the first order. Google — $209 per customer (52 customers), Microsoft — $198 (15), Meta — $1,003 (4). Repeat orders — 8%, so the first order has to pay back acquisition.</li><li><b>Ads add few customers beyond those who would come anyway:</b> in September ad spend was a third of August’s, yet new customers fell only 12%. Part of this is seasonality — confirm with a test.</li><li><b>Nov 16–22 vs Nov 9–15:</b> cost per customer from ads $370 → $190, Google $337 → $157 (10 new customers vs 4) — the best week of the period, but still above the first-order margin (≈$119). One new Meta customer cost $381.</li>
+</ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["New customers per day", "new_day", "num1"], ["New customers from ads", "p_new", "int"], ["Paid CAC", "p_cac", "money", "rel", "down"], ["Google CAC", "g_cac", "money", "rel", "down"], ["Average first order", "first_aov", "money"]]'></div></div></details>
 <details class="vg-more"><summary>By channel: Google, Meta, Microsoft</summary><div class="vg-more-body">
 <div class="vg-tablewrap">
@@ -398,6 +497,80 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <p class="vg-note">A new customer is an order that is this buyer's first in the store's entire Shopify history; $0, cancelled and fully refunded orders are excluded. Channel — as in “Where purchases came from”: GA4 and Shopify tags. By channel we count from September 2, because GA4 wasn't running in August; the channel total is in the “Sep 2 — Nov 22” row. The 25% margin is actual, from Shopify and VIGO’s cost file; break-even ROAS is 1 ÷ margin = 4.0×. Margins differ by category — see “Margin and unit economics”. Spend — Google, Meta and Microsoft Ads. Spend excludes agency fees and discounts: discounts are already deducted from order value.</p>
 </div></details>
 </section>
+</div>
+
+<div class="vg-zone vg-zone-ads" id="part-ads"><div class="vg-part"><span class="vg-part-n">2</span><div><p class="vg-part-t">Ads and channels</p><p class="vg-part-s">Attribution as agreed with Netpeak, payback, and each ad channel separately</p></div></div>
+<section class="vg-card" id="attr-rules">
+<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">=</i><h2 class="vg-card-title">Attribution: which number we use for what</h2></div><span class="vg-note" data-draw="adsPeriod">—</span></div>
+<p class="vg-def">How many purchases Google, Meta and Microsoft claimed, how many of them Shopify confirms, and which number we use for which task.</p>
+<details class="vg-more vg-attr-fold"><summary>Show attribution facts and rules</summary><div class="vg-more-body">
+<p class="vg-def"><b>Why the numbers differ.</b> Google and Meta claim a purchase by their own rules: Google if the person clicked an ad within 30 days before buying, Meta also if they merely saw an ad. The same purchase often lands in both accounts, so their total is higher than real sales. Shopify knows every real order but not always where the buyer came from. So, as agreed with Netpeak, each task gets its own number. Colour: green — pays back, yellow — close to break-even, red — below break-even (4.0× ROAS at a 25% margin).</p>
+<h3 class="vg-card-sub" style="margin:4px 0 0">Facts for the period: what the accounts claimed and what Shopify confirms</h3><div class="vg-tablewrap"><table class="vg-table vg-attr vg-facts" id="attr-facts"><thead><tr><th>Channel</th><th>Spend</th><th>Account claimed</th><th>Shopify + GA4 confirms</th><th>Account over reconciliation</th></tr></thead><tbody data-draw="attrFacts"></tbody></table></div>
+<h3 class="vg-card-sub" style="margin:8px 0 0">Which number we use for which task</h3><div class="vg-tablewrap"><table class="vg-table vg-attr" id="attr-table"><thead><tr><th>Task</th><th>Which number and why</th><th>Google Ads</th><th>Meta Ads</th><th>Microsoft Ads</th></tr></thead><tbody data-draw="attrTable"></tbody></table></div>
+<details class="vg-more"><summary>Rules we agreed on</summary><div class="vg-more-body"><ul class="vg-def" style="margin:0;padding-left:1.2em">
+<li><b>Payback expectations sit with Google and Microsoft (Bing).</b> We compare them on reconciled ROAS and ROMI at a 25% margin — payback by channel is in <a href="#romi">“ROMI by channel”</a> below.</li>
+<li><b>From December Meta is not judged on ROAS or ROMI:</b> the budget goes to boosts (reach, engagement) and background retargeting. Boosts are judged on reach, frequency and CPM; retargeting on CTR, cost per click and site visits.</li>
+<li><b>Account ROAS is only for tuning campaigns.</b> It is always labelled with its attribution window (Google — 30 days after a click, Meta — 7 days after a click or 1 day after a view) and is not shown to the client as a business result. Purchases across accounts overlap and are not summed.</li>
+<li><b>Channels are compared on Shopify Last Non-Direct Click.</b> Until it is exported for the whole period we use the Shopify + GA4 reconciliation: each order to one channel, no double counting, value after cancellations and refunds. Once LND is loaded, we will show it next to the reconciliation.</li>
+<li><b>Only a test with a control group shows the real sales lift from ads:</b> for Google and Microsoft — after the holidays; for Meta we do not run tests. Until then channels are not cut or scaled on account numbers alone.</li>
+</ul></div></details>
+</div></details>
+</section>
+
+<section class="vg-card" id="journey">
+<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">→</i><h2 class="vg-card-title">Customer journey: who brings buyers in and who closes the sale</h2></div><span class="vg-note" data-draw="selName">—</span></div>
+<p class="vg-def">The customer journey is every visit a buyer made to the site before the order, per Shopify. We compare the channel of the <b>first visit</b> (who brought the person in) with the channel of the <b>last visit before purchase</b> (who “closed” the sale). Last-click reports only see the second, so channels that bring people in more often than they close are undervalued there.</p>
+<div class="vg-jr" data-draw="journey"></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Key points and next steps</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins">
+<li><b>Most people buy on a short path.</b> In 66% of orders with a known path the first and last visits come from the same channel, and 74% of buyers order on the same day they first visit. The decision is made on the first visit: price, stock and delivery terms must be visible right away on the product page.</li>
+<li><b>Search is the main channel that brings buyers in.</b> 293 orders ($124K) started with search, but it was the last visit in only 197. 111 people found VIGO in search and came back directly. On last click, search (SEO, Google Ads, Shopping) is undervalued by about a third.</li>
+<li><b>Direct is people coming back, not a separate source.</b> Direct was the last visit in 374 orders and the first in 271. Growing Direct means people return after search, so budget is not moved “into Direct”: search feeds it.</li>
+<li><b>Coupon and cashback sites never brought a buyer in first</b>, yet were the last visit in 26 orders worth $14.2K: they intercept people who have already decided to buy and take a commission. Fix — CJ rates of 3–6% for coupon sites and codes that do not leak publicly.</li>
+<li><b>AI assistants already bring buyers:</b> 27 orders worth $11.2K started from ChatGPT and similar services — a free channel worth supporting with a feed and product descriptions.</li>
+<li><b>Meta is barely visible in the journey:</b> 3 orders started and 2 ended with a tagged Meta ad over the whole period. Its role is reminding people who have already visited, so as agreed with Netpeak Meta is judged on reach, clicks and visits, not sales.</li>
+</ul></details>
+<p class="vg-def vg-small"><b>Limitations.</b> Google Ads link tags appeared only on October 29, so before that Google ad clicks fall under “Search” in the journey. Some orders have no saved path (cookie refusal, Shop Pay, another device) — they are shown in a separate row. The “first visit” is the first one Shopify recorded for this buyer. Here channels come from Shopify’s visit log, while “Where purchases came from” also refines ad orders with GA4, so single channels differ slightly there (e.g. coupon sites — 22 orders instead of 26).</p>
+</section>
+
+<section class="vg-card" id="romi">
+<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">%</i><h2 class="vg-card-title">ROMI by channel · <span data-draw="selName">—</span></h2></div><span class="vg-note">Shopify + GA4 reconciliation · 25% margin · “all period” starts September 2: GA4 was not running in August</span></div>
+<div class="vg-tablewrap">
+<table class="vg-table" id="romi-table" data-source="xpaid" data-row-key="channel" data-by-month data-no-aug>
+<thead><tr><th data-field="channel">Channel</th><th data-field="spend" data-fmt="money">Spend</th><th data-field="orders" data-fmt="int">Shopify orders</th><th data-field="net" data-fmt="money">Order value</th><th data-field="roas" data-fmt="x" data-tone="roas">Shopify ROAS</th><th data-field="profit" data-fmt="money">25% profit − spend</th><th data-field="romi" data-fmt="pct" data-tone="romi">Shopify ROMI</th><th data-field="pf_roas" data-fmt="x">Account ROAS</th><th data-field="pf_romi" data-fmt="pct">Account ROMI</th></tr></thead>
+<tbody data-draw="tbl"></tbody>
+</table>
+</div>
+<p class="vg-def"><b>ROAS and ROMI.</b> ROAS = order value ÷ spend: revenue per $1 of ads — revenue, not profit. ROMI = (order value × margin − spend) ÷ spend: how much ads earned or lost after paying for themselves. At a 25% margin ads break even at a 4.0× ROAS (ROMI = 0%): above it ROMI is positive, below it negative. Example: Google for Nov 16–22 — $4,722 of orders on $1,568 spend, 3.01× ROAS; $4,722 × 25% − $1,568 = −$388, −25% ROMI.</p>
+<p class="vg-note">ROMI = (Shopify + GA4 reconciliation order value × 25% − spend) ÷ spend; the 25% margin is actual — see “Margin and unit economics”. Account ROMI — the same using the value the platform claimed. Break-even at a 25% margin is a 4.0× ROAS. Brand Search is people already searching for VIGO, so its ROMI is not incremental lift. The all-period window for ads is September 2 — November 22: GA4 wasn’t running in August.</p>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> the reconciliation attributes $40.5K on $17.8K spend — 2.27× ROAS, −43% ROMI at a 25% margin. No channel breaks even: Google Brand Search is closest (3.65× ROAS, −9% ROMI), but these are people already searching for VIGO. PMax and Shopping — −36%, Microsoft — −40%, Meta — −87%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> all-channel ROMI −35% → −33%, ROAS 2.58× → 2.68×. Google 2.98× → 3.01×: PMax and Shopping rose from 1.44× to 3.61×, brand fell from 6.9× to 1.8× (more orders — 6 vs 2 — but smaller ones). Meta — 1 order worth $882 (2.3×), Microsoft — no orders (was 5.3×).</li>
+<li><b>Meta from December:</b> as agreed with Netpeak, after Black Friday Meta is not judged directly on ROAS or ROMI: most of its budget moves to boosts (reach, engagement) and background retargeting. Meta’s −87% is the fact for September 2 — November 22, not a December target; return expectations sit with Google and Bing.</li></ul></details>
+<details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Spend per day", "spend_day", "money", "rel", "none"], ["Ad-attributed order value per day", "ads_net_day", "money"], ["Shopify ROAS", "roas", "x", "x"], ["Shopify ROMI (25%)", "romi", "pct", "pp"], ["Account ROAS", "x_pfroas:all", "x", "x", "none"], ["Google ROMI", "x_romi:Google Ads", "pct", "pp"], ["Meta ROMI", "x_romi:Meta Ads", "pct", "pp"], ["Microsoft ROMI", "x_romi:Microsoft Ads", "pct", "pp"], ["MER", "mer", "x", "x"]]'></div></div></details>
+</section>
+
+<section class="vg-card" id="sources">
+<div class="vg-card-head"><h2 class="vg-card-title">Where purchases came from</h2><span class="vg-note">all months · month filter does not apply</span></div>
+<p class="vg-note">Each order has one channel under the reconciliation rules. All 522 recorded GA4 purchases matched Shopify; this is not coverage of all Shopify orders. The cells use the exported order-level value_net. Its $360.5K total differs from period D2C Net Sales of $343.6K by $16.9K. Different return-date bases can contribute to that difference, but the bridge is not fully reconciled: nine orders disagree across versions. Do not treat the full difference as proven older-order returns. Direct and Search together are not a measure of purely organic demand.</p>
+<div class="vg-tablewrap">
+<table class="vg-table vg-mix" id="mix-table" data-source="mix">
+<thead><tr><th>Channel</th><th>August</th><th>September</th><th>October</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>Total</th><th>Share of value</th></tr></thead>
+<tbody data-draw="mixTable"></tbody>
+</table>
+</div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period:</b> Direct and Search (organic + untagged) account for 61% of D2C order value; paid channels under reconciliation — 11.2%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> order value $25.5K → $29.7K. Search (organic + untagged) rose from 16% to 35% of value, Direct from 33% to 36%, Google Ads holds at 16%. No visit data — 9% (was 16%). November’s first order from a Meta ad click — $882.</li>
+<li><b>What to do:</b> Validate UTMs, consent and recorded purchase sources. Keep Unknown unallocated; do not infer that all untracked orders came from ads.</li></ul></details>
+<details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Direct, share of value", "ms:Direct", "pct", "pp", "none"], ["Search (organic + untagged)", "ms:Search (organic + untagged)", "pct", "pp", "none"], ["No visit data", "ms:Unknown (no visit data)", "pct", "pp", "down"], ["Google Ads", "ms:Google Ads", "pct", "pp", "none"], ["All paid ads", "ms:paid", "pct", "pp", "none"], ["Coupon & cashback sites", "ms:Coupon & Cashback Sites", "pct", "pp", "none"]]'></div></div></details>
+<details class="vg-more vg-method"><summary>* Why August has no Google Ads, what the feed tag is, and why Direct is higher in August</summary><div class="vg-more-body">
+<p class="vg-note">* In August GA4 was not yet collecting data, and Google UTM tags sit in the tracking template and barely reach the site, so August orders from Google ads ended up in Search (organic + untagged) and Google Shopping (feed tag). Shopify puts the feed tag on both free product listings and PMax clicks; in September — November 22, 14 of 28 such orders turned out to be PMax clicks and were moved to Google Ads. PMax spent $9.4K in August, so most of the 25 August orders worth $12.3K are probably ads too. Values are summed by order after returns, so they differ from D2C Net Sales below ($343.6K), which subtracts all returns processed in the period, including those on orders placed before August 1.</p>
+<p class="vg-note"><b>Why Direct is higher in August.</b> Google tags don't reach the site, so some PMax clicks — from YouTube, Gmail and apps, where the browser doesn't pass the referrer — are recorded by Shopify as direct visits. Human sessions do not confirm this: PMax delivered 152 clicks a day in August and was almost stopped in September (13 clicks a day), while Direct sessions per day were 400 in August, 437 in September and 507 in October. The earlier “less PMax — less Direct” link came from bots, which are now excluded. Since September GA4 helps separate such orders: 19 orders that Shopify recorded as Direct were moved to ad channels. There is no GA4 for August, so judging by PMax volume, August Direct includes roughly 10–15 more ad orders. Without them direct demand is flat — about 3 orders a day across the period, and per day Direct in November ($1.2K for Nov 2–22) is below August ($1.5K) but returned to that level by the end of the month: $1.5K a day on Nov 16–22. October is weaker ($1.1K a day) because of returning customers: 11 versus 26 in September.</p>
+</div></details>
+</section>
+
+<section class="vg-card" id="funnel-top">
+<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">▼</i><h2 class="vg-card-title">Sales funnel · <span data-draw="selName">—</span></h2></div><span class="vg-note">site visits → orders, by channel</span></div>
+<ul class="vg-legend" aria-hidden="true"><li><span class="vg-sw" style="background:#1F9D63"></span>Direct</li><li><span class="vg-sw" style="background:#D4900A"></span>Search and Google Shopping</li><li><span class="vg-sw" style="background:#4C6FFF"></span>Ads: Google, Microsoft, Meta</li><li><span class="vg-sw" style="background:#A0A7B4"></span>Other: social, email, coupons, Shop, no data</li></ul>
+<div class="vg-funnel" data-draw="funnelDraw" data-source="funnel_v" style="min-height:420px"></div>
+<p class="vg-note">Methodology: funnel steps are human Shopify sessions (bots and China excluded) by visit source across the whole site, not filtered by customer type; D2C orders below the funnel are by last-visit channel, with Google, Microsoft and Meta ads identified via GA4 and tags; ad clicks come from the ad accounts; step widths are not to scale.</p>
+</section>
 
 <section class="vg-card" id="google">
 <div class="vg-card-head"><div class="vg-chan"><i class="ic-g">G</i><h2 class="vg-card-title">Google Ads · by month</h2></div></div>
@@ -409,8 +582,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> 58 orders worth $31.2K on $10.8K spend — 2.88× ROAS, −28% ROMI at a 25% margin. The account reports 1.4× more value than Shopify.</li><li><b>Nov 16–22 vs Nov 9–15:</b> spend per day $193 → $224, ROAS 2.98× → 3.01×, CPA $270 → $143: 11 reconciled orders vs 5, 15 account conversions vs 8. Shopping Low performers — 4 conversions worth $3.1K on $185; Medium income barely spent ($20).</li>
-<li><b>What to do:</b> Resolve source discrepancies and approve the BFCM media plan; defer structural PMax/tROAS experiments until after Dec 2.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> 58 orders worth $31.2K on $10.8K spend — 2.88× ROAS, −28% ROMI at a 25% margin. The account reports 1.4× more value than Shopify.</li><li><b>Nov 16–22 vs Nov 9–15:</b> spend per day $193 → $224, ROAS 2.98× → 3.01×, CPA $270 → $143: 11 reconciled orders vs 5, 15 account conversions vs 8. Shopping Low performers — 4 conversions worth $3.1K on $185; Medium income barely spent ($20).</li>
+<li><b>What to do after Black Friday:</b> brand as a negative keyword in PMax, PMax tROAS of at least 460–500% (break-even ≈4.1×), exact search on door sizes and models; re-export Netpeak’s October table from the account.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Spend per day", "g_spend_day", "money", "rel", "none"], ["Clicks per day", "g_clicks_day", "num1"], ["CTR", "g_ctr", "pct2", "pp"], ["CPC", "g_cpc", "money2", "rel", "down"], ["Account ROAS", "g_pfroas", "x", "x", "none"], ["Shopify orders", "g_orders", "int"], ["Order value per day", "g_net_day", "money"], ["Shopify ROAS", "g_roas", "x", "x"], ["ROMI (25%)", "g_romi", "pct", "pp"], ["CPA", "g_cpa", "money", "rel", "down"], ["Brand Search: ROAS", "x_roas:— Brand Search", "x", "x"], ["PMax & Shopping: ROAS", "x_roas:— PMax + Shopping (brand not isolated)", "x", "x"]]'></div></div></details>
 <details class="vg-more"><summary>Campaigns</summary><div class="vg-more-body">
 <p class="vg-note">Shopify + GA4 reconciliation — Shopify orders that GA4 attributed to a Google Ads click (gclid auto-tagging), value after discounts and returns. August: GA4 wasn't running, so Shopify attribution can't be calculated. The Shopify + GA4 reconciliation total covers September 2 — November 22. Account values exclude projected value; the conversion goal adds value for a new customer, so account ROAS may be overstated. UTM tags sit in the tracking template and barely reach the site; the old pre-Netpeak Shopping campaigns are paused: they are tied to the previous Merchant Center, while the new one (VIGO Industries) has been connected to Google Ads since September 9 and works through PMax. Since mid-November the report includes “NP / Shopping / Low performers from PMax”: for Nov 16–22 — $185 spend, 4 conversions worth $3.1K in the account.</p>
@@ -435,8 +608,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> 4 orders worth $2.11K on $4.01K spend — 0.53× ROAS, −87% ROMI. The account shows 13.8× mostly from view-through purchases.</li><li><b>Nov 16–22 vs Nov 9–15:</b> spend per day $51 → $54; link clicks 257 → 376, CTR 1.31% → 1.84%, CPC $1.39 → $1.01; the account shows 14 purchases worth $8.7K vs 7 worth $2.6K (23× account ROAS). Shopify has 1 order from a Meta click worth $882 (2.3×): the account reports 10× the reconciled revenue.</li>
-<li><b>What to do (agreed with Netpeak):</b> until the end of Black Friday — no sharp changes: current campaigns and budgets, launch the prepared sale creatives. After BF — no direct link to ROAS: most of the budget goes to boosts (engagement, awareness) and background retargeting, DPA closer to December; no Conversion Lift or geo tests. Still check purchase/UTM transmission — for accurate reporting.</li><li><b>How Meta is judged from December:</b> boosts — reach, frequency, CPM, engagement; retargeting — CTR, cost per click, site visits; Meta ROAS is shown for reference.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> 4 orders worth $2.11K on $4.01K spend — 0.53× ROAS, −87% ROMI. The account shows 13.8× mostly from view-through purchases.</li><li><b>Nov 16–22 vs Nov 9–15:</b> spend per day $51 → $54; link clicks 257 → 376, CTR 1.31% → 1.84%, CPC $1.39 → $1.01; the account shows 14 purchases worth $8.7K vs 7 worth $2.6K (23× account ROAS). Shopify has 1 order from a Meta click worth $882 (2.3×): the account reports 10× the reconciled revenue.</li>
+<li><b>What to do (agreed with Netpeak):</b> until the end of Black Friday — no sharp changes: current campaigns and budgets, launch the prepared sale creatives. After BF — no direct link to ROAS: most of the budget goes to boosts (engagement, awareness) and background retargeting, DPA closer to December; no Conversion Lift or geo tests. Still check purchase/UTM transmission — for accurate reporting.</li><li><b>How Meta is judged from December:</b> boosts — reach, frequency, CPM, engagement; retargeting — CTR, cost per click, site visits; Meta ROAS is shown for reference.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Spend per day", "m_spend_day", "money", "rel", "none"], ["CPM", "m_cpm", "money2", "rel", "down"], ["Link CTR", "m_ctr", "pct2", "pp"], ["Cost per click", "m_cpc", "money2", "rel", "down"], ["Link clicks per day", "m_clicks_day", "num1"], ["Account purchases", "m_pf", "int", "rel", "none"], ["of them by click", "m_pfclick", "int"], ["Account ROAS", "m_pfroas", "x", "x", "none"], ["Shopify orders", "m_orders", "int"], ["Shopify ROAS", "m_roas", "x", "x"]]'></div></div></details>
 <details class="vg-more"><summary>Campaigns</summary><div class="vg-more-body">
 <p class="vg-note">Meta platform data uses the exported attribution settings (7-day click / 1-day view); click and view results must be read separately. Reconciled Shopify orders use observed paid tags or GA4 sources; they do not inherit Meta’s 7-day window. Missing attribution does not prove zero sales impact. This reconciliation covers September 2–November 18, not August.</p>
@@ -459,8 +632,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> 16 orders worth $7.15K on $2.97K spend — 2.41× ROAS, −40% ROMI. Best — PMax: 3.81× on $1,057.</li><li><b>Nov 16–22 vs Nov 9–15:</b> spend per day unchanged (~$21), clicks 158 → 95, orders 1 → 0 (was $756, 5.3× ROAS). Shopping did not spend; November account conversions were not exported.</li>
-<li><b>What to do:</b> Explain the spend decline and confirm actual campaign status before any budget change.</li><li><b>Deviation from the agreement:</b> budgets were to stay unchanged until the end of Black Friday, yet Microsoft spend fell from ~$42 a day in October and ~$28 for Nov 2–8 to ~$20 for Nov 9–22; Shopping has not spent since November 16. Confirm with Netpeak whether this was intentional.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> 16 orders worth $7.15K on $2.97K spend — 2.41× ROAS, −40% ROMI. Best — PMax: 3.81× on $1,057.</li><li><b>Nov 16–22 vs Nov 9–15:</b> spend per day unchanged (~$21), clicks 158 → 95, orders 1 → 0 (was $756, 5.3× ROAS). Shopping did not spend; November account conversions were not exported.</li>
+<li><b>What to do:</b> Explain the spend decline and confirm actual campaign status before any budget change.</li><li><b>Deviation from the agreement:</b> budgets were to stay unchanged until the end of Black Friday, yet Microsoft spend fell from ~$42 a day in October and ~$28 for Nov 2–8 to ~$20 for Nov 9–22; Shopping has not spent since November 16. Confirm with Netpeak whether this was intentional.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Spend per day", "b_spend_day", "money", "rel", "none"], ["Clicks per day", "b_clicks_day", "num1"], ["CTR", "b_ctr", "pct2", "pp"], ["CPC", "b_cpc", "money2", "rel", "down"], ["Account ROAS", "b_pfroas", "x", "x", "none"], ["Shopify orders", "b_orders", "int"], ["Shopify ROAS", "b_roas", "x", "x"], ["ROMI (25%)", "b_romi", "pct", "pp"]]'></div></div></details>
 <details class="vg-more"><summary>By campaign: September 2 — November 22</summary><div class="vg-more-body">
 <div class="vg-tablewrap">
@@ -472,32 +645,9 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 </div></details>
 <p class="vg-note">Spend, clicks and conversions — Microsoft Ads account (VIGO, G145AJT9), exported 11/25/2026 (October 1 — November 22; November account conversions not exported) in US Eastern time. Orders — by GA4 (bing / cpc) and the Microsoft Ads tag in Shopify, without duplicates; campaign — by the GA4 campaign tag. 2 orders worth $420 without a campaign tag are not in the campaign breakdown. August — no Shopify attribution: GA4 wasn't running. The account shows a warning that one conversion goal has had no recent conversions, so account value may be incomplete.</p>
 </section>
-
-<section class="vg-card" id="funnel-top">
-<div class="vg-card-head"><div class="vg-chan"><i class="ic-g">▼</i><h2 class="vg-card-title">Sales funnel · <span data-draw="selName">—</span></h2></div><span class="vg-note">site visits → orders, by channel</span></div>
-<ul class="vg-legend" aria-hidden="true"><li><span class="vg-sw" style="background:#1F9D63"></span>Direct</li><li><span class="vg-sw" style="background:#D4900A"></span>Search and Google Shopping</li><li><span class="vg-sw" style="background:#4C6FFF"></span>Ads: Google, Microsoft, Meta</li><li><span class="vg-sw" style="background:#A0A7B4"></span>Other: social, email, coupons, Shop, no data</li></ul>
-<div class="vg-funnel" data-draw="funnelDraw" data-source="funnel_v" style="min-height:420px"></div>
-<p class="vg-note">Methodology: funnel steps are human Shopify sessions (bots and China excluded, as in Terry’s report) by visit source across the whole site, not filtered by customer type; D2C orders below the funnel are by last-visit channel, with Google, Microsoft and Meta ads identified via GA4 and tags; ad clicks come from the ad accounts; step widths are not to scale.</p>
-</section>
-
-<section class="vg-card" id="sources">
-<div class="vg-card-head"><h2 class="vg-card-title">Where purchases came from</h2><span class="vg-note">all months · month filter does not apply</span></div>
-<p class="vg-note">Each order has one channel under the reconciliation rules. All 522 recorded GA4 purchases matched Shopify; this is not coverage of all Shopify orders. The cells use the exported order-level value_net. Its $360.5K total differs from period D2C Net Sales of $343.6K by $16.9K. Different return-date bases can contribute to that difference, but the bridge is not fully reconciled: nine orders disagree across versions. Do not treat the full difference as proven older-order returns. Direct and Search together are not a measure of purely organic demand.</p>
-<div class="vg-tablewrap">
-<table class="vg-table vg-mix" id="mix-table" data-source="mix">
-<thead><tr><th>Channel</th><th>August</th><th>September</th><th>October</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>Total</th><th>Share of value</th></tr></thead>
-<tbody data-draw="mixTable"></tbody>
-</table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period:</b> Direct and Search (organic + untagged) account for 61% of D2C order value; paid channels under reconciliation — 11.2%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> order value $25.5K → $29.7K. Search (organic + untagged) rose from 16% to 35% of value, Direct from 33% to 36%, Google Ads holds at 16%. No visit data — 9% (was 16%). November’s first order from a Meta ad click — $882.</li>
-<li><b>What to do:</b> Validate UTMs, consent and recorded purchase sources. Keep Unknown unallocated; do not infer that all untracked orders came from ads.</li></ul></div>
-<details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Direct, share of value", "ms:Direct", "pct", "pp", "none"], ["Search (organic + untagged)", "ms:Search (organic + untagged)", "pct", "pp", "none"], ["No visit data", "ms:Unknown (no visit data)", "pct", "pp", "down"], ["Google Ads", "ms:Google Ads", "pct", "pp", "none"], ["All paid ads", "ms:paid", "pct", "pp", "none"], ["Coupon & cashback sites", "ms:Coupon & Cashback Sites", "pct", "pp", "none"]]'></div></div></details>
-<details class="vg-more vg-method"><summary>* Why August has no Google Ads, what the feed tag is, and why Direct is higher in August</summary><div class="vg-more-body">
-<p class="vg-note">* In August GA4 was not yet collecting data, and Google UTM tags sit in the tracking template and barely reach the site, so August orders from Google ads ended up in Search (organic + untagged) and Google Shopping (feed tag). Shopify puts the feed tag on both free product listings and PMax clicks; in September — November 22, 14 of 28 such orders turned out to be PMax clicks and were moved to Google Ads. PMax spent $9.4K in August, so most of the 25 August orders worth $12.3K are probably ads too. Values are summed by order after returns, so they differ from D2C Net Sales below ($343.6K), which subtracts all returns processed in the period, including those on orders placed before August 1.</p>
-<p class="vg-note"><b>Why Direct is higher in August.</b> Google tags don't reach the site, so some PMax clicks — from YouTube, Gmail and apps, where the browser doesn't pass the referrer — are recorded by Shopify as direct visits. Human sessions do not confirm this: PMax delivered 152 clicks a day in August and was almost stopped in September (13 clicks a day), while Direct sessions per day were 400 in August, 437 in September and 507 in October. The earlier “less PMax — less Direct” link came from bots, which are now excluded. Since September GA4 helps separate such orders: 19 orders that Shopify recorded as Direct were moved to ad channels. There is no GA4 for August, so judging by PMax volume, August Direct includes roughly 10–15 more ad orders. Without them direct demand is flat — about 3 orders a day across the period, and per day Direct in November ($1.2K for Nov 2–22) is below August ($1.5K) but returned to that level by the end of the month: $1.5K a day on Nov 16–22. October is weaker ($1.1K a day) because of returning customers: 11 versus 26 in September.</p>
-</div></details>
-</section>
 
+<div class="vg-zone" id="part-site"><div class="vg-part"><span class="vg-part-n">3</span><div><p class="vg-part-t">Site, products and discounts</p><p class="vg-part-s">Conversion, funnel, categories, returns and discount codes</p></div></div>
 <section class="vg-card" id="products">
 <div class="vg-card-head"><div class="vg-chan"><i class="ic-s">₪</i><h2 class="vg-card-title">Products and categories · <span data-draw="selName">—</span></h2></div></div>
 <p class="vg-def"><b>How to read.</b> Categories use the same orders as the headline KPI: test orders with a 100% discount are excluded, so category totals match the store total. “Returns” are returns processed in the selected period, even if the order itself was earlier. So this is not the share of buyers who returned a product: in a single month returns can be close to sales.</p>
@@ -509,8 +659,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period:</b> shower doors — 42.4% of D2C gross sales, returns at 7.1% of category sales. Shower enclosures — $27.9K of returns, 51.7% of category sales (the period includes returns of older orders).</li><li><b>Nov 16–22 vs Nov 9–15:</b> doors 51% → 53% of sales; panels grew from 5% to 17% ($1.3K → $4.7K), tub doors fell from 16% to 8%, enclosures from 10% to under 3%.</li>
-<li><b>What to do:</b> Collect enclosure return reasons and prioritize verified product guidance.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period:</b> shower doors — 42.4% of D2C gross sales, returns at 7.1% of category sales. Shower enclosures — $27.9K of returns, 51.7% of category sales (the period includes returns of older orders).</li><li><b>Nov 16–22 vs Nov 9–15:</b> doors 51% → 53% of sales; panels grew from 5% to 17% ($1.3K → $4.7K), tub doors fell from 16% to 8%, enclosures from 10% to under 3%.</li>
+<li><b>What to do:</b> Collect enclosure return reasons and prioritize verified product guidance.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Shower doors, share of sales", "cs:Shower doors", "pct", "pp", "none"], ["Tub screens and doors", "cs:Tub screens and doors", "pct", "pp", "none"], ["Shower panels", "cs:Shower panels", "pct", "pp", "none"], ["Shower enclosures", "cs:Shower enclosures", "pct", "pp", "none"], ["Bathroom faucets", "cs:Bathroom faucets", "pct", "pp", "none"], ["Doors: net sales per day", "cn:Shower doors", "money"], ["Doors: returns ÷ sales", "cr:Shower doors", "pct", "pp", "down"], ["Enclosures: returns ÷ sales", "cr:Shower enclosures", "pct", "pp", "down"]]'></div></div></details>
 <details class="vg-more"><summary>Top 15 products and notes</summary><div class="vg-more-body">
 <p class="vg-note">Categories are grouped from Shopify product types. A return is counted in the month it was processed, so in a single month the return rate can exceed 100%. Units — for the whole period only. “Shipping protection” is the paid Shipping Protection add-on in the order.</p>
@@ -531,15 +681,15 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> $21.3K of door sales was attributed to ads (17.4% of the category); tub doors have the highest share at 26.4%; panels — 5.7%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> ads’ share of door sales 17% → 24%, of tub doors 23% → 29%; panels got ad-driven sales for the first time in November (10%).</li>
-<li><b>What to do:</b> Plan assortment and panel tests after Dec 2; agree the campaign structure and test budget with PPC.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period (Sep 2 — Nov 22):</b> $21.3K of door sales was attributed to ads (17.4% of the category); tub doors have the highest share at 26.4%; panels — 5.7%.</li><li><b>Nov 16–22 vs Nov 9–15:</b> ads’ share of door sales 17% → 24%, of tub doors 23% → 29%; panels got ad-driven sales for the first time in November (10%).</li>
+<li><b>What to do:</b> Plan assortment and panel tests after Dec 2; agree the campaign structure and test budget with PPC.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Shower doors", "ca:Shower doors", "pct", "pp", "none"], ["Tub screens and doors", "ca:Tub screens and doors", "pct", "pp", "none"], ["Shower panels", "ca:Shower panels", "pct", "pp", "none"], ["Shower enclosures", "ca:Shower enclosures", "pct", "pp", "none"], ["Bathroom faucets", "ca:Bathroom faucets", "pct", "pp", "none"]]'></div></div></details>
 <p class="vg-note">Each order's value after discounts and returns is split across categories in proportion to item prices. Ads — by reconciliation using GA4 and Shopify tags. Window — since September 2: no GA4 data for August.</p>
 
 </div></details>
 <details class="vg-more"><summary>Returns by product type</summary><div class="vg-more-body">
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period:</b> returns are 15.4% of gross sales; 62.9% of all returns are shower enclosures (Neo-Angle, Rectangle, Winslow) and products without a type in Shopify.</li><li><b>Nov 16–22 vs Nov 9–15:</b> returns in the period 6.2% → 7.1% of gross sales; tub doors — 35% of the category’s sales for the week. Reasons are in “Returns and cancellations by reason”.</li>
-<li><b>What to do:</b> Build order-date return cohorts and record reasons; keep tax treatment consistent.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period:</b> returns are 15.4% of gross sales; 62.9% of all returns are shower enclosures (Neo-Angle, Rectangle, Winslow) and products without a type in Shopify.</li><li><b>Nov 16–22 vs Nov 9–15:</b> returns in the period 6.2% → 7.1% of gross sales; tub doors — 35% of the category’s sales for the week. Reasons are in “Returns and cancellations by reason”.</li>
+<li><b>What to do:</b> Build order-date return cohorts and record reasons; keep tax treatment consistent.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Returns ÷ gross", "ret_rate", "pct", "pp", "down"], ["Enclosures: returns ÷ sales", "cr:Shower enclosures", "pct", "pp", "down"], ["Doors: returns ÷ sales", "cr:Shower doors", "pct", "pp", "down"], ["Tub doors: returns ÷ sales", "cr:Tub screens and doors", "pct", "pp", "down"]]'></div></div></details>
 <details class="vg-more"><summary>Returns by product type</summary><div class="vg-more-body">
 <div class="vg-tablewrap">
@@ -555,11 +705,11 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 
 <section class="vg-card" id="refunds">
 <div class="vg-card-head"><div class="vg-chan"><i class="ic-r">↩</i><h2 class="vg-card-title">Returns and cancellations by reason</h2></div><span class="vg-note">by refund date · Aug 1 — Nov 22 · D2C excl. B2B · filter does not apply</span></div>
-<div class="vg-insight"><b>Key points</b><ul class="vg-ins">
+<details class="vg-insight vg-ins-fold"><summary><b>Key points</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins">
 <li><b>$69.3K was refunded over the period across 112 refunds.</b> Half of it is cancellations by the team ($34.1K, 33 orders), another $15.1K is cancellations at the customer’s request and $5.7K — out of stock. Returns after delivery (RMA) — $5.5K (20).</li>
 <li><b>Damage and delivery problems — $6.7K (11 refunds):</b> direct glass losses and a reason to agree carrier compensation. Team cancellations should be broken down by reason (out of stock, price error, suspected fraud) — to see which of them can be prevented.</li>
 <li><b>November is lower so far:</b> $7.2K for Nov 2–22 vs $17.1K in October — returns on November orders are still to come.</li>
-</ul></div>
+</ul></details>
 <div class="vg-tablewrap"><table class="vg-table">
 <thead><tr><th>Reason</th><th>Aug</th><th>Sep</th><th>Oct*</th><th>Nov 2–8</th><th>Nov 9–15</th><th>Nov 16–22</th><th>Total</th><th>Refunds</th><th>Share</th></tr></thead>
 <tbody>
@@ -589,8 +739,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period:</b> site conversion is 0.68%; the bottleneck is the cart → checkout step: 71% for the period, 78% in September.</li><li><b>Nov 16–22 vs Nov 9–15:</b> conversion 0.66% → 0.89% — the highest of all periods. Growth came at add-to-cart (2.48% → 3.12% of sessions) and payment (39% → 45% of checkouts); search 0.45% → 0.83%, Direct 0.86% → 1.04%. 64% of carts reach checkout.</li>
-<li><b>What to do:</b> Complete mobile/cart/shipping/code/payment QA before peak and record defects. Estimated gains are scenarios, not forecasts.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period:</b> site conversion is 0.68%; the bottleneck is the cart → checkout step: 71% for the period, 78% in September.</li><li><b>Nov 16–22 vs Nov 9–15:</b> conversion 0.66% → 0.89% — the highest of all periods. Growth came at add-to-cart (2.48% → 3.12% of sessions) and payment (39% → 45% of checkouts); search 0.45% → 0.83%, Direct 0.86% → 1.04%. 64% of carts reach checkout.</li>
+<li><b>What to do:</b> before the December Sale starts on December 3, test the cart, code entry, shipping calculation and payment on mobile; hand defects to the developer. Estimated gains are scenarios, not forecasts.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Visits per day", "sess_day", "num1"], ["Added to cart, % of visits", "cart_rate", "pct2", "pp"], ["Reached checkout, % of carts", "checkout_rate", "pct", "pp"], ["Purchased, % of checkouts", "complete_rate", "pct", "pp"], ["Site conversion", "conv", "pct2", "pp"], ["Direct conversion", "conv_direct", "pct2", "pp"], ["Search conversion", "conv_search", "pct2", "pp"]]'></div></div></details>
 <details class="vg-more"><summary>Conversion by GA4 channel · September — November</summary><div class="vg-more-body">
 <div class="vg-tablewrap">
@@ -608,8 +758,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <ul class="vg-legend" aria-hidden="true"><li><span class="vg-sw" data-swatch="0"></span>Desktop</li><li><span class="vg-sw" data-swatch="1"></span>Mobile</li></ul>
 <div class="vg-chart" data-draw="convChart" data-source="funnel_dev_v"></div>
 <p class="vg-note">Purchase conversion — share of visits that ended in an order, by month.</p>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period:</b> on mobile 1.8% of visits add to cart versus 3.6% on desktop, but a started checkout completes more often (42% vs 34%). If mobile conversion caught up with desktop — about 64 more purchases a month (upper estimate).</li><li><b>Nov 16–22 vs Nov 9–15:</b> mobile conversion nearly doubled — 0.40% → 0.72%, mobile add-to-cart 1.51% → 2.55%; desktop 1.00% → 1.10%. The device gap narrowed.</li>
-<li><b>What to do:</b> Identify affected PDP/category/landing pages and performance issues first; test design changes after Dec 2.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period:</b> on mobile 1.8% of visits add to cart versus 3.6% on desktop, but a started checkout completes more often (42% vs 34%). If mobile conversion caught up with desktop — about 64 more purchases a month (upper estimate).</li><li><b>Nov 16–22 vs Nov 9–15:</b> mobile conversion nearly doubled — 0.40% → 0.72%, mobile add-to-cart 1.51% → 2.55%; desktop 1.00% → 1.10%. The device gap narrowed.</li>
+<li><b>What to do:</b> Identify affected PDP/category/landing pages and performance issues first; test design changes after Dec 2.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Desktop: conversion", "dev_conv:Desktop", "pct2", "pp"], ["Mobile: conversion", "dev_conv:Mobile", "pct2", "pp"], ["Desktop: add to cart", "dev_cart:Desktop", "pct2", "pp"], ["Mobile: add to cart", "dev_cart:Mobile", "pct2", "pp"], ["Desktop: checkout → purchase", "dev_done:Desktop", "pct", "pp"], ["Mobile: checkout → purchase", "dev_done:Mobile", "pct", "pp"], ["Mobile visits per day", "dev_sess:Mobile", "num1", "rel", "none"]]'></div></div></details>
 <details class="vg-more"><summary>Funnel by step and device</summary><div class="vg-more-body">
 <div class="vg-tablewrap">
@@ -631,8 +781,8 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <tbody data-draw="tbl"></tbody>
 </table>
 </div>
-<div class="vg-insight"><b>Takeaway</b><ul class="vg-ins"><li><b>All period:</b> discounts are 3.9% of gross sales; a promo code was used in 39.1% of D2C orders, VIGO5 in 139. Coupon and cashback sites — 22 orders, partner codes — 84 orders worth $51.6K of gross sales.</li><li><b>Nov 16–22 vs Nov 9–15:</b> orders with a code 49% → 37%, discounts 5.4% → 3.8% of gross; VIGO5 — 10 orders in both weeks. No 100%-code orders (8 worth $1.8K the week before).</li>
-<li><b>What to do:</b> Confirm the actual BFCM offer and stacking rules across site, ads and email; do not assume the old BF −7% proposal is approved.</li></ul></div>
+<details class="vg-insight vg-ins-fold"><summary><b>Takeaway</b><span class="vg-ins-hint"></span></summary><ul class="vg-ins"><li><b>All period:</b> discounts are 3.9% of gross sales; a promo code was used in 39.1% of D2C orders, VIGO5 in 139. Coupon and cashback sites — 22 orders, partner codes — 84 orders worth $51.6K of gross sales.</li><li><b>Nov 16–22 vs Nov 9–15:</b> orders with a code 49% → 37%, discounts 5.4% → 3.8% of gross; VIGO5 — 10 orders in both weeks. No 100%-code orders (8 worth $1.8K the week before).</li>
+<li><b>What to do:</b> from December 3 — the December Sale: DECEMBER5 (5%) on 32 best sellers and LASTCALL10 (10%) on liquidation; we recommend pausing TAKE10, VIGOTAKE10 and EARLY10 for Dec 3–31 and ending VIGOBF10 on December 2. CJ rates of 3–6% for coupon sites.</li></ul></details>
 <details class="vg-more"><summary>Comparison with the previous period</summary><div class="vg-more-body"><div class="vg-cmp" data-draw="cmp" data-rows='[["Orders with a promo code", "code_share", "pct", "pp", "none"], ["Discounts ÷ gross", "disc_pct", "pct", "pp", "down"], ["Share of orders with VIGO5", "vigo5_share", "pct", "pp", "none"]]'></div></div></details>
 <details class="vg-more"><summary>All codes and notes</summary><div class="vg-more-body">
 <h3 class="vg-card-sub" style="margin:0">Codes · <span data-draw="selName">all period</span></h3>
@@ -645,6 +795,22 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <p class="vg-note">Public codes (VIGO5, TAKE10, NEW10 etc.) are visible to everyone: in emails, on the site and already on coupon sites. Personal codes like NAME5-1234, AMANDA10, EMMA10 belong to partners and ambassadors. Single-use 100% codes are gifts or replacements; NETPEAKTEST100 — Netpeak test orders. “No code” — automatic discounts without a promo code. Discount rate — discount amount ÷ gross sales of orders with this code.</p>
 </div></details>
 </section>
+</div>
+
+<div class="vg-zone vg-zone-ref" id="part-ref"><div class="vg-part"><span class="vg-part-n">i</span><div><p class="vg-part-t">Reference</p><p class="vg-part-s">Glossary, how attribution works, data sources and update status</p></div></div>
+<section class="vg-card" id="glossary"><div class="vg-card-head"><h2 class="vg-card-title">Glossary</h2></div><details class="vg-more"><summary>Show terms in plain words</summary><div class="vg-more-body"><ul class="vg-def" style="margin:0;padding-left:1.2em">
+<li><b>Net Sales</b> — sales after discounts, cancellations and refunds, excluding taxes and shipping.</li>
+<li><b>D2C</b> — direct sales to buyers through the website; B2B orders (contractors, wholesale) are not in the dashboard.</li>
+<li><b>Margin before ads</b> — what is left from sales after product cost, shipping, pick &amp; pack and payment fees; for VIGO it is 25%.</li>
+<li><b>ROAS</b> — sales per $1 of ads. At a 25% margin ads pay back only at a 4.0× ROAS or higher.</li>
+<li><b>ROMI</b> — how much ads earned or lost per $1 after paying for themselves: −43% means 43 cents lost on every $1 of ads.</li>
+<li><b>MER</b> — all store sales per $1 of ads, including people who would have bought anyway.</li>
+<li><b>Shopify + GA4 reconciliation</b> — our count: each Shopify order goes to one channel by the visit before purchase and link tags, with no double counting.</li>
+<li><b>Ad account</b> — the platform’s own report (Google Ads, Meta, Microsoft). Platforms claim purchases by their own rules, so their numbers are higher than real ones.</li>
+<li><b>Cost per customer (paid CAC)</b> — ad spend ÷ the number of new buyers who came from ads.</li>
+<li><b>Direct</b> — a direct visit: the person typed the address, opened a bookmark or came back without a source tag.</li>
+<li><b>PMax, Brand Search, Shopping</b> — Google campaign types: automated across all Google surfaces, search for the word “VIGO”, and product listing ads.</li>
+</ul></div></details></section>
 
 <section class="vg-card" id="attribution"><div class="vg-card-head"><h2 class="vg-card-title">How attribution works</h2></div><details class="vg-more"><summary>Show attribution rules, formulas and source differences</summary><div class="vg-more-body"><p><b>Three reporting levels answer different questions.</b> Shopify is the store sales source. Current channel tables use our Shopify + GA4 reconciliation. Native Shopify Last Non-Direct Click is available in the separate PPC report and has not been loaded here for the full period.</p><div class="vg-tablewrap"><table class="vg-table"><thead><tr><th>Level</th><th>What is counted</th><th>Use</th></tr></thead><tbody><tr><td class="vg-txt">Shopify · store sales</td><td class="vg-txt">D2C Net Sales = gross sales − discounts − returns booked in the period, excluding tax and shipping.</td><td class="vg-txt">Store sales performance; a return of an older order reduces the current reporting period.</td></tr><tr><td class="vg-txt">Shopify + GA4 reconciliation · current tables</td><td class="vg-txt">Each order goes to one channel, no double counting. The channel comes from the purchase visit (GA4) and the Shopify UTM tag. Our rules, not a Shopify report: if someone came from an ad but bought after a direct visit, the order may go to Direct.</td><td class="vg-txt">All current channel tables. Every month is counted the same way, so trends are comparable. ROAS may drop once returns are reconciled.</td></tr><tr><td class="vg-txt">Shopify Last Non-Direct Click (LND)</td><td class="vg-txt">The last recorded non-direct source in the native Shopify report. A subsequent direct visit may not replace it.</td><td class="vg-txt"><b>How it helps:</b> right now we and Netpeak count orders by channel differently (we use our reconciliation, Netpeak uses its own), so the numbers don't match. If both sides use Shopify LND, the numbers will be the same. If someone clicks an ad, then comes back directly and buys, the order stays with the last non-direct source (for example, the ad) instead of falling into Direct — over the full period Direct is currently ~41% of D2C sales.<br><b>Where it is shown:</b> not yet — full-period LND data has not been loaded into the dashboard. Once agreed with Netpeak, we will add a “Shopify LND” column next to the current reconciliation in “Where purchases came from”, “ROMI by channel” and “Customer acquisition cost”. Current numbers stay as they are.</td></tr><tr><td class="vg-txt">Google / Meta / Microsoft platforms</td><td class="vg-txt">Conversions and value under each platform’s attribution model, window and reporting date. Separate Meta click-through and view-through results.</td><td class="vg-txt">Platform diagnostics and optimization. Platforms may claim the same purchase; conversion counts and value are not additive.</td></tr></tbody></table></div>
 <details class="vg-more"><summary>How an order gets its channel: rules and example</summary><div class="vg-more-body"><ol>
@@ -658,10 +824,10 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 <li><b>Reconciled ROAS</b> = sum of attributed orders’ value_net ÷ channel spend. Orders enter periods by order date. value_net is the exported value after discounts and recorded returns; completeness and consistent tax treatment remain unverified. This is not final ROAS after all returns.</li>
 <li><b>CPA</b> = spend ÷ attributed orders; <b>Paid CAC</b> = spend ÷ attributed new customers. A zero denominator means unavailable, not zero cost.</li>
 <li><b>Three-channel MER</b> = D2C Net Sales ÷ (Google + Meta + Microsoft spend). Excludes TikTok, possible Shop Campaigns spend, fees and other marketing costs. Dashboard Meta spend is account-wide; Netpeak separates performance and boosts.</li>
-<li><b>Modeled ROMI</b> = (attributed value × 25% − media spend) ÷ media spend. 25% is the actual contribution before advertising: Shopify sales minus product cost, shipping and pick &amp; pack from VIGO’s cost file and payment fees (estimated at 2.5%), Aug 1 — Nov 22. Break-even is a 4.0× ROAS. This is neither accounting profit nor measured incremental lift.</li>
+<li><b>Modeled ROMI</b> = (attributed value × 25% − media spend) ÷ media spend. 25% is the actual margin before advertising: Shopify sales minus product cost, shipping and pick &amp; pack from VIGO’s cost file and payment fees (estimated at 2.5%), Aug 1 — Nov 22. Break-even is a 4.0× ROAS. This is neither accounting profit nor measured incremental lift.</li>
 <li>Store Net Sales books returns by processing date. Cohort ROAS should deduct returns belonging to that order cohort as of a specified cutoff. These totals need not match. Exclude tax and shipping consistently; never deduct returns twice.</li>
 <li>Store sales cover Aug 1–Nov 22, 2026. Reconciled channel ROAS covers Sep 2–Nov 22. GA4 was unavailable in August, so this reconciliation is unavailable; that does not imply native Shopify attribution cannot be obtained for August.</li>
-<li>November uses Monday–Sunday weeks, as in Netpeak’s reports: Nov 2–8, 9–15 and 16–22; November 1 (a Sunday) belongs to October. Compare daily pace and calculate rates from totals. Recent periods remain provisional because conversions and returns can arrive later.</li>
+<li>November uses Monday–Sunday weeks: Nov 2–8, 9–15 and 16–22; November 1 (a Sunday) belongs to October. Compare daily pace and calculate rates from totals. Recent periods remain provisional because conversions and returns can arrive later.</li>
 </ul></div></details>
 <details class="vg-more"><summary>Why sources differ and what remains open</summary><div class="vg-more-body"><ul>
 <li>Models, click/view windows, reporting dates, time zones, consent, missing tags, campaign scope, taxes and returns can differ. A discrepancy alone proves neither tracking failure nor zero channel contribution. Aim for explained differences rather than forced equality.</li>
@@ -672,8 +838,42 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 </ul></div></details></div></details>
 </section>
 
-
 <details class="vg-details vg-method" id="method"><summary>Sources and update status</summary><p class="vg-note">Static snapshot, not a live feed. Underlying exports: November 12; November by week (Nov 2–8, 9–15, 16–22), October incl. November 1 and revised totals — November 25. Methodology and recommendations revised November 19 using the Netpeak Action Plan, VIGO analytics note and PPC reconciliation/audit dated November 16–17. Source documents may disagree; open items are listed above. No new live account verification is implied.</p></details>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 </div>
 <p class="vg-foot">Dashboard snapshot as of November 25, 2026. Data: Shopify, GA4, Google Ads, Meta Ads, Microsoft Ads — August 1 — November 22, 2026.</p>
@@ -1528,6 +1728,122 @@ dash.draw('salesChart', function (el) {
   var rows = d.data.filter(function (r) { return r.month !== 'all'; }).map(function (r) { return {label: lab[r.month] || r.label, net: vgNum(r.net), ret: vgNum(r.returns), disc: vgNum(r.discounts)}; });
   el.setAttribute('aria-label', 'Gross sales by month: net sales, returns and discounts');
   vgStack(el, rows, ['net', 'ret', 'disc'], ['Net sales', 'Returns', 'Discounts'], function (r) { return r.net; });
+});
+
+
+(function () {
+  var A = {all: [56819, 0.17], '2026-08': [11821, 0.13], '2026-09': [21438, 0.23], '2026-10': [15343, 0.17], '2026-11a': [3885, 0.19], '2026-11b': [2654, 0.10], '2026-11c': [5944, 0.20]};
+  dash.draw('afterAds', function (el) { var a = A[vgMonth()]; el.textContent = a ? vgFmt.k(a[0]) : '—'; });
+  dash.draw('afterAdsPct', function (el) { var a = A[vgMonth()]; el.textContent = a ? Math.round(a[1] * 100) + '% of sales · $' + Math.round(a[1] * 100) + ' of every $100' : '—'; });
+})();
+dash.draw('periodConcl', function (el) {
+  var m = vgMonth();
+  el.querySelectorAll('.vg-week').forEach(function (a) { a.hidden = a.dataset.period !== m; });
+});
+var vgOrd = function (n, w) { return n + ' ' + (n === 1 ? w : w + 's'); };
+dash.draw('attrFacts', function (tbody) {
+  var m = vgMonth();
+  tbody.replaceChildren();
+  var add = function (cells, cls) { var tr = document.createElement('tr'); if (cls) tr.className = cls; cells.forEach(function (c) { var td = document.createElement('td'); if (c.span) td.colSpan = c.span; td.innerHTML = c.html != null ? c.html : c; tr.appendChild(td); }); tbody.appendChild(tr); };
+  if (m === '2026-08') { add([{span: 5, html: 'GA4 was not collecting data in August yet, so there is no channel reconciliation for August. Pick September, October or a November week.'}]); return; }
+  var x = dash.data('xpaid'), at = dash.data('meta_attr');
+  if (x.status !== 'ok') { add([{span: 5, html: 'Failed to load'}]); return; }
+  var sub = function (t) { return '<span class="vg-sub">' + t + '</span>'; };
+  var ms = m === 'all' ? ['2026-09', '2026-10', '2026-11a', '2026-11b', '2026-11c'] : [m];
+  var view = '';
+  if (at.status === 'ok') {
+    var ar = at.data.filter(function (r) { return ms.indexOf(r.month) >= 0 && r.purchases_view != null && r.purchases_view !== ''; });
+    if (ar.length) { var pv = 0, pt = 0, vv = 0, vt = 0; ar.forEach(function (r) { pv += +r.purchases_view; pt += +r.purchases; vv += +r.value_view; vt += +r.value; }); view = sub('from an ad view without a click: ' + pv + ' of ' + pt + ' purchases, ' + vgFmt.money(vv) + ' of ' + vgFmt.money(vt) + (ar.length < ms.length ? ' (September — October)' : '')); }
+    else view = sub('no click/view split for the November weeks');
+  }
+  x.data.filter(function (r) { return r.month === m && !r.total; }).forEach(function (r) {
+    var isSub = r.channel.charAt(0) === '—';
+    var cab = r.pf_value != null ? '<b>' + vgOrd(Math.round(r.pf_orders), 'purchase') + ' · ' + vgFmt.money(r.pf_value) + '</b>' + sub('account ROAS ' + vgFmt.x(r.pf_roas)) : '<span class="vg-off">account not exported for these weeks</span>';
+    if (r.channel === 'Meta Ads') cab += view;
+    if (r.channel === 'Microsoft Ads' && m === 'all' && r.pf_value != null) cab += sub('account — September and October only');
+    var fact = '<b>' + vgOrd(r.orders || 0, 'order') + ' · ' + vgFmt.money(r.net || 0) + '</b>' + sub('ROAS ' + (r.roas != null ? vgFmt.x(r.roas) : '—'));
+    if (r.channel === 'Microsoft Ads' && m === 'all' && r.pf_value != null) { var so = x.data.filter(function (q) { return q.channel === 'Microsoft Ads' && (q.month === '2026-09' || q.month === '2026-10'); }).reduce(function (a, q) { return a + (+q.net || 0); }, 0); r = Object.assign({}, r, {gap: so ? r.pf_value / so : null, msNote: true}); }
+    var gap = r.pf_value == null ? '<span class="vg-off">—</span>' : !r.net ? '<b>0 in Shopify</b>' + sub('account claimed ' + vgFmt.money(r.pf_value)) : '<b>×' + vgFmt.num1(r.gap) + '</b>' + sub(r.msNote ? 'vs the reconciliation for the same September — October' : r.gap > 3 ? 'mostly purchases the site did not link to a click' : r.gap > 1.2 ? 'part of the purchases counted by the account window' : r.gap < 0.85 ? 'the reconciliation found more than the account' : 'account and reconciliation are close');
+    add([{html: (isSub ? '<span class="vg-subch">' + r.channel.replace('— ', '') + '</span>' : '<b>' + r.channel + '</b>')}, {html: vgFmt.money(r.spend || 0)}, {html: cab}, {html: fact}, {html: gap}], isSub ? 'vg-facts-sub' : '');
+  });
+  var tot = x.data.filter(function (r) { return r.month === m && r.total; })[0];
+  if (tot) add([{html: '<b>All paid channels</b>'}, {html: '<b>' + vgFmt.money(tot.spend) + '</b>'}, {html: '<span class="vg-off">not summed: one purchase can sit in several accounts</span>'}, {html: '<b>' + vgOrd(tot.orders, 'order') + ' · ' + vgFmt.money(tot.net) + '</b>' + sub('ROAS ' + vgFmt.x(tot.roas))}, {html: ''}], 'vg-total');
+});
+dash.draw('attrTable', function (tbody) {
+  var m = vgMonth();
+  tbody.replaceChildren();
+  var add = function (cells) { var tr = document.createElement('tr'); cells.forEach(function (c) { var td = document.createElement('td'); if (typeof c === 'string') td.textContent = c; else { if (c.span) td.colSpan = c.span; td.innerHTML = c.html; } tr.appendChild(td); }); tbody.appendChild(tr); };
+  if (m === '2026-08') { add([{span: 5, html: 'GA4 was not collecting data in August yet, so channels are not reconciled for August. Pick September, October or a November week.'}]); return; }
+  var x = dash.data('xpaid'), mo = dash.data('months'), meta = dash.data('meta');
+  if (x.status !== 'ok') { add([{span: 5, html: 'Failed to load'}]); return; }
+  var row = function (ch) { return x.data.filter(function (r) { return r.month === m && r.channel === ch; })[0] || {}; };
+  var G = row('Google Ads'), M = row('Meta Ads'), B = row('Microsoft Ads');
+  var pill = function (v, neutral) { if (v == null || !isFinite(v)) return '<span class="vg-off">—</span>'; var cls = neutral ? 'tone-none' : v >= 4 ? 'tone-good' : v >= 3 ? 'tone-warn' : 'tone-bad'; return '<span class="vg-pill ' + cls + '">' + vgFmt.x(v) + '</span>'; };
+  var sub = function (t) { return '<span class="vg-sub">' + t + '</span>'; };
+  var fact = function (r, neutral) { return r.spend ? pill(r.roas, neutral) + sub(vgOrd(r.orders || 0, 'order') + ' worth ' + vgFmt.money(r.net || 0) + ' · spend ' + vgFmt.money(r.spend)) : '<span class="vg-off">no spend</span>'; };
+  var pf = function (r, win) { return (r.pf_roas != null ? '<b>' + vgFmt.x(r.pf_roas) + '</b>' : '<span class="vg-off">account not exported for these weeks</span>') + sub(win); };
+  var net = 0; if (mo.status === 'ok') { var mr = mo.data.filter(function (r) { return r.month === m; })[0]; net = mr ? +mr.net : 0; }
+  var ms = m === 'all' ? ['2026-09', '2026-10', '2026-11a', '2026-11b', '2026-11c'] : [m];
+  var mt = meta.status === 'ok' ? meta.data.filter(function (r) { return ms.indexOf(r.month) >= 0; }) : [];
+  var sum = function (k) { var has = false, t = 0; mt.forEach(function (r) { if (r[k] != null && r[k] !== '') { has = true; t += +r[k]; } }); return has ? t : null; };
+  var lc = sum('link_clicks'), imp = sum('impressions'), lpv = sum('landing_page_views'), msp = sum('spend');
+  var metaRole = '<b>CPM ' + (imp ? vgFmt.money2(msp / imp * 1000) : '—') + ' · CTR ' + (imp && lc ? vgFmt.pct(lc / imp) : '—') + ' · click ' + (lc ? vgFmt.money2(msp / lc) : '—') + '</b>' + sub(vgFmt.int(imp || 0) + ' impressions · ' + vgFmt.int(lc || 0) + ' link clicks · ' + vgFmt.int(lpv || 0) + ' site visits (Meta account)');
+  add(['How much VIGO sold', {html: '<b>Shopify D2C Net Sales</b>' + sub('Shopify is the only source with every order, cancellation and refund. Ad accounts only see their own purchases and know nothing about cancellations')}, {span: 3, html: '<b>' + vgFmt.money(net) + '</b>' + sub('all channels together, including Direct and search; ' + vgMonthNames[m])}]);
+  add(['Compare channels and report to the client', {html: '<b>Reconciled Shopify + GA4 ROAS</b>' + sub('We agreed to compare channels on Shopify Last Non-Direct Click; until it is exported for the whole period, we use the reconciliation built on the same principles: each Shopify order to one channel, no double counting, value after cancellations and refunds. The difference: if someone clicked an ad and bought after coming back directly, the reconciliation may give the order to Direct, so it tends to understate ads')}, {html: fact(G)}, {html: fact(M, true) + sub('for reference: from December Meta is not judged on ROAS')}, {html: fact(B)}]);
+  add(['Tune campaigns inside the platform', {html: '<b>Account ROAS with its attribution window</b>' + sub('Google and Meta algorithms learn from their own conversions, so bids and campaigns are tuned on the account. But the account also counts purchases after a view and ones that would have happened anyway, so it is not a business result for the client')}, {html: pf(G, 'window: 30 days after a click')}, {html: pf(M, 'window: 7 days after a click or 1 day after a view')}, {html: pf(B, m === 'all' ? 'Microsoft account window; account for September and October only' : 'Microsoft account window')}]);
+  add(['Meta’s role after Black Friday', {html: '<b>Boosts: reach, CPM. Retargeting: CTR, cost per click, visits</b>' + sub('As agreed with Netpeak: after Black Friday Meta works on awareness and reminders, so it is not judged on sales or ROAS — we look at how many people it reaches and how many it brings to the site, at what cost')}, {html: '<span class="vg-off">—</span>'}, {html: metaRole}, {html: '<span class="vg-off">—</span>'}]);
+  add(['How many sales ads added beyond those that would happen anyway', {html: '<b>Only a test with a control group</b>' + sub('Neither the account nor the reconciliation knows whether a person would have bought without ads. Only a comparison with a group that saw no ads shows it')}, {span: 3, html: 'Not measured. For Google and Microsoft — a holdout test pausing some campaigns or states after the holidays (January). For Meta, as agreed with Netpeak, no tests (Conversion Lift, geo).'}]);
+});
+dash.draw('journey', function (el) {
+  var m = vgMonth();
+  var xo = dash.data('xorders');
+  el.replaceChildren();
+  if (xo.status !== 'ok') { el.textContent = 'Failed to load'; return; }
+  var B2B = ['2523', '2618', '2809', '2817', '3048', '3180', '3186'];
+  var O = xo.data.filter(function (o) { return +o.value > 0 && B2B.indexOf(String(o.order)) < 0 && (m === 'all' || o.month === m); });
+  var NM = {'Прямые заходы': 'Direct (typed in)', 'Поиск (органика и реклама без меток)': 'Search: organic and untagged ads', 'Google Shopping (метка фида)': 'Google Shopping (feed tag)', 'Google Ads (метка)': 'Google Ads (tagged)', 'Meta Ads (метка)': 'Meta Ads (tagged)', 'Microsoft Ads': 'Microsoft Ads', 'AI-ассистенты': 'AI assistants (ChatGPT etc.)', 'Shop (приложение)': 'Shop app', 'Аккаунт и Shop': 'Account and Shop Pay', 'Письма': 'Email', 'Соцсети без рекламы': 'Social without ads', 'Купонные и кешбэк-сайты': 'Coupon and cashback sites', 'Прочие': 'Other sites', 'Нет данных о визите': 'Path not saved'};
+  var nm = function (c) { return NM[c] || c; };
+  var S = {}, add = function (c, k, v) { S[c] = S[c] || {f: 0, l: 0, fv: 0, lv: 0}; S[c][k] += 1; S[c][k + 'v'] += v; };
+  var pairs = {}, same = 0, known = 0;
+  O.forEach(function (o) {
+    var v = +o.value_net || 0; add(o.shopify_first_channel, 'f', v); add(o.shopify_channel, 'l', v);
+    if (o.shopify_channel !== 'Нет данных о визите') { known++; if (o.shopify_first_channel === o.shopify_channel) same++; else { var p = nm(o.shopify_first_channel) + ' → ' + nm(o.shopify_channel); pairs[p] = (pairs[p] || 0) + 1; } }
+  });
+  var N = O.length;
+  var sameDay = {all: 74, '2026-08': 73, '2026-09': 73, '2026-10': 73, '2026-11a': 83, '2026-11b': 80, '2026-11c': 71}[m];
+  var srch = S['Поиск (органика и реклама без меток)'] || {f: 0, l: 0};
+  var pct = function (a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; };
+  var k = document.createElement('div'); k.className = 'vg-jr-k';
+  k.innerHTML = '<div><b>' + pct(known, N) + '</b><span>of orders where Shopify knows the buyer’s path (' + known + ' of ' + N + ')</span></div>'
+    + '<div><b>' + pct(same, known) + '</b><span>bought through the same channel they first came from — a short path</span></div>'
+    + '<div><b>' + (sameDay != null ? sameDay + '%' : '—') + '</b><span>bought on the same day as their first visit</span></div>'
+    + '<div><b>' + srch.f + ' → ' + srch.l + '</b><span>orders search brought in first → closed as the last visit</span></div>';
+  el.appendChild(k);
+  var ch = Object.keys(S).filter(function (c) { return c !== 'Нет данных о визите' && c !== 'Заказы на $0'; }).sort(function (a, b) { return (S[b].f + S[b].l) - (S[a].f + S[a].l); });
+  var mx = Math.max.apply(null, ch.map(function (c) { return Math.max(S[c].f, S[c].l); }).concat([1]));
+  var role = function (s) {
+    if (s.f + s.l < 8) return '<span class="vg-role bo">too little data</span>';
+    if (!s.f && s.l >= 3) return '<span class="vg-role ic">intercepts</span><span class="vg-sub">never the first visit, only the last: takes a buyer who has already decided to buy</span>';
+    var r = s.l ? s.f / s.l : 9;
+    if (r >= 1.3) return '<span class="vg-role op">brings in</span><span class="vg-sub">first visit in ' + s.f + ' orders, last in ' + s.l + ': people find VIGO here and buy later through another channel</span>';
+    if (r <= 0.77) return '<span class="vg-role cl">closes</span><span class="vg-sub">last visit in ' + s.l + ' orders, first in ' + s.f + ': people brought in by other channels come back here</span>';
+    return '<span class="vg-role bo">brings in and closes</span><span class="vg-sub">about as often the first visit as the last: people usually both find VIGO and buy here</span>';
+  };
+  var wrap = document.createElement('div'); wrap.className = 'vg-tablewrap';
+  var h = '<table class="vg-table"><thead><tr><th>Channel</th><th>Brought in first</th><th>Last visit before purchase</th><th>Comparison</th><th>Role in the journey</th></tr></thead><tbody>';
+  ch.forEach(function (c) { var s2 = S[c];
+    h += '<tr><td>' + nm(c) + '</td><td>' + vgOrd(s2.f, 'order') + '<span class="vg-sub">' + vgFmt.money(s2.fv) + '</span></td><td>' + vgOrd(s2.l, 'order') + '<span class="vg-sub">' + vgFmt.money(s2.lv) + '</span></td>'
+      + '<td><div class="vg-bars" title="green — brought in first, blue — last visit"><i class="f" style="width:' + Math.max(2, s2.f / mx * 100) + '%"></i><i class="l" style="width:' + Math.max(2, s2.l / mx * 100) + '%"></i></div></td><td>' + role(s2) + '</td></tr>'; });
+  var nd = S['Нет данных о визите'];
+  if (nd) h += '<tr><td style="font-weight:400;color:var(--color-fg-muted)">Path not saved</td><td colspan="4" style="color:var(--color-fg-muted)">' + vgOrd(nd.l, 'order') + ' worth ' + vgFmt.money(nd.lv) + ' — channel unknown</td></tr>';
+  wrap.innerHTML = h + '</tbody></table>';
+  el.appendChild(wrap);
+  var top = Object.keys(pairs).sort(function (a, b) { return pairs[b] - pairs[a]; }).slice(0, 6);
+  if (top.length) {
+    var p = document.createElement('div');
+    p.innerHTML = '<p class="vg-def" style="margin:0 0 6px"><b>Common moves: first came from → came back and bought</b></p><div class="vg-jr-p">' + top.map(function (t) { return '<span>' + t + ': <b>' + vgOrd(pairs[t], 'order') + '</b></span>'; }).join('') + '</div>';
+    el.appendChild(p);
+  }
 });
 
 dash.draw('claimsChart', function (el) {
