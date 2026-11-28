@@ -223,6 +223,11 @@ body:not(.vg-show-method) p.vg-note,body:not(.vg-show-method) .vg-method{display
 .vg-jr-p span{border:1px solid var(--color-border-line);border-radius:999px;padding:4px 10px;font-size:12px}
 .vg-jr-p b{font-weight:700}
 .vg-small{font-size:12px!important;color:var(--color-fg-muted)}
+.vg-kpi-term{display:block;font-size:11px;font-weight:400;color:var(--color-fg-muted);margin-top:1px;line-height:1.3}
+.vg-kpi-profit{background:rgba(31,157,99,.06)}
+@media (min-width:900px){#kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.vg-dec{margin-top:10px}
+.vg-dec ol{margin:6px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5}
 .vg-money{display:block;font-weight:400;font-size:11px;color:var(--color-fg-muted);margin-top:1px}
 #weekly tr.vg-ch-tot td{border-top:1px solid rgba(76,111,255,.35)}
 .vg-jr td:last-child{min-width:260px}
@@ -265,7 +270,7 @@ details.vg-ins-fold>ul.vg-ins{margin:0;padding:0 14px 10px 2.2em}
 
 <header class="vg-head" id="top">
 <h1 class="vg-title" data-read lang="ru">VIGO · маркетинг и продажи</h1>
-<p class="vg-period">Статус на 25 ноября 2026 · данные за 1 августа — 22 ноября · ноябрь по неделям: 2–8, 9–15 и 16–22 ноября (1 ноября — в октябре)</p>
+<p class="vg-period">Статус на 25 ноября 2026 · данные за 1 августа — 22 ноября; неделя Black Friday (23–29 ноября) — в следующем обновлении · ноябрь по неделям: 2–8, 9–15 и 16–22 ноября (1 ноября — в октябре)</p>
 <nav class="vg-nav" aria-label="Разделы дашборда">
 <a href="#part-biz"><span class="vg-part-n">1</span><span><b>Бизнес</b><small>продажи, маржа и клиенты</small></span></a>
 <a href="#part-ads" class="vg-nav-ads"><span class="vg-part-n">2</span><span><b>Реклама и каналы</b><small>атрибуция, окупаемость, Google, Meta, Microsoft</small></span></a>
@@ -275,7 +280,7 @@ details.vg-ins-fold>ul.vg-ins{margin:0;padding:0 14px 10px 2.2em}
 <h2 class="vg-weeks-t">Выводы · <span data-draw="selName">—</span></h2>
 <article class="vg-week" data-period="all"><p class="vg-week-h">Реклама пока не окупается, продажи держат Direct и поиск</p><ul>
 <li><b>Деньги:</b> продажи $343,6K; до рекламы VIGO остаётся 25% продаж, после всего маркетинга — 17%. Больше всего маржи съедает доставка — 34% продаж.</li>
-<li><b>Реклама:</b> ROAS 2,27× при пороге окупаемости 4,0× (2 сентября — 22 ноября), ближе всех Brand Search (3,65×). Клиент с рекламы стоит $251, а его первый заказ приносит ≈$135.</li>
+<li><b>Реклама:</b> на $1 рекламы приходится $2,27 продаж, а чтобы реклама окупалась при марже 25%, нужно $4 (ROAS 2,27× против 4,0×, 2 сентября — 22 ноября). Ближе всех к окупаемости реклама по бренду VIGO (3,65×). Новый клиент с рекламы стоит $251, а его первый заказ приносит ≈$135.</li>
 <li><b>Откуда продажи:</b> Direct и поиск — 61% суммы заказов, платные каналы по сверке — 11%.</li>
 <li><b>Слабые места:</b> по душевым кабинам 52% продаж отменено или возвращено; на телефоне в корзину добавляют 1,8% визитов против 3,6% на компьютере.</li>
 </ul></article>
@@ -315,6 +320,13 @@ details.vg-ins-fold>ul.vg-ins{margin:0;padding:0 14px 10px 2.2em}
 <li><b>Реклама:</b> Google — 3,0×, PMax и Shopping — 3,6×, ближе всего к порогу. Клиент с рекламы — $190, дешевле всего за период, но всё ещё дороже маржи первого заказа (≈$119). Meta — первый в ноябре заказ с переходом ($882), Microsoft — без заказов.</li>
 <li><b>Цифры предварительные:</b> возвраты и отмены ноябрьских заказов ещё впереди.</li>
 </ul></article>
+<details class="vg-more vg-dec"><summary>Что решить в декабре: 5 решений для бизнеса</summary><div class="vg-more-body"><ol>
+<li><b>Реклама — только то, что окупается.</b> Цель окупаемости в PMax не ниже 460–500% (сейчас 300–400% — ниже порога), бренд — в минус-слова PMax. Meta — бусты и ретаргетинг с небольшим бюджетом, без ожиданий продаж.</li>
+<li><b>Доставка стекла съедает маржу.</b> Ответить на вопрос, тариф $300 — за единицу или за отправку (от этого маржа 25% или 30%), и решить: доплата за грузовую доставку или минимальная цена для дверей и экранов.</li>
+<li><b>Душевые кабины: 52% продаж отменено или возвращено.</b> Разобрать причины и не показывать рекламу кабин там, где доставка нерентабельна.</li>
+<li><b>Скидки — по плану December Sale и без утечек.</b> DECEMBER5 и LASTCALL10 с 3 декабря, остальные коды на время распродажи остановить; купонным сайтам — ставки CJ 3–6%: они ни разу не привели покупателя впервые.</li>
+<li><b>Телефон.</b> На телефоне в корзину добавляют вдвое реже, чем на компьютере (1,8% против 3,6% визитов): проверить карточку товара и корзину на мобильном до старта распродажи.</li>
+</ol></div></details>
 <p class="vg-weeks-n">Выводы меняются вместе с периодом в строке «Период». Подробности по каждой цифре — в разделах ниже.</p>
 </section>
 </header>
@@ -334,14 +346,15 @@ details.vg-ins-fold>ul.vg-ins{margin:0;padding:0 14px 10px 2.2em}
 </nav>
 <section id="kpis-sec" style="display:flex;flex-direction:column;gap:8px">
 <div class="vg-kpis" id="kpis">
-<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">D2C Net Sales, Shopify</p><p class="vg-kpi-val" data-draw="kpi" data-k="net" data-fmt="k">—</p><p class="vg-delta" data-draw="kdelta" data-k="net" data-mode="day" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">D2C-заказы</p><p class="vg-kpi-val" data-draw="kpi" data-k="orders" data-fmt="int">—</p><p class="vg-delta" data-draw="kdelta" data-k="orders" data-mode="day" data-good="up">—</p></div></div>
+<div class="vg-kpi vg-kpi-profit"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Осталось после всех расходов и рекламы<span class="vg-kpi-term">до зарплат, склада и агентства</span></p><p class="vg-kpi-val" data-draw="afterAds">—</p><p class="vg-delta" data-draw="afterAdsPct">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Продажи сайта после скидок и возвратов<span class="vg-kpi-term">Net Sales, Shopify</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="net" data-fmt="k">—</p><p class="vg-delta" data-draw="kdelta" data-k="net" data-mode="day" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Заказы на сайте<span class="vg-kpi-term">без B2B</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="orders" data-fmt="int">—</p><p class="vg-delta" data-draw="kdelta" data-k="orders" data-mode="day" data-good="up">—</p></div></div>
 <div class="vg-kpi"><span class="vg-kpi-ic t-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Средний чек до возвратов</p><p class="vg-kpi-val" data-draw="kpi" data-k="aov" data-fmt="money">—</p><p class="vg-delta" data-draw="kdelta" data-k="aov" data-mode="rel" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Возвраты в периоде ÷ валовые продажи в периоде</p><p class="vg-kpi-val" data-draw="kpi" data-k="return_rate" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="return_rate" data-mode="pp" data-good="down">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Возвраты и отмены, % продаж<span class="vg-kpi-term">возвраты в периоде ÷ валовые продажи</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="return_rate" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="return_rate" data-mode="pp" data-good="down">—</p></div></div>
 <div class="vg-kpi"><span class="vg-kpi-ic t-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Расход на рекламу: Google, Meta, Microsoft</p><p class="vg-kpi-val" data-draw="kpi" data-k="spend" data-fmt="k">—</p><p class="vg-delta" data-draw="kdelta" data-k="spend" data-mode="day" data-good="none">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">MER: Net Sales ÷ расход на рекламу</p><p class="vg-kpi-val" data-draw="kpi" data-k="mer" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="mer" data-mode="rel" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">ROAS по сверке Shopify + GA4</p><p class="vg-kpi-val" data-draw="kpi" data-k="roas" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="roas" data-mode="rel" data-good="up">—</p></div></div>
-<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">ROMI при марже 25%</p><p class="vg-kpi-val" data-draw="kpi" data-k="romi" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="romi" data-mode="pp" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Все продажи на $1 рекламы<span class="vg-kpi-term">MER</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="mer" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="mer" data-mode="rel" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Продажи с рекламы на $1 рекламы<span class="vg-kpi-term">ROAS по сверке; окупается от 4,0×</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="roas" data-fmt="x">—</p><p class="vg-delta" data-draw="kdelta" data-k="roas" data-mode="rel" data-good="up">—</p></div></div>
+<div class="vg-kpi"><span class="vg-kpi-ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><div class="vg-kpi-body"><p class="vg-kpi-label">Заработала или потеряла реклама<span class="vg-kpi-term">ROMI при марже 25%: −43% = потеряно $0,43 с каждого $1</span></p><p class="vg-kpi-val" data-draw="kpi" data-k="romi" data-fmt="pct">—</p><p class="vg-delta" data-draw="kdelta" data-k="romi" data-mode="pp" data-good="up">—</p></div></div>
 </div>
 <p class="vg-note">Показано: <b data-draw="selName">—</b>. Темп сравниваем с предыдущим интервалом по дням. ROAS = сумма заказов сверки / расход канала; MER включает только Google, Meta и Microsoft. ROMI — при фактической марже 25% до рекламы, порог окупаемости ROAS 4,0×. Возвраты и расхождения источников ещё сверяются. <a href="#attribution">Полные определения и scope</a>.</p>
 </section>
@@ -788,6 +801,20 @@ details.vg-ins-fold>ul.vg-ins{margin:0;padding:0 14px 10px 2.2em}
 </div>
 
 <div class="vg-zone vg-zone-ref" id="part-ref"><div class="vg-part"><span class="vg-part-n">i</span><div><p class="vg-part-t">Справка</p><p class="vg-part-s">Как считаем атрибуцию, источники данных и статус обновления</p></div></div>
+<section class="vg-card" id="glossary"><div class="vg-card-head"><h2 class="vg-card-title">Словарь терминов</h2></div><details class="vg-more"><summary>Показать термины простыми словами</summary><div class="vg-more-body"><ul class="vg-def" style="margin:0;padding-left:1.2em">
+<li><b>Net Sales (чистые продажи)</b> — продажи после скидок, отмен и возвратов, без налогов и доставки.</li>
+<li><b>D2C</b> — продажи покупателям напрямую через сайт; B2B-заказы (подрядчики, оптовые) в дашборд не входят.</li>
+<li><b>Маржа до рекламы</b> — что остаётся от продаж после себестоимости, доставки, упаковки (pick &amp; pack) и комиссий оплаты; у VIGO — 25%.</li>
+<li><b>ROAS</b> — сколько продаж приходится на $1 рекламы. При марже 25% реклама окупается, только если ROAS не ниже 4,0×.</li>
+<li><b>ROMI</b> — сколько реклама заработала или потеряла на каждый $1 после того, как окупила саму себя: −43% значит, что с каждого $1 рекламы потеряно 43 цента.</li>
+<li><b>MER</b> — все продажи магазина на $1 рекламы, включая тех, кто пришёл бы и без неё.</li>
+<li><b>Сверка Shopify + GA4</b> — наш подсчёт: каждый заказ Shopify отдаём одному каналу по визиту перед покупкой и меткам ссылок, без двойного счёта.</li>
+<li><b>Кабинет</b> — отчёт самой площадки (Google Ads, Meta, Microsoft). Площадки засчитывают себе покупки по своим правилам, поэтому их цифры выше реальных.</li>
+<li><b>Стоимость клиента (paid CAC)</b> — расход на рекламу ÷ число новых покупателей, пришедших с рекламы.</li>
+<li><b>Direct</b> — прямой заход: человек ввёл адрес, открыл закладку или вернулся без метки источника.</li>
+<li><b>PMax, Brand Search, Shopping</b> — типы кампаний Google: автоматическая по всем площадкам Google, поиск по слову «VIGO» и товарные объявления.</li>
+</ul></div></details></section>
+
 <section class="vg-card" id="attribution"><div class="vg-card-head"><h2 class="vg-card-title">Как считается атрибуция</h2></div><details class="vg-more"><summary>Показать правила, формулы и расхождения источников</summary><div class="vg-more-body"><p><b>Три уровня отчётности отвечают на разные вопросы.</b> Общие продажи берём из Shopify. Текущие канальные таблицы используют собственную сверку Shopify + GA4 (далее — «сверка»). Нативная Last Non-Direct Click Shopify показана отдельно в PPC-отчёте и ещё не загружена сюда за весь период.</p><div class="vg-tablewrap"><table class="vg-table"><thead><tr><th>Уровень</th><th>Что именно считаем</th><th>Для чего используем</th></tr></thead><tbody><tr><td class="vg-txt">Shopify · продажи магазина</td><td class="vg-txt">D2C Net Sales = валовые продажи − скидки − возвраты, проведённые в периоде; без налогов и доставки.</td><td class="vg-txt">Фактическая динамика продаж магазина; возврат старого заказа уменьшает Net Sales текущего периода.</td></tr><tr><td class="vg-txt">Сверка Shopify + GA4 · текущие таблицы</td><td class="vg-txt">Каждый заказ — за одним каналом, без двойного счёта. Канал берём из визита с покупкой (GA4) и UTM-метки Shopify. Наши правила, не отчёт Shopify: если человек пришёл с рекламы, а купил после прямого захода, заказ может уйти в Direct.</td><td class="vg-txt">Все текущие таблицы каналов. Месяцы посчитаны одинаково — тренды сравнимы. ROAS может снизиться после сверки возвратов.</td></tr><tr><td class="vg-txt">Shopify Last Non-Direct Click (LND)</td><td class="vg-txt">Последний зафиксированный непрямой источник по нативному отчёту Shopify. Прямой повторный визит может не заменить предыдущий источник.</td><td class="vg-txt"><b>Как поможет:</b> сейчас мы и Netpeak считаем заказы по каналам по-разному (мы — по своей сверке, Netpeak — по своей), поэтому цифры не совпадают. Если обе стороны возьмут Shopify LND, цифры будут одинаковыми. Если человек кликнул рекламу, а потом вернулся напрямую и купил, заказ останется за последним непрямым источником (например, рекламой), а не уйдёт в Direct — за весь период Direct сейчас ~41% суммы D2C.<br><b>Где отображаем:</b> пока нигде — данные LND за весь период на дашборд не загружены. После согласования с Netpeak добавим колонку «Shopify LND» рядом с текущей сверкой в блоках «Откуда пришли покупки», «ROMI по каналам» и «Стоимость клиента». Текущие цифры не заменяем.</td></tr><tr><td class="vg-txt">Кабинеты Google / Meta / Microsoft</td><td class="vg-txt">Конверсии и ценность по модели, окну и дате учёта соответствующей площадки. Meta click-through и view-through показываем отдельно.</td><td class="vg-txt">Диагностика и оптимизация внутри площадки. Между площадками покупки пересекаются; итоги ценности и конверсий не суммируем.</td></tr></tbody></table></div>
 <details class="vg-more"><summary>Как заказ получает канал: правила и пример</summary><div class="vg-more-body"><ol>
 <li>Соединяем покупки GA4 с заказами Shopify по transaction_id / номеру заказа. Исключаем B2B №2523, 2618, 2809, 2817, 3048, 3180, 3186. 34 заказа с нулевой исходной суммой не входят в число D2C-покупок.</li>
@@ -1761,6 +1788,13 @@ dash.draw('journey', function (el) {
     el.appendChild(p);
   }
 });
+
+
+(function () {
+  var A = {all: [56819, 0.17], '2026-08': [11821, 0.13], '2026-09': [21438, 0.23], '2026-10': [15343, 0.17], '2026-11a': [3885, 0.19], '2026-11b': [2654, 0.10], '2026-11c': [5944, 0.20]};
+  dash.draw('afterAds', function (el) { var a = A[vgMonth()]; el.textContent = a ? vgFmt.k(a[0]) : '—'; });
+  dash.draw('afterAdsPct', function (el) { var a = A[vgMonth()]; el.textContent = a ? Math.round(a[1] * 100) + '% продаж · с каждых $100 — $' + Math.round(a[1] * 100) : '—'; });
+})();
 
 dash.draw('periodConcl', function (el) {
   var m = vgMonth();
