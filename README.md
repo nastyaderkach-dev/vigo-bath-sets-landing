@@ -26,6 +26,20 @@ Open `index.html` in a browser.
 - Delivery: VIGO is removing the $99 oversized surcharge (decision 09.11.2026). Update Shipping & Returns and the checkout before this page goes live, since the page promises free delivery for doors and panels.
 - Still to confirm with VIGO: whether the BFCM "Extra 7% Off" applies to sets.
 
+## Only at VIGO: complete sets (sets/)
+
+Live: https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/
+
+Lenny's idea (Dec 1): sets sold only on vigoindustries.com, in different combinations. Five matte black sets, each a separate SKU not listed at retailers, at a set price 6–9% below the pieces bought separately; the saving sits on the small accessories. Faucet and drain sets ship in one box (otherwise a faucet + drain set earns less than the faucet alone).
+
+- The Complete Shower: Elan sliding door + Ellington 4-jet panel + square drain — $1,349.90 (separately $1,449.70)
+- Davidson Faucet Set: faucet + pop-up drain with overflow — $149.90 ($159.80)
+- Vessel Sink Set: Davidson vessel faucet + Elan pop-up drain — $184.90 ($199.80)
+- Bath Refresh: Noma faucet + Elan drain + Satro 4-piece hardware — $209.90 ($229.70)
+- Kitchen Set: Edison pull-down faucet + Bolton soap dispenser — $199.90 ($214.80)
+
+Plan: sets Jan 5 – Feb 1; the progressive-discount collection (below) after that as a separate offer, sets count as one piece. Prices from 27.11.2026; compatibility, set SKUs and January prices to confirm with VIGO.
+
 ## Matte Black Collection (collections/matte-black/)
 
 New concept replacing the 3-piece set: a collection page per finish (room tabs: All, Bathroom, Kitchen) with a progressive discount.
