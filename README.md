@@ -26,9 +26,20 @@ Open `index.html` in a browser.
 - Delivery: VIGO is removing the $99 oversized surcharge (decision 09.11.2026). Update Shipping & Returns and the checkout before this page goes live, since the page promises free delivery for doors and panels.
 - Still to confirm with VIGO: whether the BFCM "Extra 7% Off" applies to sets.
 
-## Only at VIGO: complete sets (sets/)
+## All VIGO sets hub (sets/)
 
 Live: https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/
+
+One page with every set sold on vigoindustries.com, loaded live in the browser from the store's Shopify collections (products.json is CORS-open): Shower Door Sets, Tub Door Sets, Shower Enclosure Sets, Shower Screen Sets, Tub Screen Sets, Bathroom Sink Sets, Kitchen Faucet Set. On 03.12.2026: 411 sets, 320 in stock (matte black 140, chrome 106, brushed gold 90, brushed nickel 66).
+
+- Project picker with counts and from-prices, finish filter, "In stock only" (on by default), sort, "Show more" by 24.
+- Each card: photo, finish, short name, "Set includes: …" (hardware set, linear drain, soap dispenser or sink + faucet + drain), price; "Save $X" only where vigoindustries.com shows a compare-at price (sink sets, kitchen faucet sets). Door kits (K4/K5) are priced below the sum of their parts ($39.90–49.90), but VIGO presents the extra piece as "included", so no savings are shown for them until VIGO agrees.
+- Cards link to the product on vigoindustries.com. Builder: `sets_hub.py` (outside the repo).
+- The previous concept (6 "Only at VIGO" sets) moved to `sets/only-at-vigo/`.
+
+## Only at VIGO: complete sets (sets/only-at-vigo/)
+
+Live: https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/only-at-vigo/
 
 Lenny's idea (Dec 1): sets sold only on vigoindustries.com, in different combinations. Each set is a separate SKU not listed at retailers.
 
