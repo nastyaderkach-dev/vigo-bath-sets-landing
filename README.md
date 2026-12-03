@@ -26,7 +26,7 @@ Open `index.html` in a browser.
 - Delivery: VIGO is removing the $99 oversized surcharge (decision 09.11.2026). Update Shipping & Returns and the checkout before this page goes live, since the page promises free delivery for doors and panels.
 - Still to confirm with VIGO: whether the BFCM "Extra 7% Off" applies to sets.
 
-## All VIGO sets hub (sets/)
+## Sets page (sets/): exclusive sets + all VIGO sets
 
 Live: https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/
 
@@ -36,7 +36,7 @@ One page with every set sold on vigoindustries.com, loaded live in the browser f
 - Each card: photo, finish, short name, "Set includes: …" (hardware set, linear drain, soap dispenser or sink + faucet + drain), price; "Save $X" only where vigoindustries.com shows a compare-at price (sink sets, kitchen faucet sets). Door kits (K4/K5) are priced below the sum of their parts ($39.90–49.90), but VIGO presents the extra piece as "included", so no savings are shown for them until VIGO agrees.
 - Cards link to the product on vigoindustries.com. Builder: `sets_hub.py` (outside the repo).
 - Exclusive sets pinned on the hub (gold frame, live prices = sum of current part prices): The Whole Bathroom, The Complete Shower, Bath Refresh, Vessel Sink Refresh. Tub & Shower (panel needs a tub filler — Bowery VG08023MB) and Kitchen Refresh (weaker than VIGO's own Edison K2 at $184.90) are on hold.
-- The previous concept page moved to `sets/only-at-vigo/` (same 4 sets; "Fits, or we replace it" removed until VIGO confirms).
+- One page: the 4 exclusive sets on top (full cards with pickers, gifts, cart; built by `sets_build6.py`), then the live "All VIGO sets" catalog (`sets_hub.py`), merged by `merge_sets.py`. `sets/only-at-vigo/` redirects to `sets/`. "Fits, or we replace it" removed until VIGO confirms.
 
 ## Only at VIGO: complete sets (sets/only-at-vigo/)
 
