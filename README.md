@@ -30,15 +30,19 @@ Open `index.html` in a browser.
 
 Live: https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/
 
-Lenny's idea (Dec 1): sets sold only on vigoindustries.com, in different combinations. Five matte black sets, each a separate SKU not listed at retailers, at a set price 6–9% below the pieces bought separately; the saving sits on the small accessories. Faucet and drain sets ship in one box (otherwise a faucet + drain set earns less than the faucet alone).
+Lenny's idea (Dec 1): sets sold only on vigoindustries.com, in different combinations. Each set is a separate SKU not listed at retailers.
 
-- The Complete Shower: Elan sliding door + Ellington 4-jet panel + square drain — $1,349.90 (separately $1,449.70)
-- Davidson Faucet Set: faucet + pop-up drain with overflow — $149.90 ($159.80)
-- Vessel Sink Set: Davidson vessel faucet + Elan pop-up drain — $184.90 ($199.80)
-- Bath Refresh: Noma faucet + Elan drain + Satro 4-piece hardware — $209.90 ($229.70)
-- Kitchen Set: Edison pull-down faucet + Bolton soap dispenser — $199.90 ($214.80)
+**Pricing (v4, Dec 3): buy two main pieces, the accessory that completes the set is free.** No price cut on doors, panels or faucets (MAP-safe). The free accessory costs VIGO only its landed cost when it ships in the same box (26–34% of its price); the shower drain ships separately (63%). Contribution per order before ads (cost file; fees 2.9% + $0.30):
 
-Plan: sets Jan 5 – Feb 1; the progressive-discount collection (below) after that as a separate offer, sets count as one piece. Prices from 27.11.2026; compatibility, set SKUs and January prices to confirm with VIGO.
+| Set | Customer pays | Pieces worth | Free | Cost of the gift to VIGO | Set profit | Main piece alone |
+|---|---|---|---|---|---|---|
+| The Complete Shower: door + panel | $1,399.80 | $1,449.70 | square drain $49.90 | $31.55 | $405 | $276 (door) |
+| Bath Refresh · Noma: faucet + Satro hardware | $189.80 | $229.70 | Elan drain $39.90 | $11.33 | $78 | $36 |
+| Bath Refresh · Davidson | $204.80 | $239.70 | Davidson drain $34.90 | $9.05 | $92 | $47 |
+| Bath Refresh · Davidson Vessel | $239.80 | $279.70 | Elan drain $39.90 | $11.33 | $103 | $60 |
+| Kitchen Set: Edison faucet | $179.90 | $214.80 | soap dispenser $34.90 | $11.80 | $51 | $63 |
+
+The gift works when it pays for a second paid piece (shower, Bath Refresh). The Kitchen Set has one paid piece, so the free dispenser is a promo on the faucet: $11.80 on every kitchen-faucet order, it pays off only with +23% more of those orders — run it as a time-limited test or sell the dispenser at full price. Test Jan 5 – Feb 1; metric: share of buyers of the main piece who take the set. The page also shows the "Complete the set" block for product pages. Progressive-discount collection (below) from February; a set counts as one piece. Prices from 27.11.2026; compatibility, gift, guarantee wording, set SKUs and January prices to confirm with VIGO.
 
 ## Matte Black Collection (collections/matte-black/)
 

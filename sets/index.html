@@ -4,110 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Only at VIGO · Complete Sets · VIGO</title>
-<meta name="description" content="Matched sets you’ll only find at vigoindustries.com: shower, bathroom sink and kitchen pieces in one finish, boxed together at a set price.">
+<meta name="description" content="Complete sets you’ll only find at vigoindustries.com: matched in one finish, checked to fit, with a free accessory in every set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#FAFAFA;color:#000;font-family:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;letter-spacing:.3px}
-a{color:#000}a:hover{color:#616161}
-img{max-width:100%;display:block}
-button{font-family:inherit}
-[hidden]{display:none!important}
+a{color:#000}a:hover{color:#616161}img{max-width:100%;display:block}button{font-family:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid #C9A86A;outline-offset:2px}
 .wrap{max-width:1360px;margin:0 auto;padding:0 32px}
 .cond{font-family:'Barlow Condensed','DIN Condensed',sans-serif;font-weight:700;text-transform:uppercase}
-.muted{color:#616161}
-.note{font-size:12px;color:#616161}
-/* announcement + header */
-.announce{border-bottom:1px solid #E5E5E5;padding:10px 24px;text-align:center;font-size:14px}
+.muted{color:#616161}.note{font-size:12px;color:#616161;line-height:1.5}
+.announce{border-bottom:1px solid #E5E5E5;padding:10px 24px;text-align:center;font-size:14px;background:#fff}
 header{background:#000}
 .nav{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .nav-links{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;font-weight:600;align-items:center}
-.nav-links>a,.nav-links>.dd>button{color:#fff;text-decoration:none;background:none;border:0;font-size:14px;font-weight:600;cursor:pointer;padding:0;letter-spacing:.3px}
-.dd{position:relative}
-.dd-menu{position:absolute;top:34px;left:-24px;background:#fff;border:1px solid #E5E5E5;padding:20px 24px;display:none;gap:40px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}
-.dd-menu p{margin:0 0 10px;font-size:12px;color:#616161;font-weight:600;text-transform:uppercase;letter-spacing:1px}
-.dd-menu a{display:block;font-weight:500;padding:6px 0;text-decoration:none;white-space:nowrap}
-.dd-menu .soon{color:#9E9E9E}
+.nav-links a{color:#fff;text-decoration:none}.nav-links a.cur{text-decoration:underline;text-underline-offset:6px}
 .icons{display:flex;gap:8px}
-.icons a{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;position:relative}
+.icons a,.icons button{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;position:relative;background:none;border:0;cursor:pointer}
 .cart-dot{position:absolute;top:6px;right:4px;background:#C9A86A;color:#000;font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-/* hero */
-.hero{position:relative;overflow:hidden;background:#1E1E1E;min-height:460px;display:flex;align-items:center}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.15) 100%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-top:56px;padding-bottom:56px;color:#fff}
-.hero h1{margin:0 0 16px;font-size:64px;line-height:1.02;max-width:640px}
-.hero p{margin:0 0 24px;font-size:17px;line-height:1.5;max-width:520px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;background:#000;color:#fff;font-size:15px;font-weight:500;text-decoration:none;border:1px solid #000;cursor:pointer}
-.btn:hover{color:#fff;background:#222}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:#000;color:#fff;font-size:15px;font-weight:500;text-decoration:none;border:1px solid #000;cursor:pointer;transition:background .15s}
+.btn:hover{color:#fff;background:#262626}
 .btn-light{background:#fff;color:#000;border-color:#fff}.btn-light:hover{background:#EDEDED;color:#000}
-.btn-outline{background:#fff;color:#000;border-color:#000}.btn-outline:hover{background:#F2F2F2;color:#000}
+.btn-ghost{background:transparent;color:#000;border-color:#000}.btn-ghost:hover{background:#F2F2F2;color:#000}
+/* hero */
+.hero{position:relative;overflow:hidden;background:#1E1E1E;min-height:520px;display:flex;align-items:center}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.1) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:64px;padding-bottom:64px;color:#fff}
+.eyebrow{font-size:16px;letter-spacing:2px;margin:0 0 14px;color:#C9A86A}
+.hero h1{margin:0 0 18px;font-size:76px;line-height:.98;max-width:700px}
+.hero p.lead{margin:0 0 28px;font-size:18px;line-height:1.5;max-width:520px;color:#EDEDED}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:#E0E0E0}
+.trust li{display:flex;align-items:center;gap:8px}.trust svg{flex:none}
+/* filter bar */
+.fbar{position:sticky;top:0;z-index:25;background:rgba(250,250,250,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid #E5E5E5}
+.fbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #D0D0D0;background:#fff;border-radius:22px;padding:9px 16px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip small{color:#9E9E9E;font-size:12px}
+.chip[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}.chip[aria-pressed="true"] small{color:#BDBDBD}
+.fbar .count{font-size:13px;color:#616161}
+/* sets */
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:44px;margin-bottom:20px}
+.intro h2{margin:0;font-size:40px;line-height:1}.intro p{margin:0;max-width:540px;font-size:15px;line-height:1.5;color:#616161}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:28px}
+.set{background:#fff;border:1px solid #E5E5E5;border-radius:6px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.set:hover{box-shadow:0 10px 30px rgba(0,0,0,.07);border-color:#D6D6D6}
+.set-wide{grid-column:1/-1;flex-direction:row}
+.set-wide .tiles{flex:1.15}.set-wide .bd{flex:1;border-left:1px solid #F0F0F0}
+.tiles{position:relative;display:flex;align-items:stretch;background:#F3F3F3;padding:56px 20px 18px;gap:0}
+.tiles figure{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tiles figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:#E9E9E9}
+.tiles figcaption{font-size:12px;color:#616161;text-align:center;text-transform:uppercase;letter-spacing:.8px}
+.tiles .plus{flex:none;align-self:center;width:30px;height:30px;margin:0 -6px -22px;border-radius:50%;background:#fff;border:1px solid #DADADA;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;z-index:1;transform:translateY(-14px)}
+.set-wide .tiles{padding:64px 28px 28px;align-items:center}
+.only{position:absolute;top:16px;left:20px;background:#000;color:#C9A86A;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+.pct{position:absolute;top:16px;right:20px;background:#C9A86A;color:#000;font-size:12px;font-weight:700;letter-spacing:.6px;padding:6px 10px;border-radius:2px}
+.set .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.room{margin:0;font-size:12px;color:#616161;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flag{background:#F7F2E8;color:#8A6D2F;border:1px solid #E9DFC9;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:.8px}
+.set h3{margin:0;font-size:34px;line-height:1}
+.why{margin:0;font-size:15px;line-height:1.5;color:#333}
+.items{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid #F0F0F0}
+.items li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #F0F0F0;font-size:14px}
+.items img{width:36px;height:36px;object-fit:cover;border-radius:3px;background:#F2F2F2}
+.items li span:last-child{color:#616161;white-space:nowrap}
+.finish{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.finish .fl{font-size:12px;color:#616161;text-transform:uppercase;letter-spacing:.8px;margin-right:4px}
+.sw{display:inline-flex;align-items:center;gap:6px;border:1px solid #D0D0D0;background:#fff;border-radius:20px;padding:5px 10px 5px 6px;font-size:12px;cursor:pointer}
+.sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.sw.on{border-color:#000;font-weight:600}.sw:disabled{color:#9E9E9E;cursor:default}
+.price{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;padding-top:6px;margin-top:auto}
+.price .lbl{display:block;font-size:12px;color:#616161;text-transform:uppercase;letter-spacing:.8px}
+.price .now{font-family:Inter,Arial,sans-serif;font-size:30px;font-weight:700;line-height:1.1}
+.price .vs{display:flex;flex-direction:column;font-size:12px;color:#9E9E9E;padding-bottom:3px}
+.price .vs s{font-size:16px}
+.price .save{background:#F7F2E8;color:#8A6D2F;font-weight:700;font-size:14px;padding:6px 10px;border-radius:3px;margin-bottom:2px}
+.ship{margin:0;font-size:13px;color:#616161;display:flex;gap:8px;align-items:center}
+.add{width:100%}
+.add.in{background:#fff;color:#000}
+/* compare */
+.sec{padding:64px 0;border-top:1px solid #E5E5E5}
+.sec h2{margin:0 0 8px;font-size:40px}
+.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E5E5;border-radius:6px;overflow:hidden;margin-top:24px;font-size:15px}
+.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid #F0F0F0;text-align:left}
+.cmp thead th{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#616161;background:#FAFAFA}
+.cmp thead th.us{color:#000;background:#F7F2E8}
+.cmp td.us{background:#FFFCF6;font-weight:600}
+.cmp .y{color:#1F7A4D;font-weight:700}.cmp .n{color:#9E9E9E}
+.diy{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:#F7F2E8;border:1px solid #E9DFC9;border-radius:6px;padding:32px 36px}
+.diy h2{margin:0 0 6px;font-size:34px}.diy p{margin:0;font-size:15px;line-height:1.55;color:#333;max-width:680px}
 details{border-bottom:1px solid #E5E5E5;padding:16px 0}
 summary{cursor:pointer;font-weight:600;font-size:16px}
 details p{margin:10px 0 0;font-size:15px;line-height:1.55;color:#333;max-width:760px}
-footer{background:#000;color:#fff;padding:48px 0;font-size:14px}
+footer{background:#000;color:#fff;padding:48px 0 96px;font-size:14px}
 footer a{color:#fff;text-decoration:none}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #E5E5E5}
+.dh h2{margin:0;font-size:26px}
+.x{width:40px;height:40px;border:0;background:none;font-size:26px;cursor:pointer;line-height:1}
+.dl{flex:1;overflow:auto}
+.dline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:14px 20px;border-bottom:1px solid #F0F0F0;align-items:center}
+.dline img{width:56px;height:56px;object-fit:cover;border-radius:4px;background:#F2F2F2}
+.dline b{display:block;font-size:14px}.dline span{font-size:12px;color:#616161}
+.dline .rm{background:none;border:0;color:#616161;font-size:12px;text-decoration:underline;cursor:pointer;padding:0;margin-top:4px}
+.dline .p{text-align:right;font-size:14px;font-weight:600;white-space:nowrap}.dline .p s{display:block;color:#9E9E9E;font-weight:400;font-size:12px}
+.dempty{padding:32px 20px;color:#616161;font-size:14px;line-height:1.5}
+.dt{padding:16px 20px;border-top:1px solid #E5E5E5;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.dt div{display:flex;justify-content:space-between}.dt .sv{color:#8A6D2F;font-weight:700}
+.dt .big{font-size:18px;font-weight:700;border-top:1px solid #E5E5E5;padding-top:10px;margin-top:4px}
+.dbtns{padding:0 20px 18px;display:flex;flex-direction:column;gap:8px}
+.mbar{position:fixed;left:0;right:0;bottom:0;background:#000;color:#fff;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:30;font-size:14px;transform:translateY(100%);transition:transform .2s}
+.mbar:not(.on){visibility:hidden}.mbar.on{transform:none}.mbar b{color:#C9A86A}.mbar button{background:#fff;color:#000;border:0;padding:10px 16px;font-weight:600;cursor:pointer}
+@media (max-width:1000px){.sets{grid-template-columns:1fr}.set-wide{flex-direction:column}.set-wide .bd{border-left:0}}
+@media (max-width:760px){.wrap{padding:0 16px}.nav-links{display:none!important}.hero{min-height:480px}.hero h1{font-size:50px}.intro h2,.sec h2{font-size:32px}.set h3{font-size:28px}
+.tiles{padding:52px 12px 14px}.tiles .plus{width:26px;height:26px;font-size:16px;margin:0 -5px -20px}.tiles figcaption{font-size:10px}
+.cmp th,.cmp td{padding:10px 10px;font-size:13px}.diy{grid-template-columns:1fr;padding:24px}.fbar .count{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.sec{padding:56px 0;border-top:1px solid #E5E5E5}
-.sec h2{margin:0 0 8px;font-size:40px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
-.three h3{margin:0 0 8px;font-family:Inter,Arial,sans-serif;font-size:17px}
-.three p{margin:0;font-size:15px;line-height:1.55;color:#333}
-@media (max-width:760px){.three{grid-template-columns:1fr}}
-.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #E5E5E5;background:#fff;border-radius:4px;overflow:hidden;margin-top:28px}
-.benefits div{padding:18px 20px;border-right:1px solid #E5E5E5}.benefits div:last-child{border-right:0}
-.benefits b{display:block;font-size:15px;margin-bottom:4px}.benefits span{font-size:13px;color:#616161;line-height:1.45}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 20px}
-.chip{border:1px solid #D0D0D0;background:#fff;border-radius:20px;padding:8px 16px;font-size:14px;cursor:pointer}
-.chip[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
-.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px;padding-bottom:72px}
-.set{background:#fff;border:1px solid #E5E5E5;border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
-.set.hero-set{grid-column:1/-1;flex-direction:row}
-.set.hero-set .col{width:52%}.set.hero-set .bd{width:48%}
-.col{position:relative;display:grid;gap:2px;background:#E5E5E5;aspect-ratio:4/3}
-.col.n2{grid-template-columns:3fr 2fr}.col.n3{grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr}
-.col.n3 .m{grid-row:1/3}
-.col div{background:#F2F2F2;overflow:hidden}.col img{width:100%;height:100%;object-fit:cover}
-.only{position:absolute;top:12px;left:12px;background:#000;color:#C9A86A;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:6px 10px;border-radius:2px}
-.set .bd{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.set .room{margin:0;font-size:12px;color:#616161;text-transform:uppercase;letter-spacing:.8px}
-.set h3{margin:0;font-size:30px;line-height:1.05}
-.set .why{margin:0;font-size:14px;line-height:1.5;color:#333}
-.items{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid #F0F0F0}
-.items li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0F0;font-size:14px}
-.items li span:last-child{color:#616161;white-space:nowrap}
-.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:4px}
-.price .now{font-family:Inter,Arial,sans-serif;font-size:26px;font-weight:700}
-.price s{color:#9E9E9E;font-size:15px}
-.price .sv{color:#8A6D2F;font-weight:700;font-size:14px}
-.set .btn{margin-top:auto}
-.set .btn.added{background:#fff;color:#000}
-.diy{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:#F7F2E8;border:1px solid #E9DFC9;border-radius:4px;padding:28px 32px}
-.diy h2{margin:0 0 6px;font-size:32px}.diy p{margin:0;font-size:15px;line-height:1.5;color:#333;max-width:680px}
-.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#000;color:#fff;padding:12px 24px;gap:12px;align-items:center;justify-content:space-between;z-index:30;font-size:14px;transform:translateY(100%);transition:transform .2s}
-.mbar.on{transform:none}.mbar b{color:#C9A86A}
-@media (max-width:900px){.set.hero-set{flex-direction:column}.set.hero-set .col,.set.hero-set .bd{width:auto}.benefits{grid-template-columns:1fr}.benefits div{border-right:0;border-bottom:1px solid #E5E5E5}.diy{grid-template-columns:1fr}}
-@media (max-width:760px){.wrap{padding:0 16px}.nav-links{display:none!important}.hero h1{font-size:44px}.sec h2{font-size:32px}.set h3{font-size:26px}}
+/* v3 */
+.fits{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.fits li{font-size:12px;border:1px solid #DCDCDC;background:#FAFAFA;border-radius:3px;padding:4px 8px;display:inline-flex;gap:5px;align-items:center}
+.fits li svg{flex:none}
+.boxb{position:absolute;top:16px;right:20px;background:#fff;color:#000;font-size:12px;font-weight:700;letter-spacing:.6px;padding:6px 10px;border-radius:2px;display:inline-flex;gap:6px;align-items:center;border:1px solid #E0E0E0}
+.price .same{font-size:13px;color:#616161;padding-bottom:4px;max-width:260px;line-height:1.35}
+.guar{display:flex;gap:10px;align-items:flex-start;background:#F7F2E8;border:1px solid #E9DFC9;border-radius:4px;padding:10px 12px;font-size:13px;line-height:1.4}
+.guar b{display:block}
+.views{display:flex;gap:6px;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2}
+.views button{white-space:nowrap;border:1px solid #CFCFCF;background:#fff;border-radius:16px;padding:5px 12px;font-size:12px;cursor:pointer}
+.views button[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+.tiles.has-room{padding-bottom:56px}
+.roomshot{position:absolute;inset:0;display:none}
+.roomshot img{width:100%;height:100%;object-fit:cover}
+.tiles.show-room .roomshot{display:block}
+.tiles.show-room figure,.tiles.show-room .plus{visibility:hidden}
+/* shop the room */
+.room-wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:48px;align-items:center}
+.hot{position:relative;border-radius:6px;overflow:hidden;background:#EEE}
+.hot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.dotb{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dotb::before{content:"";width:12px;height:12px;border-radius:50%;background:#000}
+.dotb::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.dotb span{position:absolute;left:44px;top:50%;transform:translateY(-50%);background:#000;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;padding:5px 9px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dotb:hover span,.dotb:focus-visible span{opacity:1}
+.dotb.left span{left:auto;right:44px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.5}
+.steps .n{width:36px;height:36px;border-radius:50%;background:#000;color:#C9A86A;display:flex;align-items:center;justify-content:center;font-weight:700}
+/* PDP mock */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.pdp-card{background:#fff;border:1px solid #E5E5E5;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:520px}
+.pdp-top{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.pdp-top img{width:96px;height:96px;object-fit:cover;border-radius:4px}
+.cts{border:1px dashed #C9A86A;border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FFFCF6}
+.cts-row{display:grid;grid-template-columns:20px 48px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.cts-row input{width:18px;height:18px;accent-color:#000}
+.cts-row img{width:48px;height:48px;object-fit:cover;border-radius:3px}
+@media (max-width:1000px){.room-wrap,.pdp{grid-template-columns:1fr}}
+@media (max-width:760px){.tiles.has-room{padding-bottom:62px}.views{bottom:12px}}
+
+.free{background:#C9A86A;color:#000;font-size:11px;font-weight:800;letter-spacing:.8px;border-radius:2px;padding:2px 6px;margin-left:6px;vertical-align:1px}
+.giftb{position:absolute;top:16px;right:20px;background:#C9A86A;color:#000;font-size:12px;font-weight:700;letter-spacing:.4px;padding:6px 10px;border-radius:2px;display:inline-flex;gap:6px;align-items:center}
+.boxb{top:auto;bottom:14px;right:20px}
+.tiles.has-room .boxb{bottom:auto;top:52px}
+.items li.gift span:nth-child(2){font-weight:600}
+.items li.gift span:last-child{color:#8A6D2F;font-weight:700}
+.items li.gift s{color:#9E9E9E;font-weight:400;margin-right:6px}
+.vsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vsel .fl{font-size:12px;color:#616161;text-transform:uppercase;letter-spacing:.8px;margin-right:4px}
+.vsel button{border:1px solid #D0D0D0;background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+.vsel button small{color:#616161;margin-left:4px}
+.vsel button[aria-pressed="true"]{border-color:#000;background:#000;color:#fff}.vsel button[aria-pressed="true"] small{color:#BDBDBD}
+.price .val{font-size:13px;color:#616161;padding-bottom:4px;line-height:1.35}
+.price .val b{color:#8A6D2F}
+.tiles figure.g{position:relative}
+.tiles figure.g::after{content:"FREE";position:absolute;top:8px;left:8px;background:#C9A86A;color:#000;font-size:11px;font-weight:800;letter-spacing:.8px;padding:3px 6px;border-radius:2px}
+.tilewrap{display:flex;flex-direction:column}.set-wide .tilewrap{flex:1.15}.set-wide .tilewrap .tiles{flex:1}.tilewrap .tiles{height:100%}
 </style>
 </head>
 <body>
-<div class="announce">New: complete sets you’ll only find at vigoindustries.com. <a href="#sets">Shop the sets</a></div>
+<div class="announce">New: complete sets, only at vigoindustries.com — a free accessory in every set. <a href="#sets">Shop the sets</a></div>
 <header>
 <div class="wrap nav">
 <a href="#top" aria-label="VIGO home"><img src="../images/vigo-logo-white.png" alt="VIGO" style="height:40px;width:auto"></a>
 <nav class="nav-links" aria-label="Main">
-<a href="#sets">Shower Doors</a><a href="#sets">Bathroom</a><a href="#sets">Kitchen</a>
-<a href="#sets" style="text-decoration:underline;text-underline-offset:6px">Only at VIGO</a>
-<a href="../pro/">VIGO Pro</a>
+<a href="#sets" data-go="shower">Shower Doors</a><a href="#sets" data-go="sink">Bathroom</a><a href="#sets" data-go="kitchen">Kitchen</a>
+<a href="#sets" class="cur">Only at VIGO</a><a href="../collections/matte-black/">Collections</a><a href="../pro/">VIGO Pro</a>
 </nav>
 <div class="icons">
 <a href="#search" aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
 <a href="#account" aria-label="Account"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-<a href="#cart" aria-label="Cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-dot" id="dot" hidden>0</span></a>
+<button type="button" id="open-cart" aria-label="Open cart"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-dot" id="dot" hidden>0</span></button>
 </div>
 </div>
 </header>
@@ -115,93 +210,148 @@ footer a{color:#fff;text-decoration:none}
 <section class="hero" id="top">
 <img src="../images/hero-bathroom.jpg" alt="Bathroom with a matte black frameless sliding door, shower panel and vessel sink">
 <div class="wrap">
-<p class="cond" style="font-size:16px;letter-spacing:1.5px;margin:0 0 12px;color:#C9A86A">Only at VIGO</p>
-<h1 class="cond">Complete sets.<br>Only at VIGO.</h1>
-<p>Pieces that belong together, matched in one finish and boxed as one set. You won’t find these sets at any other store.</p>
-<a class="btn btn-light" href="#sets">Shop the sets</a>
+<p class="cond eyebrow">Only at VIGO</p>
+<h1 class="cond">Complete sets.<br>The finishing piece is on us.</h1>
+<p class="lead">Everything you need for the job, matched in one finish and checked to fit. Pay for the main pieces — the drain or dispenser that completes the set is free.</p>
+<div class="hero-ctas"><a class="btn btn-light" href="#sets">Shop the sets</a><a class="btn" href="#room" style="background:transparent;border-color:#fff">Shop the room</a></div>
+<ul class="trust">
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg>A free accessory in every set</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg>Fits, or we replace it</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg>Free delivery in the continental U.S.</li>
+</ul>
 </div>
 </section>
 
-<nav class="wrap" aria-label="Breadcrumb" style="padding-top:20px;font-size:13px;color:#616161">
-<a href="#home" class="muted">Home</a> / <span style="color:#000">Only at VIGO</span>
-</nav>
+<div class="fbar"><div class="wrap">
+<div class="chips" role="group" aria-label="Filter sets">
+<button class="chip" aria-pressed="true" data-f="all">All sets <small>3</small></button>
+<button class="chip" aria-pressed="false" data-f="shower">Shower <small>1</small></button>
+<button class="chip" aria-pressed="false" data-f="sink">Bathroom sink <small>1</small></button>
+<button class="chip" aria-pressed="false" data-f="kitchen">Kitchen <small>1</small></button>
+</div>
+<span class="count" id="count" aria-live="polite">3 sets · Matte Black</span>
+</div></div>
 
-<section class="wrap">
-<div class="benefits">
-<div><b>Made to work together</b><span>Every piece in a set fits the others and matches the same matte black.</span></div>
-<div><b>One box, one delivery</b><span>Faucet and drain sets ship together in one box. Free delivery in the continental U.S.</span></div>
-<div><b>Set price</b><span>Save 6–9% compared with buying the same pieces one by one.</span></div>
+<section class="wrap" id="sets" style="scroll-margin-top:70px">
+<div class="intro"><h2 class="cond">Shop the sets</h2><p>Every set is put together by VIGO: the pieces fit each other and come in the same matte black. You pay for the main pieces; the accessory that completes the set — worth $34.90–$49.90 — is free.</p></div>
+<div class="sets">
+<article class="set set-wide" data-room="shower" id="set-shower">
+<div class="tilewrap"><div class="tiles n3 has-room" data-v="shower"><span class="only">Only at VIGO</span><span class="giftb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>Free shower drain</span><figure><img loading="lazy" src="../images/p/VG6041MBCL6074.jpg" alt="Elan Frameless Sliding Shower Door, 56–60 in. in Matte Black"><figcaption>Sliding door</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure><img loading="lazy" src="../images/p/VG08013MB.jpg" alt="Elan Ellington 4-Jet Shower Panel System in Matte Black"><figcaption>Shower panel</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure class="g"><img loading="lazy" src="../images/p/VG07004MB.jpg" alt="Elan Square Shower Drain in Matte Black"><figcaption>Shower drain</figcaption></figure><div class="roomshot"><img loading="lazy" src="../images/hero-bathroom.jpg" alt="The Complete Shower installed: sliding door and shower panel in matte black"></div><div class="views" role="group" aria-label="View"><button type="button" aria-pressed="true" data-view="pieces">The pieces</button><button type="button" aria-pressed="false" data-view="room">In the room</button></div></div></div>
+<div class="bd">
+<p class="room">Shower · 3 pieces <span class="flag">Most complete</span></p>
+<h3 class="cond">The Complete Shower</h3>
+<p class="why">Everything for a walk-in shower in one finish. Buy the sliding door and the shower panel — the matching square drain is on us.</p>
+
+<ul class="fits" aria-label="Fits"><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>56–60 in. openings</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>74 in. door height</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Rain head + hand shower + 4 jets</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Matte Black</li></ul>
+<div class="vbody" data-v="shower"><ul class="items" aria-label="In the set"><li><img src="../images/p/VG6041MBCL6074.jpg" alt=""><span>Elan Frameless Sliding Shower Door, 56–60 in.</span><span>$999.90</span></li><li><img src="../images/p/VG08013MB.jpg" alt=""><span>Elan Ellington 4-Jet Shower Panel System</span><span>$399.90</span></li><li class="gift"><img src="../images/p/VG07004MB.jpg" alt=""><span>Elan Square Shower Drain<span class="free">FREE</span></span><span><s>$49.90</s>$0</span></li></ul><div class="price"><div><span class="lbl">Set of 3</span><span class="now">$1,399.80</span></div><span class="val">3 pieces worth $1,449.70.<br>The shower drain is <b>free</b>.</span></div></div>
+<div class="finish" role="group" aria-label="Finish"><span class="fl">Finish</span><button type="button" class="sw on" aria-pressed="true" title="Matte Black"><i style="background:#1C1C1C"></i>Matte Black</button><button type="button" class="sw" disabled title="Coming soon"><i style="background:#C8A96B"></i>Brushed Gold · soon</button><button type="button" class="sw" disabled title="Coming soon"><i style="background:#C9CCCF"></i>Stainless · soon</button></div>
+<p class="ship"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Free delivery · Door ships by freight; the panel and drain may arrive separately.</p>
+<button class="btn add" type="button" data-add="shower">Add set to cart · $1,399.80</button>
+</div></article>
+<article class="set" data-room="sink" id="set-refresh">
+<div class="tilewrap"><div class="tiles n3" data-v="refresh-noma"><span class="only">Only at VIGO</span><span class="giftb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>Free drain</span><figure><img loading="lazy" src="../images/p/VG01009MB.jpg" alt="Noma Single Hole Bathroom Faucet in Matte Black"><figcaption>Faucet</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure><img loading="lazy" src="../images/p/VGAC4002MB.jpg" alt="Satro 4-Piece Bath Hardware Set in Matte Black"><figcaption>Hardware set</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure class="g"><img loading="lazy" src="../images/p/VG07000MB.jpg" alt="Elan Pop-Up Drain Stopper in Matte Black"><figcaption>Pop-up drain</figcaption></figure></div><div class="tiles n3" data-v="refresh-davidson" hidden><span class="only">Only at VIGO</span><span class="giftb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>Free drain</span><figure><img loading="lazy" src="../images/p/VG01043MB.jpg" alt="Davidson Single Hole Bathroom Faucet in Matte Black"><figcaption>Faucet</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure><img loading="lazy" src="../images/p/VGAC4002MB.jpg" alt="Satro 4-Piece Bath Hardware Set in Matte Black"><figcaption>Hardware set</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure class="g"><img loading="lazy" src="../images/p/VG16002MB.jpg" alt="Davidson Pop-Up Drain with Overflow in Matte Black"><figcaption>Pop-up drain</figcaption></figure></div><div class="tiles n3" data-v="refresh-vessel" hidden><span class="only">Only at VIGO</span><span class="giftb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>Free drain</span><figure><img loading="lazy" src="../images/p/VG03027MB.jpg" alt="Davidson Vessel Sink Faucet in Matte Black"><figcaption>Vessel faucet</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure><img loading="lazy" src="../images/p/VGAC4002MB.jpg" alt="Satro 4-Piece Bath Hardware Set in Matte Black"><figcaption>Hardware set</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure class="g"><img loading="lazy" src="../images/p/VG07000MB.jpg" alt="Elan Pop-Up Drain Stopper in Matte Black"><figcaption>Pop-up drain</figcaption></figure></div></div>
+<div class="bd">
+<p class="room">Bathroom sink · 3 pieces <span class="flag">Choose your faucet</span></p>
+<h3 class="cond">Bath Refresh</h3>
+<p class="why">Refresh the whole bathroom in an afternoon: a faucet and a 4-piece hardware set in one finish — and the matching drain is on us.</p>
+<div class="vsel" role="group" aria-label="Faucet"><span class="fl">Faucet</span><button type="button" data-pick="refresh-noma" aria-pressed="true">Noma<small>$189.80</small></button><button type="button" data-pick="refresh-davidson" aria-pressed="false">Davidson<small>$204.80</small></button><button type="button" data-pick="refresh-vessel" aria-pressed="false">Davidson Vessel<small>$239.80</small></button></div>
+<ul class="fits" aria-label="Fits"><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Single-hole or vessel sinks</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>24 in. towel bar, hook, ring, paper holder</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Matte Black</li></ul>
+<div class="vbody" data-v="refresh-noma"><ul class="items" aria-label="In the set"><li><img src="../images/p/VG01009MB.jpg" alt=""><span>Noma Single Hole Bathroom Faucet</span><span>$109.90</span></li><li><img src="../images/p/VGAC4002MB.jpg" alt=""><span>Satro 4-Piece Bath Hardware Set</span><span>$79.90</span></li><li class="gift"><img src="../images/p/VG07000MB.jpg" alt=""><span>Elan Pop-Up Drain Stopper<span class="free">FREE</span></span><span><s>$39.90</s>$0</span></li></ul><div class="price"><div><span class="lbl">Set of 3</span><span class="now">$189.80</span></div><span class="val">3 pieces worth $229.70.<br>The drain is <b>free</b>.</span></div></div><div class="vbody" data-v="refresh-davidson" hidden><ul class="items" aria-label="In the set"><li><img src="../images/p/VG01043MB.jpg" alt=""><span>Davidson Single Hole Bathroom Faucet</span><span>$124.90</span></li><li><img src="../images/p/VGAC4002MB.jpg" alt=""><span>Satro 4-Piece Bath Hardware Set</span><span>$79.90</span></li><li class="gift"><img src="../images/p/VG16002MB.jpg" alt=""><span>Davidson Pop-Up Drain with Overflow<span class="free">FREE</span></span><span><s>$34.90</s>$0</span></li></ul><div class="price"><div><span class="lbl">Set of 3</span><span class="now">$204.80</span></div><span class="val">3 pieces worth $239.70.<br>The drain is <b>free</b>.</span></div></div><div class="vbody" data-v="refresh-vessel" hidden><ul class="items" aria-label="In the set"><li><img src="../images/p/VG03027MB.jpg" alt=""><span>Davidson Vessel Sink Faucet</span><span>$159.90</span></li><li><img src="../images/p/VGAC4002MB.jpg" alt=""><span>Satro 4-Piece Bath Hardware Set</span><span>$79.90</span></li><li class="gift"><img src="../images/p/VG07000MB.jpg" alt=""><span>Elan Pop-Up Drain Stopper<span class="free">FREE</span></span><span><s>$39.90</s>$0</span></li></ul><div class="price"><div><span class="lbl">Set of 3</span><span class="now">$239.80</span></div><span class="val">3 pieces worth $279.70.<br>The drain is <b>free</b>.</span></div></div>
+<div class="finish" role="group" aria-label="Finish"><span class="fl">Finish</span><button type="button" class="sw on" aria-pressed="true" title="Matte Black"><i style="background:#1C1C1C"></i>Matte Black</button><button type="button" class="sw" disabled title="Coming soon"><i style="background:#C8A96B"></i>Brushed Gold · soon</button><button type="button" class="sw" disabled title="Coming soon"><i style="background:#C9CCCF"></i>Stainless · soon</button></div>
+<p class="ship"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Free delivery · Ships in one box.</p>
+<button class="btn add" type="button" data-add="refresh-noma">Add set to cart · $189.80</button>
+</div></article>
+<article class="set" data-room="kitchen" id="set-kitchen">
+<div class="tilewrap"><div class="tiles n2" data-v="kitchen"><span class="only">Only at VIGO</span><span class="giftb"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/></svg>Free soap dispenser</span><figure><img loading="lazy" src="../images/p/VG02001MB.jpg" alt="Edison Pull-Down Kitchen Faucet in Matte Black"><figcaption>Kitchen faucet</figcaption></figure><span class="plus" aria-hidden="true">+</span><figure class="g"><img loading="lazy" src="../images/p/VGSD005MB.jpg" alt="Edison Bolton Soap Dispenser in Matte Black"><figcaption>Soap dispenser</figcaption></figure></div></div>
+<div class="bd">
+<p class="room">Kitchen · 2 pieces </p>
+<h3 class="cond">Kitchen Set</h3>
+<p class="why">A pull-down kitchen faucet with the matching deck-mount soap dispenser — the dispenser is on us.</p>
+
+<ul class="fits" aria-label="Fits"><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Pull-down sprayer</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Deck-mount dispenser</li><li><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Matte Black</li></ul>
+<div class="vbody" data-v="kitchen"><ul class="items" aria-label="In the set"><li><img src="../images/p/VG02001MB.jpg" alt=""><span>Edison Pull-Down Kitchen Faucet</span><span>$179.90</span></li><li class="gift"><img src="../images/p/VGSD005MB.jpg" alt=""><span>Edison Bolton Soap Dispenser<span class="free">FREE</span></span><span><s>$34.90</s>$0</span></li></ul><div class="price"><div><span class="lbl">Set of 2</span><span class="now">$179.90</span></div><span class="val">2 pieces worth $214.80.<br>The soap dispenser is <b>free</b>.</span></div></div>
+<div class="finish" role="group" aria-label="Finish"><span class="fl">Finish</span><button type="button" class="sw on" aria-pressed="true" title="Matte Black"><i style="background:#1C1C1C"></i>Matte Black</button><button type="button" class="sw" disabled title="Coming soon"><i style="background:#C8A96B"></i>Brushed Gold · soon</button><button type="button" class="sw" disabled title="Coming soon"><i style="background:#C9CCCF"></i>Stainless · soon</button></div>
+<p class="ship"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>Free delivery · Ships in one box.</p>
+<button class="btn add" type="button" data-add="kitchen">Add set to cart · $179.90</button>
+</div></article>
 </div>
-<div class="filters" role="group" aria-label="Room">
-<button class="chip" aria-pressed="true" data-f="all">All sets</button>
-<button class="chip" aria-pressed="false" data-f="shower">Shower</button>
-<button class="chip" aria-pressed="false" data-f="sink">Bathroom sink</button>
-<button class="chip" aria-pressed="false" data-f="kitchen">Kitchen</button>
+<p class="note">[Prototype. Prices as on vigoindustries.com, 27.11.2026; update with January prices. Free accessory, “Fits, or we replace it”, piece compatibility and set SKUs (not listed at retailers) to confirm with VIGO. Brushed Gold and Stainless sets — next.]</p>
+</section>
+
+<section class="sec" id="room" style="margin-top:36px">
+<div class="wrap room-wrap">
+<div class="hot">
+<img loading="lazy" src="../images/hero-bathroom.jpg" alt="Matte black bathroom: frameless sliding shower door, shower panel and vessel sink">
+<button class="dotb" style="left:22%;top:47%" data-jump="shower" aria-label="Shower panel — The Complete Shower"><span>Shower panel · The Complete Shower</span></button>
+<button class="dotb" style="left:57%;top:52%" data-jump="shower" aria-label="Sliding door — The Complete Shower"><span>Sliding door · The Complete Shower</span></button>
+<button class="dotb left" style="left:82%;top:66%" data-jump="sink" aria-label="Vessel sink — Bath Refresh"><span>Bath Refresh</span></button>
 </div>
-<div class="sets" id="sets">
-<article class="set hero-set" data-room="shower">
-<div class="col n3"><div class="m"><img loading="lazy" src="../images/p/VG6041MBCL6074.jpg" alt="Elan Frameless Sliding Shower Door, 56–60 in. in Matte Black"></div><div><img loading="lazy" src="../images/p/VG08013MB.jpg" alt="Elan Ellington 4-Jet Shower Panel System in Matte Black"></div><div><img loading="lazy" src="../images/p/VG07004MB.jpg" alt="Elan Square Shower Drain in Matte Black"></div><span class="only">Only at VIGO</span></div>
-<div class="bd"><p class="room">Shower · Matte Black · 3 pieces</p><h3 class="cond">The Complete Shower</h3><p class="why">Everything for a walk-in shower in one finish: the frameless sliding door, a 4-jet shower panel and a square drain that match.</p>
-<ul class="items"><li><span>Elan Frameless Sliding Shower Door, 56–60 in.</span><span>$999.90</span></li><li><span>Elan Ellington 4-Jet Shower Panel System</span><span>$399.90</span></li><li><span>Elan Square Shower Drain</span><span>$49.90</span></li></ul>
-<div class="price"><span class="now">$1,349.90</span><s>$1,449.70 separately</s><span class="sv">You save $99.80 (7%)</span></div>
-<button class="btn" type="button" data-add="shower" data-price="1349.9" data-save="99.8">Add set to cart</button></div></article>
-<article class="set" data-room="sink">
-<div class="col n2"><div class="m"><img loading="lazy" src="../images/p/VG01043MB.jpg" alt="Davidson Single Hole Bathroom Faucet in Matte Black"></div><div><img loading="lazy" src="../images/p/VG16002MB.jpg" alt="Davidson Pop-Up Drain with Overflow in Matte Black"></div><span class="only">Only at VIGO</span></div>
-<div class="bd"><p class="room">Bathroom sink · Matte Black · 2 pieces</p><h3 class="cond">Davidson Faucet Set</h3><p class="why">A single-hole faucet and the matching pop-up drain with overflow, boxed together.</p>
-<ul class="items"><li><span>Davidson Single Hole Bathroom Faucet</span><span>$124.90</span></li><li><span>Davidson Pop-Up Drain with Overflow</span><span>$34.90</span></li></ul>
-<div class="price"><span class="now">$149.90</span><s>$159.80 separately</s><span class="sv">You save $9.90 (6%)</span></div>
-<button class="btn" type="button" data-add="faucet" data-price="149.9" data-save="9.9">Add set to cart</button></div></article>
-<article class="set" data-room="sink">
-<div class="col n2"><div class="m"><img loading="lazy" src="../images/p/VG03027MB.jpg" alt="Davidson Vessel Sink Faucet in Matte Black"></div><div><img loading="lazy" src="../images/p/VG07000MB.jpg" alt="Elan Pop-Up Drain Stopper in Matte Black"></div><span class="only">Only at VIGO</span></div>
-<div class="bd"><p class="room">Bathroom sink · Matte Black · 2 pieces</p><h3 class="cond">Vessel Sink Set</h3><p class="why">A tall faucet for vessel sinks with a pop-up drain to match.</p>
-<ul class="items"><li><span>Davidson Vessel Sink Faucet</span><span>$159.90</span></li><li><span>Elan Pop-Up Drain Stopper</span><span>$39.90</span></li></ul>
-<div class="price"><span class="now">$184.90</span><s>$199.80 separately</s><span class="sv">You save $14.90 (7%)</span></div>
-<button class="btn" type="button" data-add="vessel" data-price="184.9" data-save="14.9">Add set to cart</button></div></article>
-<article class="set" data-room="sink">
-<div class="col n3"><div class="m"><img loading="lazy" src="../images/p/VG01009MB.jpg" alt="Noma Single Hole Bathroom Faucet in Matte Black"></div><div><img loading="lazy" src="../images/p/VG07000MB.jpg" alt="Elan Pop-Up Drain Stopper in Matte Black"></div><div><img loading="lazy" src="../images/p/VGAC4002MB.jpg" alt="Satro 4-Piece Bath Hardware Set in Matte Black"></div><span class="only">Only at VIGO</span></div>
-<div class="bd"><p class="room">Bathroom sink · Matte Black · 3 pieces</p><h3 class="cond">Bath Refresh</h3><p class="why">Refresh the whole bathroom in an afternoon: faucet, drain and a 4-piece hardware set in one finish.</p>
-<ul class="items"><li><span>Noma Single Hole Bathroom Faucet</span><span>$109.90</span></li><li><span>Elan Pop-Up Drain Stopper</span><span>$39.90</span></li><li><span>Satro 4-Piece Bath Hardware Set</span><span>$79.90</span></li></ul>
-<div class="price"><span class="now">$209.90</span><s>$229.70 separately</s><span class="sv">You save $19.80 (9%)</span></div>
-<button class="btn" type="button" data-add="refresh" data-price="209.9" data-save="19.8">Add set to cart</button></div></article>
-<article class="set" data-room="kitchen">
-<div class="col n2"><div class="m"><img loading="lazy" src="../images/p/VG02001MB.jpg" alt="Edison Pull-Down Kitchen Faucet in Matte Black"></div><div><img loading="lazy" src="../images/p/VGSD005MB.jpg" alt="Edison Bolton Soap Dispenser in Matte Black"></div><span class="only">Only at VIGO</span></div>
-<div class="bd"><p class="room">Kitchen · Matte Black · 2 pieces</p><h3 class="cond">Kitchen Set</h3><p class="why">A pull-down faucet with the matching deck-mount soap dispenser.</p>
-<ul class="items"><li><span>Edison Pull-Down Kitchen Faucet</span><span>$179.90</span></li><li><span>Edison Bolton Soap Dispenser</span><span>$34.90</span></li></ul>
-<div class="price"><span class="now">$199.90</span><s>$214.80 separately</s><span class="sv">You save $14.90 (7%)</span></div>
-<button class="btn" type="button" data-add="kitchen" data-price="199.9" data-save="14.9">Add set to cart</button></div></article>
+<div>
+<p class="cond" style="margin:0 0 6px;color:#8A6D2F;letter-spacing:1.2px">Shop the room</p>
+<h2 class="cond">One finish, start to finish</h2>
+<p class="muted" style="margin:0;font-size:15px;line-height:1.55;max-width:520px">Tap a dot to see the set behind it. Every piece in this bathroom comes in the same matte black.</p>
+<ol class="steps">
+<li><span class="n">1</span><span><b>Pick a set</b> for your shower, sink or kitchen.</span></li>
+<li><span class="n">2</span><span><b>Get the finishing piece free</b> — the drain or soap dispenser that completes the set.</span></li>
+<li><span class="n">3</span><span><b>It arrives together</b> — sink and kitchen sets in one box, free delivery.</span></li>
+</ol>
 </div>
-<p class="note" style="margin:-56px 0 56px">[Prototype. Prices as on vigoindustries.com, 27.11.2026; set prices to be recalculated from January prices. Piece compatibility and set SKUs (not listed at retailers) to confirm with VIGO. Matte Brushed Gold and Stainless Steel sets — next.]</p>
+</div>
+</section>
+
+<section class="sec" id="compare">
+<div class="wrap">
+<h2 class="cond">A set vs. piece by piece</h2>
+<p class="muted" style="margin:0;font-size:15px">Same pieces. One of them free.</p>
+<table class="cmp">
+<thead><tr><th></th><th class="us">VIGO set</th><th>Buying piece by piece</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td class="us"><span class="y">The accessory is free ($34.90–$49.90 value)</span></td><td class="n">You pay for every piece</td></tr>
+<tr><td>Pieces fit each other</td><td class="us"><span class="y">✓ Checked by VIGO — fits, or we replace it</span></td><td class="n">You check every spec</td></tr>
+<tr><td>One finish</td><td class="us"><span class="y">✓ Same matte black</span></td><td class="n">Blacks from different brands may not match</td></tr>
+<tr><td>Delivery</td><td class="us"><span class="y">✓ Free; sink and kitchen sets in one box</span></td><td class="n">Several parcels</td></tr>
+<tr><td>Where to buy</td><td class="us"><span class="y">Only on vigoindustries.com</span></td><td class="n">—</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="sec" id="pdp">
+<div class="wrap pdp">
+<div>
+<p class="cond" style="margin:0 0 6px;color:#8A6D2F;letter-spacing:1.2px">On every product page</p>
+<h2 class="cond">Complete the set</h2>
+<p class="muted" style="margin:0;font-size:15px;line-height:1.55;max-width:520px">Most shoppers come for one piece. On the faucet or door page they see what completes the room: add the second piece, and the finishing accessory is free — same box.</p>
+</div>
+<div class="pdp-card" aria-label="Example: product page block">
+<div class="pdp-top"><img loading="lazy" src="../images/p/VG01043MB.jpg" alt=""><div><p class="room" style="margin:0 0 4px">Bathroom faucets</p><b>Davidson Single Hole Bathroom Faucet</b><p style="margin:4px 0 0;font-weight:700">$124.90</p></div></div>
+<div class="cts"><b style="font-size:14px">Complete the set · Only at VIGO</b>
+<label class="cts-row"><input type="checkbox" checked id="cts-chk"><img loading="lazy" src="../images/p/VGAC4002MB.jpg" alt=""><span>Satro 4-Piece Bath Hardware Set<br><small class="muted">Same matte black · ships in the same box</small></span><b>+$79.90</b></label>
+<div class="cts-row" id="cts-gift"><span></span><img loading="lazy" src="../images/p/VG16002MB.jpg" alt=""><span>Davidson Pop-Up Drain with Overflow<br><small class="muted">Fits this faucet</small></span><b style="color:#8A6D2F">FREE</b></div>
+<button class="btn" type="button" id="cts-btn" data-add="refresh-davidson">Add set to cart · $204.80</button></div>
+<p class="note" style="margin:0">[Example of the block on product pages — for VIGO’s developers.]</p>
+</div>
+</div>
 </section>
 
 <section class="sec">
 <div class="wrap">
 <div class="diy">
 <div><p class="cond" style="margin:0 0 6px;color:#8A6D2F;letter-spacing:1.2px">Coming next</p><h2 class="cond">Or build your own collection</h2>
-<p>Pick any matte black pieces for the bathroom and kitchen. Your highest-priced piece is full price, and every next piece costs less: 3%, 7%, then 10% off. Sets count as one piece.</p></div>
+<p>Pick any matte black pieces for the bathroom and kitchen. Your highest-priced piece is full price, and every next piece costs less: 3%, 7%, then 10% off. A set counts as one piece.</p></div>
 <a class="btn" href="../collections/matte-black/">See how it works</a>
 </div>
 </div>
 </section>
 
-<section class="sec">
-<div class="wrap">
-<h2 class="cond">Why buy a set</h2>
-<div class="three">
-<div><h3>No guessing what fits</h3><p>The faucet comes with the drain made for it, and the shower door with the panel and drain in the same finish. No searching five listings to match them.</p></div>
-<div><h3>One finish, start to finish</h3><p>Every piece in a set is the same matte black, so the hardware, faucet and drain look like they belong together.</p></div>
-<div><h3>Only on vigoindustries.com</h3><p>Sets are put together by VIGO and sold only on our site, with free delivery and a limited lifetime warranty.</p></div>
-</div>
-</div>
-</section>
-
-<section class="sec">
+<section class="sec" id="faq">
 <div class="wrap">
 <h2 class="cond">Questions</h2>
-<details open><summary>Why are these sets only at VIGO?</summary><p>We put the sets together ourselves and sell them only on vigoindustries.com, so you get matched pieces at a set price you won’t find at other stores.</p></details>
-<details><summary>Are the pieces compatible?</summary><p>Yes. Each set is matched by VIGO: the drain fits the faucet and sink type, and the shower pieces share one finish. [Compatibility to confirm with VIGO.]</p></details>
-<details><summary>Can I use a promo code on a set?</summary><p>Set prices already include the savings, so promo codes don’t apply to sets. [Rule to confirm with VIGO.]</p></details>
+<details open><summary>What’s free in a set?</summary><p>The accessory that completes it: the shower drain in The Complete Shower, the pop-up drain in Bath Refresh, the soap dispenser in the Kitchen Set. You pay for the main pieces only.</p></details>
+<details><summary>Why are these sets only at VIGO?</summary><p>We put the sets together ourselves and sell them only on vigoindustries.com.</p></details>
+<details><summary>What does “Fits, or we replace it” mean?</summary><p>If a piece in your set doesn’t fit the others, we replace it free of charge. [Guarantee wording to confirm with VIGO.]</p></details>
+<details><summary>Can I use a promo code on a set?</summary><p>Promo codes apply to the pieces you pay for, not to the free accessory. [Rule to confirm with VIGO.]</p></details>
 <details><summary>Can I return one piece from a set?</summary><p>Sets are returned as a whole: unused items in original packaging within 14 days; a 15% restocking fee applies. [Return rule to confirm with VIGO.]</p></details>
-<details><summary>How is a set delivered?</summary><p>Free delivery in the continental U.S. Faucet and drain sets ship in one box; shower doors ship by freight, and the panel and drain may arrive separately.</p></details>
+<details><summary>How is a set delivered?</summary><p>Free delivery in the continental U.S. Sink and kitchen sets ship in one box; shower doors ship by freight, and the panel and drain may arrive separately.</p></details>
 </div>
 </section>
 
@@ -214,24 +364,62 @@ footer a{color:#fff;text-decoration:none}
 </div>
 </footer>
 
-<div class="mbar" id="mbar"><span id="mb">0 sets</span><span class="note" style="color:#BDBDBD">[Prototype: checkout is not connected]</span></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+<div class="dh"><h2 class="cond">Your cart</h2><button class="x" type="button" id="close" aria-label="Close cart">×</button></div>
+<div class="dl" id="dl"></div>
+<div class="dt">
+<div><span>Pieces worth</span><span id="t-val">$0.00</span></div>
+<div class="sv"><span>Free accessories</span><span id="t-free">−$0.00</span></div>
+<div><span>Delivery</span><span>Free</span></div>
+<div class="big"><span>Total</span><span id="t-tot">$0.00</span></div>
+</div>
+<div class="dbtns">
+<div class="guar"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6D2F" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Fits, or we replace it</b>Every piece in a set is checked to fit the others.</span></div>
+<button class="btn" type="button" id="checkout" disabled style="opacity:.5;cursor:not-allowed">Checkout</button><button class="btn btn-ghost" type="button" id="cont">Continue shopping</button>
+<p class="note" style="margin:4px 0 0">[Prototype: checkout is not connected.]</p></div>
+</aside>
+<div class="mbar" id="mbar"><span id="mb"></span><button type="button" id="mb-open">View cart</button></div>
 
 <script>
-const added={};
+const SETS={"shower": {"name": "The Complete Shower", "price": 1399.8, "value": 1449.7, "img": "VG6041MBCL6074", "n": 3, "gift": "Elan Square Shower Drain", "box": "2 deliveries"}, "refresh-noma": {"name": "Bath Refresh \u00b7 Noma", "price": 189.8, "value": 229.7, "img": "VG01009MB", "n": 3, "gift": "Elan Pop-Up Drain Stopper", "box": "1 box"}, "refresh-davidson": {"name": "Bath Refresh \u00b7 Davidson", "price": 204.8, "value": 239.7, "img": "VG01043MB", "n": 3, "gift": "Davidson Pop-Up Drain with Overflow", "box": "1 box"}, "refresh-vessel": {"name": "Bath Refresh \u00b7 Davidson Vessel", "price": 239.8, "value": 279.7, "img": "VG03027MB", "n": 3, "gift": "Elan Pop-Up Drain Stopper", "box": "1 box"}, "kitchen": {"name": "Kitchen Set", "price": 179.9, "value": 214.8, "img": "VG02001MB", "n": 2, "gift": "Edison Bolton Soap Dispenser", "box": "1 box"}};
+const cart=new Set();
+const $=s=>document.querySelector(s);
 const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function openCart(o){$('#drawer').classList.toggle('on',o);$('#scrim').classList.toggle('on',o);$('#drawer').setAttribute('aria-hidden',!o);if(o)$('#close').focus();}
+function render(){
+ const ids=[...cart],n=ids.length;
+ const tot=ids.reduce((a,i)=>a+SETS[i].price,0),val=ids.reduce((a,i)=>a+SETS[i].value,0);
+ $('#dot').hidden=!n;$('#dot').textContent=n;
+ $('#t-val').textContent=money(val);$('#t-free').textContent='−'+money(val-tot);$('#t-tot').textContent=money(tot);
+ const co=$('#checkout');co.disabled=!n;co.style.opacity=n?1:.5;co.style.cursor=n?'pointer':'not-allowed';
+ $('#dl').innerHTML=n?ids.map(i=>{const s=SETS[i];return `<div class="dline"><img src="../images/p/${s.img}.jpg" alt=""><div><b>${s.name}</b><span>${s.n} pieces · free: ${s.gift}</span><br><button class="rm" data-rm="${i}">Remove</button></div><div class="p">${money(s.price)}<s>${money(s.value)}</s></div></div>`}).join(''):'<div class="dempty">Your cart is empty. Add a set and it will appear here.</div>';
+ document.querySelectorAll('.set .add').forEach(b=>{const i=b.dataset.add,inC=cart.has(i);b.classList.toggle('in',inC);b.textContent=inC?'In cart ✓ · View cart':'Add set to cart · '+money(SETS[i].price);});
+ $('#mbar').classList.toggle('on',n>0);
+ $('#mb').innerHTML=n?`${n} set${n>1?'s':''} · <b>${money(tot)}</b> · free accessories ${money(val-tot)}`:'';
+}
+function filter(f){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ let k=0;document.querySelectorAll('.set').forEach(s=>{const on=f==='all'||s.dataset.room===f;s.hidden=!on;if(on)k++;});
+ $('#count').textContent=`${k} set${k>1?'s':''} · Matte Black`;}
+function pick(card,id){card.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==id);
+ card.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===id));
+ card.querySelector('.add').dataset.add=id;render();}
 document.addEventListener('click',e=>{
- const f=e.target.closest('[data-f]');
- if(f){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));
-  document.querySelectorAll('.set').forEach(s=>s.hidden=!(f.dataset.f==='all'||s.dataset.room===f.dataset.f));return;}
- const b=e.target.closest('[data-add]');if(!b)return;
- const id=b.dataset.add;
- if(added[id]){delete added[id];b.classList.remove('added');b.textContent='Add set to cart';}
- else{added[id]={p:+b.dataset.price,s:+b.dataset.save};b.classList.add('added');b.textContent='Added to cart ✓';}
- const n=Object.keys(added).length,t=Object.values(added).reduce((a,x)=>a+x.p,0),sv=Object.values(added).reduce((a,x)=>a+x.s,0);
- const dot=document.getElementById('dot');dot.hidden=!n;dot.textContent=n;
- document.getElementById('mbar').classList.toggle('on',n>0);
- document.getElementById('mb').innerHTML=`${n} set${n>1?'s':''} · ${money(t)} · you save <b>${money(sv)}</b>`;
+ const t=e.target.closest('[data-f],[data-go],[data-add],[data-rm],[data-view],[data-jump],[data-pick],#open-cart,#close,#scrim,#cont,#mb-open');if(!t)return;
+ if(t.dataset.f)return filter(t.dataset.f);
+ if(t.dataset.go){filter(t.dataset.go);return;}
+ if(t.dataset.pick)return pick(t.closest('.set'),t.dataset.pick);
+ if(t.dataset.view){const tl=t.closest('.tiles');tl.classList.toggle('show-room',t.dataset.view==='room');tl.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===t));return;}
+ if(t.dataset.jump){filter(t.dataset.jump);document.getElementById('sets').scrollIntoView({behavior:'smooth'});return;}
+ if(t.dataset.add){const i=t.dataset.add;if(cart.has(i)){openCart(true);return;}cart.add(i);render();openCart(true);return;}
+ if(t.dataset.rm){cart.delete(t.dataset.rm);render();return;}
+ if(t.id==='open-cart'||t.id==='mb-open')return openCart(true);
+ openCart(false);
 });
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false);});
+$('#cts-chk').addEventListener('change',e=>{const b=$('#cts-btn'),g=$('#cts-gift');g.hidden=!e.target.checked;
+ if(e.target.checked){b.dataset.add='refresh-davidson';b.textContent='Add set to cart · $204.80';}else{delete b.dataset.add;b.textContent='Add to cart · $124.90';}});
+render();
 </script>
 </body>
 </html>
