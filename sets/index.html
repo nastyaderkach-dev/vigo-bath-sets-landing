@@ -213,6 +213,8 @@ select.sort{border:1px solid #D0D0D0;background:#fff;border-radius:4px;padding:8
 .state{padding:48px 0;text-align:center;color:#616161}
 .sk{background:linear-gradient(90deg,#EEE 25%,#F6F6F6 50%,#EEE 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:6px;aspect-ratio:3/4}
 @keyframes sk{to{background-position:-200% 0}}
+.card.ex{border:2px solid #C9A86A;background:#FFFDF8}.card .exb{background:#000;color:#C9A86A;max-width:calc(100% - 20px)}
+.card.ex .go{color:#8A6D2F}
 .sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px}
 .sechead h2{margin:0}.sechead p{margin:0;color:#616161;font-size:14px;max-width:560px;line-height:1.5}
 </style>
@@ -238,13 +240,13 @@ select.sort{border:1px solid #D0D0D0;background:#fff;border-radius:4px;padding:8
 <div class="wrap">
 <p class="cond eyebrow">VIGO sets</p>
 <h1 class="cond">Every set.<br>One page.</h1>
-<p class="lead" id="lead">Shower doors with matching hardware or drains, tub doors, enclosures, sink sets and kitchen faucet sets — pieces that fit each other, in one finish.</p>
+<p class="lead" id="lead" data-x="">Shower doors with matching hardware or drains, tub doors, enclosures, sink sets and kitchen faucet sets — pieces that fit each other, in one finish.</p>
 <div class="hero-ctas"><a class="btn btn-light" href="#sets">Shop all sets</a></div>
 </div>
 </section>
 
 <section class="wrap" id="sets" style="scroll-margin-top:12px">
-<div class="sechead"><h2 class="cond">What are you updating?</h2><p>Pick a project, then a finish. Prices and stock are live from vigoindustries.com.</p></div>
+<div class="sechead"><h2 class="cond">What are you updating?</h2><p>Pick a project, then a finish. Gold-framed sets are exclusive to vigoindustries.com: a combination you won’t find anywhere else, with the finishing pieces free. Prices and stock are live.</p></div>
 <div class="pj" id="pj" role="group" aria-label="Pick a project"></div>
 <div class="tools">
 <div class="fin" id="fin" role="group" aria-label="Finish"><span class="lbl">Finish</span></div>
@@ -279,6 +281,15 @@ const CATS=[
 ];
 const FIN={MB:['Matte Black','#1C1C1C'],CH:['Chrome','linear-gradient(135deg,#EEE,#9A9EA3)'],BN:['Brushed Nickel','#B8B2A6'],MG:['Matte Brushed Gold','#C8A96B'],ST:['Stainless Steel','#C9CCCF'],RB:['Oil Rubbed Bronze','#4A3A2C'],GM:['Gunmetal','#5A5C60']};
 const FIN_RX=[[/matte (brushed )?gold|brushed gold/i,'MG'],[/matte black/i,'MB'],[/brushed nickel/i,'BN'],[/stainless/i,'ST'],[/oil[- ]rubbed bronze|antique rubbed bronze/i,'RB'],[/chrome/i,'CH'],[/gunmetal/i,'GM']];
+const EXCL=[
+ {id:'whole',cat:'all',name:'The Whole Bathroom',what:'Door + shower panel + faucet + hardware',paid:['VG6021MBCL6076','VG08013MB','VG01009MB','VGAC4002MB'],gifts:['VG07004MB','VG07000MB','VG17000MB'],free:'shower drain, sink drain, deck plate',img:'VG6041MBCL6074'},
+ {id:'shower',cat:'shower-door-sets',name:'The Complete Shower',what:'Sliding door + shower panel',paid:['VG6021MBCL6076','VG08013MB'],gifts:['VG07004MB'],free:'square shower drain',img:'VG08013MB'},
+ {id:'tub',cat:'tub-door-sets',name:'Tub & Shower',what:'Tub door + shower panel',paid:['VG6021MBCL6066','VG08013MB'],gifts:['VGAC4002MB'],free:'4-piece hardware set',img:'VG6021MBCL6066'},
+ {id:'refresh',cat:'bathroom-sink-sets-1',name:'Bath Refresh',what:'Faucet + 4-piece hardware set',paid:['VG01009MB','VGAC4002MB'],gifts:['VG07000MB','VG17000MB'],free:'sink drain + deck plate',img:'VG01009MB'},
+ {id:'vessel',cat:'bathroom-sink-sets-1',name:'Vessel Sink Refresh',what:'Vessel or wall-mount faucet + 4-piece hardware set',paid:['VG05001MB','VGAC4002MB'],gifts:['VG07001MB'],free:'sink drain',img:'VG03027MB'},
+ {id:'kitchen',cat:'kitchen-faucet-set',name:'Kitchen Refresh',what:'Pull-down faucet',paid:['VG02031MB'],gifts:['VGSG3018MB'],free:'silicone sink grid',img:'VG02031MB'}
+];
+let PRICE={};
 const $=s=>document.querySelector(s);
 const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -321,6 +332,15 @@ async function load(){
  const seen=new Set();let k=0;
  const res=await Promise.all(CATS.map(c=>fetch(BASE+'/collections/'+c.id+'/products.json?limit=250').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>({c,ps:j.products}))));
  for(const {c,ps} of res) for(const p of ps){ if(seen.has(p.handle))continue; seen.add(p.handle); ALL.push(normalize(p,c.id,k++)); }
+ try{ for(let pg=1;pg<=4;pg++){ const j=await fetch(BASE+'/products.json?limit=250&page='+pg).then(r=>r.json()); if(!j.products.length)break;
+   j.products.forEach(p=>p.variants.forEach(v=>{ if(v.sku)PRICE[v.sku.toUpperCase()]={p:+v.price,av:v.available}; })); } }catch(e){ console.warn('prices',e); }
+}
+function exclCard(x){
+ if(!x.paid.every(s=>PRICE[s]))return '';
+ const price=x.paid.reduce((a,s)=>a+PRICE[s].p,0), freeV=x.gifts.reduce((a,s)=>a+(PRICE[s]?PRICE[s].p:0),0);
+ return `<a class="card ex" href="only-at-vigo/#set-${x.id}"><div class="im"><img src="../images/p/${x.img}.jpg" alt="${esc(x.name)}" loading="lazy"><span class="badge exb">Only on vigoindustries.com</span></div>
+ <div class="bd"><span class="cat"><i style="background:#1C1C1C"></i>Matte Black · Exclusive set</span><h3>${esc(x.name)}</h3><span class="inc">${esc(x.what)} — <b>free ${esc(x.free)}</b></span>
+ <div class="pr"><b>from ${money(price)}</b>${freeV?`<span class="sv">You get ${money(freeV)} free</span>`:''}</div><span class="go">Build your set</span></div></a>`;
 }
 function filtered(ignore){
  return ALL.filter(x=>(ignore==='cat'||state.cat==='all'||x.cat===state.cat)&&(ignore==='fin'||state.fin==='all'||x.fin===state.fin)&&(!state.stock||x.av));
@@ -328,9 +348,9 @@ function filtered(ignore){
 function renderPJ(){
  const base=ALL.filter(x=>(state.fin==='all'||x.fin===state.fin)&&(!state.stock||x.av));
  $('#pj').innerHTML=[{id:'all',name:'All sets',sub:'Shower, tub, sink and kitchen'}].concat(CATS).map(c=>{
-  const xs=c.id==='all'?base:base.filter(x=>x.cat===c.id); if(!xs.length&&c.id!=='all')return '';
+  const xs=c.id==='all'?base:base.filter(x=>x.cat===c.id); const any=ALL.filter(x=>c.id==='all'||x.cat===c.id);
   const lo=Math.min(...xs.map(x=>x.price)); const img=(xs.find(x=>x.img)||{}).img||'';
-  return `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${img?`<img src="${img}" alt="" loading="lazy">`:'<img alt="">'}<b>${c.name}</b><span>${c.sub} · ${xs.length}</span><em>${xs.length?'from '+money(lo):''}</em></button>`;}).join('');
+  return `<button type="button" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${img?`<img src="${img}" alt="" loading="lazy">`:'<img alt="">'}<b>${c.name}</b><span>${c.sub} · ${xs.length}</span><em>${xs.length?'from '+money(lo):(any.length?'not in this finish — tap to see all':'')}</em></button>`;}).join('');
 }
 function renderFin(){
  const base=filtered('fin');const cnt={};base.forEach(x=>cnt[x.fin]=(cnt[x.fin]||0)+1);
@@ -343,12 +363,13 @@ function renderGrid(){
  if(state.sort==='lo')xs.sort((a,b)=>a.price-b.price);else if(state.sort==='hi')xs.sort((a,b)=>b.price-a.price);
  else if(state.sort==='save')xs.sort((a,b)=>(b.cmp?b.cmp-b.price:0)-(a.cmp?a.cmp-a.price:0));else xs.sort((a,b)=>(b.av-a.av)||(a.i-b.i));
  const catName=Object.fromEntries(CATS.map(c=>[c.id,c.name.replace(/ sets$/,' set')]));
+ const ex=EXCL.filter(x=>(state.cat==='all'||x.cat===state.cat)&&(state.fin==='all'||state.fin==='MB')).map(exclCard).filter(Boolean).join('');
  $('#count').textContent=`${xs.length} set${xs.length===1?'':'s'}`;
- $('#grid').innerHTML=xs.length?xs.slice(0,state.shown).map(x=>{const [fn,fc]=FIN[x.fin]||['','#DDD'];
+ $('#grid').innerHTML=ex+(xs.length?xs.slice(0,state.shown).map(x=>{const [fn,fc]=FIN[x.fin]||['','#DDD'];
   return `<a class="card${x.av?'':' off'}" href="${x.url}" target="_blank" rel="noopener"><div class="im">${x.img?`<img src="${x.img}" alt="${esc(x.name)}" loading="lazy">`:''}${x.cmp?`<span class="badge">Save ${money(x.cmp-x.price)}</span>`:''}${x.av?'':'<span class="oos">Out of stock</span>'}</div>
   <div class="bd"><span class="cat">${fn?`<i style="background:${fc}"></i>${fn} · `:''}${catName[x.cat]}</span><h3>${esc(x.name)}</h3>${x.inc?`<span class="inc">Set includes: <b>${esc(x.inc)}</b></span>`:''}
   <div class="pr"><b>${money(x.price)}</b>${x.cmp?`<s>${money(x.cmp)}</s>`:''}</div><span class="go">View set</span></div></a>`;}).join('')
-  :'<div class="state" style="grid-column:1/-1">No sets match. Try another finish or include out-of-stock sets.</div>';
+  :'<div class="state" style="grid-column:1/-1">No sets match. Try another finish or include out-of-stock sets.</div>');
  $('#more').hidden=xs.length<=state.shown;
  $('#more').textContent=`Show more sets (${xs.length-state.shown} more)`;
 }
@@ -356,15 +377,15 @@ function render(){renderPJ();renderFin();renderGrid();}
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-cat],[data-fin],[data-go],#more');if(!t)return;
  if(t.id==='more'){state.shown+=24;renderGrid();return;}
- if(t.dataset.go){state.cat=t.dataset.go;state.shown=24;render();return;}
- if(t.dataset.cat){state.cat=t.dataset.cat;state.shown=24;render();return;}
+ if(t.dataset.go){state.cat=t.dataset.go;state.fin='all';state.shown=24;render();return;}
+ if(t.dataset.cat){state.cat=t.dataset.cat;state.shown=24;if(state.fin!=='all'&&!ALL.some(x=>(state.cat==='all'||x.cat===state.cat)&&x.fin===state.fin&&(!state.stock||x.av)))state.fin='all';render();return;}
  if(t.dataset.fin){state.fin=t.dataset.fin;state.shown=24;render();}
 });
 $('#instock').addEventListener('change',e=>{state.stock=e.target.checked;state.shown=24;render();});
 $('#sort').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
 load().then(()=>{
  const n=ALL.length,a=ALL.filter(x=>x.av).length;
- $('#lead').textContent=`${n} VIGO sets (${a} in stock) for the shower, the tub, the sink and the kitchen — pieces that fit each other, in one finish.`;
+ $('#lead').textContent=`${n} VIGO sets (${a} in stock) for the shower, the tub, the sink and the kitchen — plus ${EXCL.length} exclusive sets you’ll find only on vigoindustries.com, with the finishing pieces free.`;
  render();
 }).catch(err=>{
  $('#grid').innerHTML=`<div class="state" style="grid-column:1/-1">Couldn’t load sets right now. Browse them on vigoindustries.com: `+CATS.map(c=>`<a href="${BASE}/collections/${c.id}">${c.name}</a>`).join(' · ')+'</div>';
