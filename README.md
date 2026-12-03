@@ -35,7 +35,8 @@ One page with every set sold on vigoindustries.com, loaded live in the browser f
 - Project picker with counts and from-prices, finish filter, "In stock only" (on by default), sort, "Show more" by 24.
 - Each card: photo, finish, short name, "Set includes: …" (hardware set, linear drain, soap dispenser or sink + faucet + drain), price; "Save $X" only where vigoindustries.com shows a compare-at price (sink sets, kitchen faucet sets). Door kits (K4/K5) are priced below the sum of their parts ($39.90–49.90), but VIGO presents the extra piece as "included", so no savings are shown for them until VIGO agrees.
 - Cards link to the product on vigoindustries.com. Builder: `sets_hub.py` (outside the repo).
-- The previous concept (6 "Only at VIGO" sets) moved to `sets/only-at-vigo/`.
+- Exclusive sets pinned on the hub (gold frame, live prices = sum of current part prices): The Whole Bathroom, The Complete Shower, Bath Refresh, Vessel Sink Refresh. Tub & Shower (panel needs a tub filler — Bowery VG08023MB) and Kitchen Refresh (weaker than VIGO's own Edison K2 at $184.90) are on hold.
+- The previous concept page moved to `sets/only-at-vigo/` (same 4 sets; "Fits, or we replace it" removed until VIGO confirms).
 
 ## Only at VIGO: complete sets (sets/only-at-vigo/)
 
