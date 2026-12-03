@@ -32,22 +32,21 @@ Live: https://nastyaderkach-dev.github.io/vigo-bath-sets-landing/sets/
 
 Lenny's idea (Dec 1): sets sold only on vigoindustries.com, in different combinations. Each set is a separate SKU not listed at retailers.
 
-**v5 (Dec 3): only combinations that retailers don't sell as kits.** Web check, Dec 3: VIGO door + hardware kits (K3/K4), faucet + soap dispenser kits (K2, e.g. Edison and Parsons at Home Depot, Lowe's, Ferguson, KB Authority) and vessel sink + faucet + drain sets (Walmart, Build, Houzz) are already sold elsewhere. Door + shower panel and faucet + bath hardware set were not found as kits, so the page keeps only those two sets. The Kitchen Set is removed: it undercut the Edison K2 kit sold at Home Depot ($244.90).
+**v6 (Dec 3): 5 sets, 22 combinations — only combinations retailers don't sell as kits.** Web check, Dec 3: VIGO door + bath hardware kits (K3/K4/K6, incl. tub doors at Ferguson), faucet + soap dispenser kits (K2 at Home Depot, Lowe's, Ferguson, KB Authority) and vessel sink + faucet + drain sets (Walmart, Build, Houzz) are already sold elsewhere. Not found as kits: door + shower panel, tub door + shower panel, faucet + bath hardware set, and the whole bathroom (door + panel + faucet + hardware). Kitchen Set removed (it undercut the Edison K2 at Home Depot, $244.90).
 
-- The Complete Shower: door (Elan $999.90 or E-Class $889.90) + panel (Ellington 4-jet or Rector 2-jet, $399.90), free square drain. 4 combinations.
-- Bath Refresh: faucet (Noma, Davidson, Davidson Vessel) + hardware set (Satro or Elan, $79.90), free pop-up drain; with a single-hole faucet also a free deck plate VG17000MB (clearance stock, LC $4.75, $34.90 at Faucet.com). 6 combinations.
+| Set | Pieces you pick | Free | Price | Free value | Gift LC | Set profit | Main piece alone |
+|---|---|---|---|---|---|---|---|
+| The Whole Bathroom | door (Elan / E-Class) + panel (Ellington / Rector) + faucet (Noma / Davidson) + Satro hardware | shower drain, sink drain, deck plate | $1,479.60–1,604.60 | $124.70 | $25–28 | $446–512 | $226–276 (door) |
+| The Complete Shower | door + panel | shower drain | $1,289.80–1,399.80 | $49.90 | $11.55 | $353–405 | $226–276 |
+| Tub & Shower | E-Class tub door ($759.90) + panel | Satro 4-piece hardware set | $1,159.80 | $79.90 | $23.68 | $231–233 | $117 |
+| Bath Refresh | Noma / Davidson + Satro / Elan hardware | sink drain + deck plate | $189.80–204.80 | $69.80–74.80 | $14–16 | $73–87 | $36–47 |
+| Vessel Sink Refresh | Davidson Vessel / Olus wall mount + hardware | pop-up or grid drain | $189.80–239.80 | $34.90–39.90 | $8–11 | $84–103 | $38–60 |
 
-**Pricing: pay for the two main pieces, the finishing piece is free.** No price cut on doors, panels or faucets (MAP-safe). Contribution per order before ads (cost file; fees 2.9% + $0.30; sink sets ship in one box, so a gift costs only its landed cost; the shower drain ships separately):
+Contribution per order before ads (cost file; fees 2.9% + $0.30). Shipping: doors LTL $345, panels $55, small pieces one box $23; in the shower and tub sets the drain / hardware ship separately (+$20). Every set earns about twice the main piece alone. Deck plate VG17000MB is clearance stock (LC $4.75, $34.90 at Faucet.com): free while it lasts, then sets keep the drain only. Its photo on the page is an illustration.
 
-| Set | Customer pays | Pieces worth | Free | Gift cost to VIGO | Set profit | Main piece alone |
-|---|---|---|---|---|---|---|
-| Complete Shower · Elan door + any panel | $1,399.80 | $1,449.70 | square drain $49.90 | $31.55 | $403–405 | $276 (door) |
-| Complete Shower · E-Class door + any panel | $1,289.80 | $1,339.70 | square drain $49.90 | $31.55 | $353–354 | $226 (door) |
-| Bath Refresh · Noma + Satro/Elan | $189.80 | $264.60 | drain $39.90 + deck plate $34.90 | $16.08 | $73 | $36 |
-| Bath Refresh · Davidson + Satro/Elan | $204.80 | $274.60 | drain $34.90 + deck plate $34.90 | $13.80 | $87 | $47 |
-| Bath Refresh · Davidson Vessel + Satro/Elan | $239.80 | $279.70 | drain $39.90 | $11.33 | $103 | $60 |
+UX/CRO in v6: "What are you updating?" project picker with from-prices; filters Whole bathroom / Shower / Tub / Sink; option pickers per set (prices hidden on mobile); "$X if bought separately" + "You get $X free" on every set; finish row reduced to one line; trust line under every Add to cart (fits-or-replace, limited lifetime warranty on doors, panels and faucets); cart cross-sell ("Complete the bathroom") that suggests a sink set after a shower/tub set and a shower set after a sink set.
 
-Every set earns about twice the main piece alone. The deck plate is clearance stock: free while it lasts, then the set keeps the drain only. Other clearance matte black items checked for the sets: Braddock soap dispenser VGSD004MB and sink bottom grids VGSG…MB (kitchen only, no kitchen set now), Gardenia retrofit shower panel VG08016MB (could be a third, cheaper panel option; needs a VIGO price and photo). Test Jan 5 – Feb 1; metric: share of buyers of the main piece who take the set. The page also shows the "Complete the set" block for product pages. Progressive-discount collection (below) from February; a set counts as one piece. Prices from 27.11.2026; compatibility, gift, guarantee wording, set SKUs and January prices to confirm with VIGO. The deck plate photo on the page is an illustration; replace it with VIGO's photo.
+Other clearance matte black items checked: Braddock soap dispenser VGSD004MB and sink bottom grids VGSG…MB (kitchen only — no kitchen set now), Gardenia retrofit panel VG08016MB (possible cheaper panel option; needs VIGO price and photo). Test Jan 5 – Feb 1; metric: share of buyers of the main piece who take a set. Prices from 27.11.2026; compatibility, gifts, guarantee wording, set SKUs and January prices to confirm with VIGO.
 
 ## Matte Black Collection (collections/matte-black/)
 
