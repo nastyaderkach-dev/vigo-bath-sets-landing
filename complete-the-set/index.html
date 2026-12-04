@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VIGO — Complete the Set (prototype)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<style>
+  :root{
+    --ink:#111111; --ink-2:#444; --muted:#7a7a7a; --line:#e4e2dd; --paper:#ffffff; --stone:#f5f3ef;
+    --gold:#b08d57; --gold-ink:#8a6a3b; --black:#0d0d0d;
+    --fin:#1c1c1c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+  h1,h2,h3{font-weight:500;letter-spacing:.02em}
+  h2{font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;border:1px solid var(--black);background:var(--black);color:#fff;font:600 12px Montserrat,Arial;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.add:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* announcement + header */
+  .announce{background:var(--black);color:#fff;text-align:center;font-size:12px;letter-spacing:.08em;padding:9px 16px}
+  .announce b{color:#d9bd8c;font-weight:600}
+  header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:600;font-size:22px;letter-spacing:.42em}
+  nav{display:flex;gap:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+  nav a{text-decoration:none}
+  .cart-ico{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  @media(max-width:860px){nav{display:none}}
+
+  /* hero */
+  .hero{background:var(--stone)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:56px}
+  .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;margin:14px 0 18px}
+  .hero p.lead{font-size:16px;color:var(--ink-2);max-width:520px;margin-bottom:26px}
+  .hero-visual{aspect-ratio:4/5;background:linear-gradient(160deg,#2a2826,#0f0f0f);position:relative;overflow:hidden}
+  .hero-visual .tag{position:absolute;left:18px;bottom:18px;color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .hero-visual .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px}
+  .finishes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 8px;border:1px solid var(--line);background:#fff;font:500 12px Montserrat,Arial;letter-spacing:.04em;cursor:pointer}
+  .chip .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+  .chip[aria-pressed="true"]{border-color:var(--black);box-shadow:inset 0 0 0 1px var(--black)}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:36px}.hero-visual{aspect-ratio:16/11;order:-1}}
+
+  /* ladder */
+  .ladder{padding:64px 0 24px}
+  .ladder-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+  .ladder-head p{color:var(--ink-2);max-width:440px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+  .step{padding:26px 22px;border-right:1px solid var(--line);position:relative}
+  .step:last-child{border-right:0}
+  .step .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .step .v{font-size:34px;font-weight:500;margin:10px 0 4px}
+  .step .d{font-size:13px;color:var(--ink-2)}
+  .step .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
+  .step.on{background:#faf7f1}
+  @media(max-width:720px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  /* shop */
+  .shop{padding:40px 0 72px;scroll-margin-top:64px}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:22px 0 28px;overflow-x:auto}
+  .tab{background:none;border:0;border-bottom:2px solid transparent;padding:14px 20px;font:600 12px Montserrat,Arial;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--black)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+  @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}}
+  .card{display:flex;flex-direction:column}
+  .img{aspect-ratio:1/1;background:var(--stone);position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .img .glyph{width:46%;aspect-ratio:1/1;border-radius:50%;background:var(--fin);opacity:.9;box-shadow:0 18px 30px -14px rgba(0,0,0,.45)}
+  .img .lbl{position:absolute;left:10px;top:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:#fff;padding:4px 8px;font-weight:600}
+  .card h3{font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:2px}
+  .card .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .price{font-size:14px;margin-bottom:12px}
+  .price s{color:var(--muted);margin-left:6px;font-size:13px}
+  .price .save{display:block;color:var(--gold-ink);font-weight:600;font-size:12px;letter-spacing:.04em;margin-top:2px}
+  .add{margin-top:auto;height:44px;border:1px solid var(--black);background:#fff;font:600 11px Montserrat,Arial;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  .add[aria-pressed="true"]{background:var(--black);color:#fff}
+
+  /* summary */
+  .layout{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+  .summary{position:sticky;top:88px;border:1px solid var(--line);padding:24px;background:#fff}
+  .summary h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  .s-list{list-style:none;font-size:13px;border-top:1px solid var(--line)}
+  .s-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .s-list li span:last-child{white-space:nowrap}
+  .s-list .off{color:var(--gold-ink);font-size:11px;font-weight:600;letter-spacing:.06em;display:block}
+  .s-empty{font-size:13px;color:var(--muted);padding:12px 0}
+  .tot{display:flex;justify-content:space-between;font-size:14px;margin-top:14px}
+  .tot.big{font-size:18px;font-weight:600;margin-top:6px}
+  .tot .g{color:var(--gold-ink);font-weight:600}
+  .nudge{margin:16px 0;padding:12px 14px;background:#faf7f1;border-left:3px solid var(--gold);font-size:13px}
+  .progress{height:4px;background:var(--line);margin:4px 0 16px}
+  .progress i{display:block;height:100%;background:var(--gold);transition:width .3s}
+  .summary .btn{width:100%}
+  .fine{font-size:11px;color:var(--muted);margin-top:10px}
+  @media(max-width:960px){.layout{grid-template-columns:1fr}.summary{display:none}}
+
+  /* mobile sticky bar */
+  .mbar{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -8px 24px -12px rgba(0,0,0,.18)}
+  .mbar .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mbar .t{font-size:12px;line-height:1.35}
+  .mbar .t b{font-size:15px}
+  .mbar .t .g{color:var(--gold-ink);font-weight:600}
+  .mbar .btn{height:44px;padding:0 18px;font-size:11px}
+  .mbar .progress{margin:8px 0 0}
+  @media(max-width:960px){.mbar{display:block}body{padding-bottom:96px}}
+
+  /* how + trust */
+  .how{background:var(--stone);padding:64px 0}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+  .how-grid div{border-top:1px solid var(--ink);padding-top:16px}
+  .how-grid .k{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--gold-ink)}
+  .how-grid h3{font-size:16px;margin:8px 0 6px;font-weight:600}
+  .how-grid p{font-size:14px;color:var(--ink-2)}
+  @media(max-width:760px){.how-grid{grid-template-columns:1fr}}
+  .trust{padding:48px 0;border-bottom:1px solid var(--line)}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .trust-grid b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+  .trust-grid span{font-size:13px;color:var(--ink-2)}
+  @media(max-width:760px){.trust-grid{grid-template-columns:1fr 1fr;gap:26px 14px}}
+
+  /* capture */
+  .capture{padding:64px 0;text-align:center}
+  .capture p{color:var(--ink-2);max-width:520px;margin:10px auto 22px}
+  .cap-form{display:flex;gap:0;max-width:480px;margin:0 auto}
+  .cap-form input{flex:1;height:48px;border:1px solid var(--black);border-right:0;padding:0 16px;font:400 14px Montserrat,Arial;min-width:0}
+  .cap-ok{display:none;font-size:14px;margin-top:14px;color:var(--gold-ink);font-weight:600}
+
+  /* faq */
+  .faq{padding:24px 0 72px}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14px;letter-spacing:.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";font-weight:400;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{font-size:14px;color:var(--ink-2);margin-top:10px;max-width:760px}
+
+  footer{background:var(--black);color:#bdbdbd;padding:36px 0;font-size:12px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .logo{color:#fff;font-size:18px}
+  .proto{display:inline-block;border:1px solid #555;padding:3px 8px;letter-spacing:.14em;text-transform:uppercase;font-size:10px}
+</style>
+</head>
+<body>
+
+<div class="announce">Complete the set: save <b>up to 15%</b> on every additional piece in one finish</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">VIGO</div>
+    <nav aria-label="Main">
+      <a href="#">Shower</a><a href="#">Bathroom</a><a href="#">Kitchen</a><a href="#shop">Collections</a><a href="#">Pro</a>
+    </nav>
+    <div class="cart-ico" id="hdrCount">Set (0)</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Only at vigoindustries.com</div>
+      <h1>One finish.<br>The whole bathroom.</h1>
+      <p class="lead">Choose your finish and build a matched set — faucet, shower, sink, accessories. The more pieces you add, the more each one saves.</p>
+      <div class="finishes" role="group" aria-label="Finish">
+        <button class="chip" data-fin="Matte Black" data-col="#1c1c1c" aria-pressed="true"><span class="sw" style="background:#1c1c1c"></span>Matte Black</button>
+        <button class="chip" data-fin="Matte Brushed Gold" data-col="#b8955a" aria-pressed="false"><span class="sw" style="background:#b8955a"></span>Matte Brushed Gold</button>
+        <button class="chip" data-fin="Chrome" data-col="#c9ccd0" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f2f3f5,#a9adb3)"></span>Chrome</button>
+        <button class="chip" data-fin="Antique Rubbed Bronze" data-col="#5a3e2b" aria-pressed="false"><span class="sw" style="background:#5a3e2b"></span>Antique Rubbed Bronze</button>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn" href="#shop">Build your set</a>
+        <a class="btn ghost" href="#how">How savings work</a>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="ph"><div>Lifestyle photo<br>Bathroom in <span id="heroFin">Matte Black</span></div></div>
+      <div class="tag" id="heroTag">The Matte Black Collection</div>
+    </div>
+  </div>
+</section>
+
+<section class="ladder" id="how">
+  <div class="wrap">
+    <div class="ladder-head">
+      <div>
+        <div class="eyebrow">Progressive savings</div>
+        <h2>Every piece you add saves more</h2>
+      </div>
+      <p>Savings apply automatically in your cart to items from one finish collection. Your highest-priced piece is at the regular price; each additional piece saves more.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step" data-i="0"><div class="n">1st piece</div><div class="v">Regular</div><div class="d">Start with any piece</div><i class="bar"></i></div>
+      <div class="step" data-i="1"><div class="n">2nd piece</div><div class="v">−5%</div><div class="d">on the second item</div><i class="bar"></i></div>
+      <div class="step" data-i="2"><div class="n">3rd piece</div><div class="v">−10%</div><div class="d">on the third item</div><i class="bar"></i></div>
+      <div class="step" data-i="3"><div class="n">4th piece +</div><div class="v">−15%</div><div class="d">on each item after that</div><i class="bar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="eyebrow" id="shopEyebrow">The Matte Black Collection</div>
+    <h2>Shop by room</h2>
+    <div class="tabs" role="tablist" aria-label="Room">
+      <button class="tab" role="tab" data-room="bath" aria-selected="true">Bathroom</button>
+      <button class="tab" role="tab" data-room="shower" aria-selected="false">Shower</button>
+      <button class="tab" role="tab" data-room="kitchen" aria-selected="false">Kitchen</button>
+    </div>
+    <div class="layout">
+      <div class="grid" id="grid"></div>
+      <aside class="summary" aria-live="polite">
+        <h3>Your set</h3>
+        <div class="progress"><i id="prog" style="width:0%"></i></div>
+        <div id="sList"></div>
+        <div class="nudge" id="nudge">Add a piece to start your set.</div>
+        <div class="tot"><span>Regular price</span><span id="tReg">$0.00</span></div>
+        <div class="tot"><span>Set savings</span><span class="g" id="tSave">−$0.00</span></div>
+        <div class="tot big"><span>Total</span><span id="tTot">$0.00</span></div>
+        <div style="height:16px"></div>
+        <button class="btn" id="toCart">Add set to cart</button>
+        <div class="fine">Savings are applied in cart. Shipping and taxes calculated at checkout.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Build it once, match it everywhere</h2>
+    <div class="how-grid">
+      <div><span class="k">01</span><h3>Pick your finish</h3><p>Matte Black, Matte Brushed Gold, Chrome or Antique Rubbed Bronze — every piece in the collection is made to match.</p></div>
+      <div><span class="k">02</span><h3>Add pieces by room</h3><p>Shower, bathroom and kitchen. Your second piece saves 5%, your third 10%, every piece after that 15%.</p></div>
+      <div><span class="k">03</span><h3>Checkout once</h3><p>Savings apply automatically in your cart — no code needed. Not ready? Email the set to yourself and finish later.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust-grid">
+    <div><b>Limited lifetime warranty</b><span>On VIGO products</span></div>
+    <div><b>Replacement parts</b><span>Shipped within 24 hours</span></div>
+    <div><b>Free shipping</b><span>On most items*</span></div>
+    <div><b>Designed in New York</b><span>Attainable luxury</span></div>
+  </div>
+</section>
+
+<section class="capture" id="save">
+  <div class="wrap">
+    <div class="eyebrow">Not ready to decide?</div>
+    <h2>Email this set to yourself</h2>
+    <p>Measure, check with your contractor, compare at home. We'll send your pieces, finish and set savings so you can pick up right where you left off — on any device.</p>
+    <form class="cap-form" id="capForm" novalidate>
+      <label for="capEmail" style="position:absolute;left:-9999px">Email address</label>
+      <input id="capEmail" type="email" placeholder="Email address" autocomplete="email">
+      <button class="btn" type="submit">Send my set</button>
+    </form>
+    <div class="cap-ok" id="capOk">Sent. Check your inbox for your set.</div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:10px">Questions</div>
+    <details><summary>How are set savings calculated?</summary><p>Your highest-priced piece is at the regular price. The next piece saves 5%, the third 10%, and every piece after that 15%. Savings are applied automatically in your cart.</p></details>
+    <details><summary>Do all pieces have to be in the same finish?</summary><p>Yes — set savings apply to pieces from one finish collection. That way your whole space matches.</p></details>
+    <details><summary>Can I combine set savings with a promo code?</summary><p>Set savings can't be combined with other promo codes. Your cart will apply whichever gives you more.</p></details>
+    <details><summary>What if I return one piece?</summary><p>Savings on the remaining pieces are recalculated based on the number of pieces you keep.</p></details>
+    <details><summary>Does free shipping apply to shower doors?</summary><p>Most items ship free. Some large items, such as shower doors, may have a delivery surcharge — see our shipping policy for details.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">VIGO</div>
+    <div>* See shipping policy for details. &nbsp; <span class="proto">Prototype — products and prices are placeholders</span></div>
+  </div>
+</footer>
+
+<div class="mbar" aria-live="polite">
+  <div class="row">
+    <div class="t" id="mText"><b>Build your set</b><br>Add a piece to start saving</div>
+    <button class="btn" id="mBtn">Shop the set</button>
+  </div>
+  <div class="progress"><i id="mProg" style="width:0%"></i></div>
+</div>
+
+<script>
+const TIERS=[0,0.05,0.10,0.15];
+const tierFor=i=>TIERS[Math.min(i,TIERS.length-1)];
+const PRODUCTS={
+  bath:[
+    {id:'b1',name:'Single-hole bathroom faucet',meta:'Deck mount',price:169.90},
+    {id:'b2',name:'Glass vessel sink',meta:'Round, 16.5"',price:279.00},
+    {id:'b3',name:'Vessel sink drain + mounting ring',meta:'Matched finish',price:59.00},
+    {id:'b4',name:'Towel bar',meta:'24"',price:69.00},
+    {id:'b5',name:'Toilet paper holder',meta:'Wall mount',price:39.00},
+    {id:'b6',name:'Mirror',meta:'Framed, 24" × 32"',price:229.00},
+  ],
+  shower:[
+    {id:'s1',name:'Frameless sliding shower door',meta:'60" × 76", 3/8" glass',price:899.00},
+    {id:'s2',name:'Shower system with rain head',meta:'Thermostatic',price:449.00},
+    {id:'s3',name:'Handheld shower set',meta:'Slide bar',price:149.00},
+    {id:'s4',name:'Shower base',meta:'60" × 32"',price:499.00},
+    {id:'s5',name:'Linear shower drain',meta:'36"',price:179.00},
+    {id:'s6',name:'Corner shower shelf',meta:'Matched finish',price:49.00},
+  ],
+  kitchen:[
+    {id:'k1',name:'Pull-down kitchen faucet',meta:'Single handle',price:349.00},
+    {id:'k2',name:'Soap dispenser',meta:'Deck mount',price:49.00},
+    {id:'k3',name:'Pot filler',meta:'Wall mount',price:299.00},
+    {id:'k4',name:'Bar faucet',meta:'Pull-down',price:229.00},
+    {id:'k5',name:'Undermount kitchen sink',meta:'Stainless steel, 32"',price:399.00},
+    {id:'k6',name:'Air gap',meta:'Matched finish',price:39.00},
+  ]
+};
+const ALL=Object.values(PRODUCTS).flat();
+let room='bath', finish='Matte Black', finCol='#1c1c1c';
+const picked=new Set();
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function calc(extra){
+  const items=ALL.filter(p=>picked.has(p.id)||p.id===extra).sort((a,b)=>b.price-a.price);
+  let reg=0,save=0;
+  const rows=items.map((p,i)=>{const r=tierFor(i);const s=+(p.price*r).toFixed(2);reg+=p.price;save+=s;return{...p,rate:r,saveAmt:s}});
+  return{rows,reg,save,tot:reg-save};
+}
+function nextRate(){return tierFor(picked.size)}
+
+function renderGrid(){
+  const base=calc().save;
+  $('#grid').innerHTML=PRODUCTS[room].map(p=>{
+    const on=picked.has(p.id);
+    const delta=on?0:calc(p.id).save-base;
+    const showSave=!on&&delta>0.005;
+    return `<div class="card">
+      <div class="img"><span class="lbl">${finish}</span><span class="glyph" style="background:${finCol}"></span></div>
+      <h3>${p.name}</h3><div class="meta">${p.meta} · ${finish}</div>
+      <div class="price">${fmt(p.price)}${showSave?`<span class="save">+ ${fmt(delta)} set savings</span>`:''}</div>
+      <button class="add" data-id="${p.id}" aria-pressed="${on}">${on?'✓ In your set':'Add to set'}</button>
+    </div>`}).join('');
+}
+function renderSummary(){
+  const {rows,reg,save,tot}=calc();
+  const n=rows.length;
+  $('#sList').innerHTML=n?`<ul class="s-list">${rows.map(r=>`<li><span>${r.name}${r.rate?`<span class="off">−${Math.round(r.rate*100)}% · you save ${fmt(r.saveAmt)}</span>`:''}</span><span>${fmt(r.price-r.saveAmt)}</span></li>`).join('')}</ul>`:`<div class="s-empty">No pieces yet.</div>`;
+  $('#tReg').textContent=fmt(reg);$('#tSave').textContent='−'+fmt(save);$('#tTot').textContent=fmt(tot);
+  const nr=Math.round(nextRate()*100);
+  let msg;
+  if(n===0)msg='Add a piece to start your set.';
+  else if(n<3)msg=`Add 1 more piece and it saves <b>${nr}%</b>.`;
+  else msg=`Top tier unlocked — every piece you add saves <b>15%</b>.`;
+  $('#nudge').innerHTML=msg;
+  const pct=Math.min(n/4,1)*100;
+  $('#prog').style.width=pct+'%';$('#mProg').style.width=pct+'%';
+  $('#hdrCount').textContent=`Set (${n})`;
+  $('#mBtn').textContent=n?'Add to cart':'Shop the set';
+  $('#mText').innerHTML=n?`<b>${fmt(tot)}</b> · ${n} piece${n>1?'s':''} · <span class="g">you save ${fmt(save)}</span><br>${n<4?`Next piece saves ${nr}%`:'Every next piece saves 15%'}`:`<b>Build your set</b><br>Add a piece to start saving`;
+  document.querySelectorAll('.step').forEach(s=>{const i=+s.dataset.i;s.classList.toggle('on',i<n||(i===3&&n>=4));s.querySelector('.bar').style.width=(i<n?100:0)+'%'});
+}
+function render(){renderGrid();renderSummary()}
+
+document.addEventListener('click',e=>{
+  const add=e.target.closest('.add');
+  if(add){const id=add.dataset.id;picked.has(id)?picked.delete(id):picked.add(id);render();return}
+  const tab=e.target.closest('.tab');
+  if(tab){room=tab.dataset.room;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===tab));renderGrid();return}
+  const chip=e.target.closest('.chip');
+  if(chip){finish=chip.dataset.fin;finCol=chip.dataset.col;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===chip));
+    $('#heroFin').textContent=finish;$('#heroTag').textContent=`The ${finish} Collection`;$('#shopEyebrow').textContent=`The ${finish} Collection`;
+    picked.clear();render();return}
+});
+$('#mBtn').addEventListener('click',()=>{const b=$('#mBtn');if(!picked.size){document.getElementById('shop').scrollIntoView({behavior:'smooth'});return}b.textContent='Added';setTimeout(()=>b.textContent=picked.size?'Add to cart':'Shop the set',1800)});
+$('#toCart').addEventListener('click',()=>{const b=$('#toCart');b.textContent=picked.size?'Added — go to cart':'Add a piece first';setTimeout(()=>b.textContent='Add set to cart',1800)});
+$('#capForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#capEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){$('#capEmail').focus();return}$('#capForm').style.display='none';$('#capOk').style.display='block'});
+render();
+</script>
+</body>
+</html>
