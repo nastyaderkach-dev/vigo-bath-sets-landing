@@ -1,0 +1,44 @@
+:root{--ink:#000;--ink2:#3A3A3A;--mute:#616161;--line:#E5E5E5;--bg:#F4F4F4;--gold:#B8975A;--ok:#1E6B3A;--head:'Barlow Condensed',Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Helvetica Neue',Arial,sans-serif;letter-spacing:.2px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:var(--mute)}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+[id]{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+.mock{background:#7A5C24;color:#fff;font-size:13px;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.mock a{color:#fff;text-decoration:none;opacity:.8;margin-left:16px}.mock a.on{opacity:1;font-weight:700;text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:#000;color:#fff}
+.top{max-width:1360px;margin:0 auto;padding:0 32px;min-height:64px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;flex:none}
+.brand span{font-family:var(--head);font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-left:1px solid #5A5A5A;padding-left:14px}
+.search{flex:1;max-width:520px;display:flex}
+.search input{flex:1;min-height:40px;border:0;padding:0 14px;font-size:15px;font-family:inherit}
+.who{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:14px}
+.who a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.lvlpill{border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;background:none}
+.btn-dark{background:#000;color:#fff}.btn-dark:hover{background:#2E2E2E;color:#fff}
+.btn-line{border-color:#000;color:#000}.btn-line:hover{background:#F0F0F0;color:#000}
+.btn-light{background:#fff;color:#000}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:20px;font-weight:700}
+.eyebrow{font-family:var(--head);font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.muted{color:var(--mute)}.small{font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border:1px solid #000;white-space:nowrap}
+.chip.dark{background:#000;color:#fff}.chip.grey{background:#EFEFEF;border-color:#EFEFEF}.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.soon{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border:1px solid currentColor;padding:1px 6px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:13px;font-weight:600}.f label em{font-style:normal;font-weight:500;color:var(--mute)}
+.f input,.f select,.f textarea{width:100%;min-width:0;min-height:44px;border:1px solid #9E9E9E;padding:0 12px;font-size:16px;background:#fff;font-family:inherit;color:#000}
+.f textarea{padding:10px 12px;min-height:80px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#000;color:#fff;padding:14px 20px;font-size:14px;font-weight:600;z-index:90;transition:transform .25s;max-width:calc(100% - 32px)}
+.toast:empty,.toast:not(.on){visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:14px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}

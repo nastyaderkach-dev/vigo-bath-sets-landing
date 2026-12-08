@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIGO Pro account · Miller master bath · Project and client quote</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+{{BASE}}
+.wrapx{max-width:1360px;margin:0 auto;padding:22px 32px 64px;display:flex;flex-direction:column;gap:20px}
+.crumb{font-size:13px;color:var(--mute)}.crumb a{color:var(--mute)}
+.ttl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.ttl h1{font-size:32px;font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0;padding:0;font-size:13px}
+.steps li{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 0;color:var(--mute)}
+.steps li+li::before{content:"";width:18px;height:1px;background:#BDBDBD;margin-right:6px}
+.steps li b{width:22px;height:22px;border-radius:50%;border:1px solid #BDBDBD;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.steps li.done{color:#000}.steps li.done b{background:#000;border-color:#000;color:#fff}
+.steps li.cur{color:#000;font-weight:600}.steps li.cur b{border:2px solid #000}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.sum{position:sticky;top:88px;display:flex;flex-direction:column;gap:16px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.line.big{font-size:20px;font-weight:700;border-top:2px solid #000;padding-top:12px}
+.save{color:var(--ok);font-weight:700}
+.qtyc{display:inline-flex;border:1px solid #BDBDBD}
+.qtyc button{width:36px;height:36px;border:0;background:#fff;font-size:18px;cursor:pointer}
+.qtyc input{width:40px;height:36px;border:0;border-left:1px solid #E5E5E5;border-right:1px solid #E5E5E5;text-align:center;font-size:15px;font-family:inherit;-moz-appearance:textfield}
+.qtyc input::-webkit-outer-spin-button,.qtyc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rm{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0;font-family:inherit}
+.prod{display:flex;gap:14px;align-items:center}
+.prod img{width:64px;height:64px;object-fit:cover;flex:none}
+.prod small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.match{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.match a{border:1px dashed #9E9E9E;padding:14px;text-decoration:none;font-size:14px;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.match a:hover{border-style:solid;color:#000}
+.ship{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nudge{display:flex;gap:10px;align-items:flex-start;background:#FFF8E8;border:1px solid #E9D9B0;padding:12px 14px;font-size:13px;line-height:1.5}
+.prog{height:8px;background:#E5E5E5;position:relative}.prog span{position:absolute;left:0;top:0;bottom:0;background:#000}.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.seg{display:flex;border:1px solid #000}
+.seg button{min-height:40px;padding:0 14px;border:0;font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:#000;font-family:inherit}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+.quote{background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.qrow{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}.sum{position:static}.qgrid{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .top{padding:0 16px}.who .co{display:none}
+ .wrapx{padding:16px 16px 120px}
+ .ttl h1{font-size:26px}
+ .card{padding:20px}
+ .itbl thead{display:none}
+ .itbl tr{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .itbl td{border:0;padding:0}
+ .itbl td.c1{grid-column:1/-1}.itbl td.rt{display:none}
+ .itbl tfoot tr{border-bottom:0}
+ .match,.ship{grid-template-columns:1fr}
+ .mbar{display:flex!important}
+}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock"><span>Макет VIGO Pro v2 · BASE by Netpeak · демо-дані</span><span><a href="index.html">Сторінка VIGO Pro</a><a href="cabinet.html">Кабінет · огляд</a><a class="on" href="project.html">Кабінет · проєкт і кошторис</a></span></div>
+
+<header>
+<div class="top">
+<div class="brand"><a href="cabinet.html" aria-label="Pro account overview"><img src="../images/vigo-logo-white.png" alt="VIGO" width="68" height="34" style="height:32px;width:auto"></a><span>Pro account</span></div>
+<div class="who"><span class="co">Hartwell Remodeling</span><span class="lvlpill">Pro</span><a href="#summary" aria-label="Cart">Cart <span class="chip" style="border-color:#fff;color:#fff" id="cartN">3</span></a></div>
+</div>
+</header>
+
+<main class="wrapx" id="main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="cabinet.html">Pro account</a> / <a href="cabinet.html#projects">Projects</a> / <span style="color:#000">Miller master bath</span></nav>
+
+<div class="ttl">
+<div style="display:flex;flex-direction:column;gap:6px"><h1>Miller master bath</h1><p style="font-size:14px;color:var(--ink2)">Client: Miller family · Job site: Brooklyn, NY · Finish: Matte Black · <span class="muted">saved Nov 4</span></p></div>
+<ol class="steps" aria-label="Project status">
+<li class="done"><b>✓</b>Project list</li>
+<li class="done"><b>✓</b>Client approved</li>
+<li class="cur" aria-current="step"><b>3</b>Order</li>
+<li><b>4</b>Delivered</li>
+</ol>
+</div>
+
+<div class="cols">
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+<section class="card" aria-labelledby="items-h">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="items-h">Products</h2><a class="btn btn-line btn-sm" href="cabinet.html#quick">Add product</a></div>
+<table class="itbl">
+<thead><tr><th>Product</th><th>Qty</th><th class="num rt">Site price</th><th class="num">Your price</th></tr></thead>
+<tbody id="rows">
+<tr data-p="919.90"><td class="c1"><div class="prod"><img src="../images/elan-hart-mb.jpg" alt="" width="64" height="64"><div><b>Elan Hart frameless sliding door</b><small>Matte Black · ships LTL</small><button class="rm" type="button">Remove</button></div></div></td><td><div class="qtyc"><button type="button" aria-label="Fewer">−</button><input type="number" value="1" min="1" aria-label="Quantity, Elan Hart door" inputmode="numeric"><button type="button" aria-label="More">+</button></div></td><td class="num rt site"></td><td class="num pro" style="font-weight:600"></td></tr>
+<tr data-p="399.90"><td class="c1"><div class="prod"><img src="../images/ellington-mb.jpg" alt="" width="64" height="64"><div><b>Ellington 4-jet shower panel</b><small>Matte Black</small><button class="rm" type="button">Remove</button></div></div></td><td><div class="qtyc"><button type="button" aria-label="Fewer">−</button><input type="number" value="1" min="1" aria-label="Quantity, Ellington panel" inputmode="numeric"><button type="button" aria-label="More">+</button></div></td><td class="num rt site"></td><td class="num pro" style="font-weight:600"></td></tr>
+<tr data-p="314.90"><td class="c1"><div class="prod"><img src="../images/montauk-mb.jpg" alt="" width="64" height="64"><div><b>Montauk vessel sink set</b><small>Matte Black</small><button class="rm" type="button">Remove</button></div></div></td><td><div class="qtyc"><button type="button" aria-label="Fewer">−</button><input type="number" value="1" min="1" aria-label="Quantity, Montauk sink set" inputmode="numeric"><button type="button" aria-label="More">+</button></div></td><td class="num rt site"></td><td class="num pro" style="font-weight:600"></td></tr>
+</tbody>
+</table>
+<p class="small muted">Pro price: 10% below the site price. Promo codes don’t apply on top; on sale items you get the lower price.</p>
+
+<div style="border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:14px;font-weight:700">Finish the bath in Matte Black</p>
+<div class="match">
+<a href="#browse"><b>Bathroom faucet</b><span class="small muted">for the vessel sink</span></a>
+<a href="#browse"><b>Towel bar and hooks</b><span class="small muted">same finish</span></a>
+<a href="#browse"><b>Shower base</b><span class="small muted">sized for the door</span></a>
+</div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="ship-h">
+<h2 id="ship-h">Delivery</h2>
+<div class="ship">
+<div class="f"><label for="ship">Ship to</label><select id="ship"><option>Job site · Miller residence, Brooklyn, NY</option><option>Shop · Hartwell Remodeling</option></select></div>
+<div class="f"><label for="contact">Contact on site <em>(optional)</em></label><input id="contact" type="text" placeholder="Name and phone" autocomplete="off"></div>
+</div>
+<p class="small" style="color:var(--ink2)">Free delivery · usually 5–8 days. The door ships by freight truck; someone needs to be on site to sign. <span class="soon">Soon</span> Pick a delivery date.</p>
+</section>
+</div>
+
+<aside class="sum" id="summary" aria-labelledby="sum-h">
+<section class="card">
+<h2 id="sum-h">Order summary</h2>
+<div class="line"><span>Site price</span><span class="num" id="tSite"></span></div>
+<div class="line"><span>Your Pro savings</span><span class="num save" id="tSave"></span></div>
+<div class="line"><span>Delivery</span><span>Free</span></div>
+<div class="line"><span>Tax</span><span class="muted">at checkout</span></div>
+<div class="line big"><span>Your price</span><span class="num" id="tPro"></span></div>
+<a class="btn btn-dark" href="#order" id="orderBtn">Order for this project</a>
+<button class="btn btn-line" type="button" id="saveBtn">Save project</button>
+<div class="nudge"><span aria-hidden="true">!</span><span>No resale certificate on file. <a href="cabinet.html#docs" style="font-weight:600">Upload it</a> to buy tax-exempt.</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px">
+<p class="small"><b>Toward Pro Plus (12%)</b></p>
+<div class="prog" aria-hidden="true"><i id="pNow" style="width:68.4%"></i><span id="pAfter"></span></div>
+<p class="small muted" id="lvlTxt"></p>
+</div>
+<p class="small" id="termsHint" hidden><b>This project qualifies for personal terms.</b> <a href="cabinet.html#terms">Request a project price and Net 30</a></p>
+<p class="small muted" id="termsSmall">Projects of $10,000+ can get <a href="cabinet.html#terms">personal terms</a>.</p>
+</section>
+</aside>
+</div>
+
+<section aria-labelledby="quote-h" style="display:flex;flex-direction:column;gap:14px">
+<div class="qhead">
+<div style="display:flex;align-items:center;gap:10px"><h2 id="quote-h" style="font-size:20px">Quote for your client</h2><span class="soon">Coming soon</span></div>
+<div class="seg" role="group" aria-label="Prices on the quote"><button type="button" id="bWith" aria-pressed="true">Site prices</button><button type="button" id="bNo" aria-pressed="false">No prices</button></div>
+</div>
+<div class="qgrid">
+<div class="quote">
+<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px">
+<div><p style="font-size:16px;font-weight:700">Hartwell Remodeling</p><p class="small muted">[Your logo · phone · license #]</p></div>
+<p class="small muted" style="text-align:right">Quote for Miller family<br>Nov 4, 2026 · valid 30 days</p>
+</div>
+<p style="font-family:var(--head);font-size:22px;font-weight:700;text-transform:uppercase">Master bath in Matte Black</p>
+<img src="../images/hero-bathroom.jpg" alt="Matte Black bathroom with Elan door, shower panel and vessel sink" style="width:100%;height:180px;object-fit:cover" loading="lazy">
+<div id="qLines" style="display:flex;flex-direction:column;gap:8px"></div>
+<p id="qNote" class="small" style="color:var(--ink2)"></p>
+<p style="font-size:11px" class="muted">Products by VIGO · Designed in New York · Limited lifetime warranty</p>
+</div>
+<div class="card">
+<div class="f"><label for="note">Note to your client <em>(optional)</em></label><textarea id="note" placeholder="e.g. Installation included in our labor quote"></textarea></div>
+<p style="font-size:14px;line-height:1.5">Your client sees site prices. The difference to your Pro price stays yours: <b id="tMargin"></b> on this project.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-dark" href="#pdf" style="flex:1 1 150px">Download PDF</a><a class="btn btn-line" href="#email" style="flex:1 1 150px">Email to client</a></div>
+</div>
+</div>
+</section>
+</main>
+
+<div class="mbar"><div><span class="small muted">Your price</span><br><b id="mPro" style="font-size:18px"></b></div><a class="btn btn-dark" href="#order">Order</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+ var PRO=0.9, DONE=6840, PLUS=10000, TERMS=10000;
+ var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+ var round=function(n){return Math.round(n*100)/100};
+ var t=document.getElementById('toast'),tm;
+ function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2600)}
+ var withPrices=true;
+ function calc(){
+  var rows=[].slice.call(document.querySelectorAll('#rows tr')),site=0,pro=0,n=0,q='';
+  rows.forEach(function(r){var p=+r.dataset.p,i=r.querySelector('input'),k=Math.max(1,parseInt(i.value)||1);i.value=k;
+   var s=round(p*k),pp=round(round(p*PRO)*k);site+=s;pro+=pp;n+=k;
+   r.querySelector('.site').textContent=money(s);r.querySelector('.pro').textContent=money(pp);
+   q+='<div class="qrow"><span>'+(k>1?k+' × ':'')+r.querySelector('b').textContent+'</span>'+(withPrices?'<span>'+money(s)+'</span>':'')+'</div>'});
+  site=round(site);pro=round(pro);
+  if(withPrices)q+='<div class="qrow" style="border-top:1px solid #E5E5E5;padding-top:8px;font-weight:700"><span>Products total</span><span>'+money(site)+'</span></div>';
+  document.getElementById('qLines').innerHTML=q;
+  document.getElementById('qNote').textContent=document.getElementById('note').value;
+  document.getElementById('tSite').textContent=money(site);
+  document.getElementById('tSave').textContent='−'+money(round(site-pro));
+  document.getElementById('tPro').textContent=money(pro);
+  document.getElementById('mPro').textContent=money(pro);
+  document.getElementById('tMargin').textContent=money(round(site-pro));
+  document.getElementById('cartN').textContent=n;
+  var after=DONE+pro;
+  document.getElementById('pAfter').style.width=Math.min(100,after/PLUS*100)+'%';
+  document.getElementById('pNow').style.width=Math.min(100,DONE/PLUS*100)+'%';
+  document.getElementById('lvlTxt').textContent=after>=PLUS?'This order unlocks Pro Plus: 12% below the site price from your next order.':'$6,840 so far. This order brings you to '+money(round(after))+'; '+money(round(PLUS-after))+' more unlocks Pro Plus.';
+  var big=pro>=TERMS;document.getElementById('termsHint').hidden=!big;document.getElementById('termsSmall').hidden=big;
+ }
+ document.querySelectorAll('#rows tr').forEach(function(r){
+  var i=r.querySelector('input'),b=r.querySelectorAll('.qtyc button');
+  b[0].addEventListener('click',function(){i.value=Math.max(1,(+i.value||1)-1);calc()});
+  b[1].addEventListener('click',function(){i.value=(+i.value||1)+1;calc()});
+  i.addEventListener('change',calc);
+  r.querySelector('.rm').addEventListener('click',function(){if(document.querySelectorAll('#rows tr').length<2){toast('A project needs at least one product');return}
+   var name=r.querySelector('b').textContent;r.remove();calc();toast(name+' removed')});
+ });
+ var bw=document.getElementById('bWith'),bn=document.getElementById('bNo');
+ function seg(on){withPrices=on;bw.setAttribute('aria-pressed',on);bn.setAttribute('aria-pressed',!on);calc()}
+ bw.addEventListener('click',function(){seg(true)});bn.addEventListener('click',function(){seg(false)});
+ document.getElementById('note').addEventListener('input',calc);
+ document.getElementById('saveBtn').addEventListener('click',function(){toast('Project saved')});
+ document.querySelectorAll('a[href="#order"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast('Checkout opens here in the live account')})});
+ calc();
+})();
+</script>
+</body>
+</html>
