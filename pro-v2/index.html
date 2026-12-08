@@ -3,294 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIGO Pro · Trade program</title>
+<title>VIGO Pro · Trade program for remodelers, installers and designers</title>
+<meta name="description" content="The whole bath from one brand, delivered to the job. Pro pricing from your first order, free job-site delivery, finish samples and personal terms for bigger projects.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../images/hero-bathroom.jpg">
 <style>
-body{margin:0;background:#FAFAFA}
-a{color:#000000}a:hover{color:#616161}
+:root{--ink:#000;--ink2:#3A3A3A;--mute:#616161;--line:#E5E5E5;--bg:#FAFAFA;--gold:#B8975A;--head:'Barlow Condensed',Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Helvetica Neue',Arial,sans-serif;letter-spacing:.2px;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}a:hover{color:var(--mute)}
+img{max-width:100%;display:block}
+[id]{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1296px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+h1,h2,h3{margin:0}
+h2{font-size:40px;line-height:1.12;font-weight:700}
+.lead{margin:0;font-size:17px;line-height:1.6;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-dark{background:#000;color:#fff}.btn-dark:hover{background:#2E2E2E;color:#fff}
+.btn-light{background:#fff;color:#000}.btn-light:hover{background:#EDEDED;color:#000}
+.btn-ghost{border-color:currentColor;background:transparent}
+.sec{padding:88px 0}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:100}.skip:focus{left:8px}
+
+/* mock bar */
+.mock{background:#7A5C24;color:#fff;font-size:13px;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.mock a{color:#fff;text-decoration:none;opacity:.8;margin-left:16px}.mock a.on{opacity:1;font-weight:700;text-decoration:underline}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:#000}
+.nav{max-width:1360px;margin:0 auto;padding:0 32px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:600}
+.nav-links a{color:#fff;text-decoration:none;padding:12px 0}.nav-links a:hover{color:#CFCFCF}
+.nav-cta{display:flex;align-items:center;gap:20px}
+.nav-cta .signin{color:#fff;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav-cta .btn{min-height:42px;padding:0 20px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#2E2E2E;color:#fff}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.25) 100%)}
+.hero .wrap{position:relative;padding-top:80px;padding-bottom:72px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.hero h1{max-width:780px;font-family:var(--head);font-weight:700;font-size:72px;line-height:1;text-transform:uppercase}
+.hero .sub{margin:0;max-width:620px;font-size:18px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.45);padding:8px 14px;font-size:14px;font-weight:600}
+.chips svg{flex:none}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
+.trust{margin:0;font-size:13px;color:#E0E0E0}
+.already{margin-top:6px;border-left:2px solid #fff;padding:2px 0 2px 14px;font-size:14px;color:#E0E0E0;max-width:600px}
+.already a{color:#fff}
+
+/* proof */
+.proof{background:#fff;border-bottom:1px solid var(--line)}
+.proof .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.proof .names{display:flex;flex-wrap:wrap;gap:12px 36px;font-family:var(--head);font-size:24px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#3A3A3A}
+.proof small{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:#fff}
+.step{padding:28px 28px 30px;display:flex;flex-direction:column;gap:8px}
+.step+.step{border-left:1px solid var(--line)}
+.step b{font-family:var(--head);font-size:44px;line-height:1}
+.step h3{font-size:19px;font-weight:700}
+.step p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+
+/* why */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why{border-top:2px solid #000;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.why h3{font-size:19px;font-weight:700}
+.why p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.soon{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border:1px solid currentColor;padding:1px 6px;margin-right:6px;vertical-align:1px}
+
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.lvl{position:relative;background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:18px}
+.lvl.dark{background:#000;color:#fff;border-color:#000}
+.lvl .badge{position:absolute;top:-12px;left:32px;background:var(--gold);color:#000;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px}
+.lvl h3{font-family:var(--head);font-size:30px;font-weight:700;text-transform:uppercase}
+.lvl .q{margin:4px 0 0;font-size:14px;color:var(--mute);min-height:40px}.lvl.dark .q{color:#CFCFCF}
+.lvl .price{margin:0;font-size:32px;line-height:1.1;font-weight:700}
+.lvl .price span{display:block;margin-top:4px;font-size:15px;font-weight:500;color:var(--mute)}.lvl.dark .price span{color:#CFCFCF}
+.lvl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45}
+.lvl li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.lvl li::before{content:"";width:12px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-top:5px}
+.lvl li.s{color:var(--mute)}.lvl.dark li.s{color:#BDBDBD}
+.lvl .btn{margin-top:auto}
+.fine{margin:0;font-size:13px;line-height:1.6;color:var(--mute)}
+
+/* estimator */
+.est{background:#fff;border:1px solid var(--line);padding:28px 32px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.est label{font-size:15px;font-weight:700;display:block;margin-bottom:6px}
+.est output.spend{font-family:var(--head);font-size:40px;font-weight:700}
+.est input[type=range]{width:100%;accent-color:#000;height:32px;margin:8px 0 2px}
+.est .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.est .res{border-left:1px solid var(--line);padding-left:32px;display:flex;flex-direction:column;gap:6px}
+.est .res .l{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.est .res .v{font-family:var(--head);font-size:44px;font-weight:700;line-height:1}
+.est .res p{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
+
+/* terms */
+.terms{background:#000;color:#fff}
+.terms .wrap{padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.terms .eyebrow{color:#CFCFCF}
+.terms p.lead{color:#CFCFCF}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tgrid div{border-top:1px solid #5A5A5A;padding-top:18px}
+.tgrid h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.tgrid p{margin:0;font-size:15px;line-height:1.5;color:#CFCFCF}
+
+/* finish */
+.finish{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.finish .wrap{padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pics img{width:100%;height:320px;object-fit:cover}
+.sw{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.sw span{display:flex;align-items:center;gap:10px}
+.sw i{width:26px;height:26px;border-radius:50%;border:1px solid #C9C9C9;display:inline-block}
+
+/* tools */
+.tools{background:#111;color:#fff}
+.tools .grid4 div{border-top:1px solid #5A5A5A;padding-top:18px}
+.tools h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.tools p{margin:0;font-size:15px;line-height:1.5;color:#CFCFCF}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proj div{background:#fff;border:1px solid var(--line);padding:22px}
+.proj small{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.proj p{margin:6px 0 0;font-size:18px;font-weight:700}
+
+/* faq */
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faq .wrap{max-width:960px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:17px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--ink2)}
+
+/* apply */
+.apply{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.gets{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5}
+.gets li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.gets li::before{content:"";width:12px;height:7px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg);margin-top:5px}
+form{background:#fff;border:1px solid var(--line);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:13px;font-weight:600}
+.f label em{font-style:normal;font-weight:500;color:var(--mute)}
+.f input,.f select,.f textarea{min-height:48px;border:1px solid #9E9E9E;padding:0 12px;font-size:16px;background:#fff;font-family:inherit;color:#000}
+.f textarea{padding:12px;min-height:96px;resize:vertical}
+.f input[aria-invalid=true]{border-color:#B3261E}
+.f .err{font-size:13px;color:#B3261E;display:none}.f .err.on{display:block}
+.form-note{grid-column:1/-1;margin:0;font-size:12px;line-height:1.5;color:var(--mute)}
+.ok{display:none;grid-column:1/-1;background:#F3F3F3;padding:20px;font-size:15px;line-height:1.5}
+.desk{border-top:1px solid var(--line);padding-top:20px;font-size:15px;color:var(--ink2)}
+
+footer{background:#000;color:#CFCFCF}
+footer .wrap{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px}
+
+/* sticky mobile CTA */
+.mcta{display:none}
+
+@media (max-width:1024px){
+ .grid4{grid-template-columns:repeat(2,1fr)}
+ .levels{grid-template-columns:1fr}
+ .lvl .q{min-height:0}
+ .terms .wrap,.finish .wrap,.apply{grid-template-columns:1fr}
+ .proj{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+ .wrap{padding:0 20px}
+ .nav{padding:0 20px;min-height:60px}
+ .nav-links,.nav-cta .signin{display:none}
+ .sec{padding:64px 0}
+ h2{font-size:30px}
+ .hero h1{font-size:46px}
+ .hero .wrap{padding-top:56px;padding-bottom:56px}
+ .hero .ctas .btn{width:100%}
+ .steps{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}
+ .grid4,.tgrid,.proj{grid-template-columns:1fr}
+ .est{grid-template-columns:1fr;padding:24px}.est .res{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}
+ .pics img{height:180px}
+ form{grid-template-columns:1fr;padding:24px}
+ .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px;transform:translateY(110%);transition:transform .25s}
+ .mcta.on{transform:none}
+ .mcta .btn{flex:1;min-height:48px}
+ body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mcta{transition:none}}
 </style>
-<style>@media (max-width:640px){#top h1{font-size:44px!important} h2{font-size:28px!important}}</style>
 </head>
 <body>
-<div style="background:#7A5C24;color:#FFFFFF;font-family:Inter,Arial,sans-serif;font-size:13px;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center"><span>Макет VIGO Pro v2 · BASE by Netpeak · демо-дані</span><span><a href="index.html" style="color:#FFFFFF;text-decoration:underline;font-weight:700;margin-left:16px">Сторінка VIGO Pro</a> <a href="cabinet.html" style="color:#FFFFFF;text-decoration:none;opacity:.8;margin-left:16px">Кабінет · огляд</a> <a href="project.html" style="color:#FFFFFF;text-decoration:none;opacity:.8;margin-left:16px">Кабінет · проєкт і кошторис</a></span></div>
-<div style="font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #000000; background: #FAFAFA; width: 100%; letter-spacing: 0.2px;">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock"><span>Макет VIGO Pro v2 · BASE by Netpeak · демо-дані</span><span><a class="on" href="index.html">Сторінка VIGO Pro</a><a href="cabinet.html">Кабінет · огляд</a><a href="project.html">Кабінет · проєкт і кошторис</a></span></div>
 
-<div style="background: #FAFAFA; border-bottom: 1px solid #E5E5E5; padding: 10px 24px; text-align: center; font-size: 14px;">
-<span>VIGO Pro: the whole bath from one brand, Pro pricing from your first order and delivery to the job site.</span> <a href="#apply" style="text-decoration: underline;">Apply in 2 minutes</a>
-</div>
-
-<header style="background: #000000;">
-<nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 0 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-<a href="#top" aria-label="VIGO home" style="display: inline-flex; align-items: center;"><img src="../images/vigo-logo-white.png" alt="VIGO" style="height: 40px; width: auto; display: block;"></a>
-<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; font-weight: 600;">
-<a href="#bath" style="color: #FFFFFF; text-decoration: none;">Bathroom</a>
-<a href="#kitchen" style="color: #FFFFFF; text-decoration: none;">Kitchen</a>
-<a href="#top" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 6px;">Trade</a>
-<a href="#support" style="color: #FFFFFF; text-decoration: none;">Support</a>
-</div>
-<div style="display: flex; align-items: center; gap: 16px;">
-<a href="cabinet.html" style="color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">Pro sign in</a>
-<a href="#apply" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none;">Apply</a>
-</div>
+<header>
+<nav class="nav" aria-label="Main">
+<a href="#top" aria-label="VIGO Pro home"><img src="../images/vigo-logo-white.png" alt="VIGO" width="80" height="40" style="height:36px;width:auto"></a>
+<div class="nav-links"><a href="#how">How it works</a><a href="#levels">Levels</a><a href="#terms">Personal terms</a><a href="#faq">FAQ</a></div>
+<div class="nav-cta"><a class="signin" href="cabinet.html">Pro sign in</a><a class="btn btn-light" href="#apply">Apply free</a></div>
 </nav>
 </header>
 
-<section id="top" style="position: relative; overflow: hidden; background: #2E2E2E; min-height: 620px; display: flex; align-items: center; padding: 72px 24px; box-sizing: border-box;">
-<img src="../images/hero-bathroom.jpg" alt="Bathroom with a matte black frameless door, shower panel and vessel sink" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;">
-<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.58);"></div>
-<div style="position: relative; width: 100%; max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: #FFFFFF;">VIGO Pro · For the trade</p>
-<h1 style="margin: 0; max-width: 760px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 68px; line-height: 1.02; text-transform: uppercase; color: #FFFFFF;">The whole bath from one brand. Delivered to the job.</h1>
-<p style="margin: 0; max-width: 600px; font-size: 18px; line-height: 1.55; color: #FFFFFF;">Shower doors, shower panels, faucets and sinks matched in one finish, priced for the trade from your first order and shipped to the site. One Pro desk from spec to handover.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
-<a href="#apply" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 240px; padding: 0 28px; background: #FFFFFF; color: #000000; font-size: 15px; font-weight: 600; text-decoration: none;">Apply for VIGO Pro</a>
-<a href="#desk" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 220px; padding: 0 28px; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none;">Talk to the Pro desk</a>
+<main id="main">
+<section id="top" class="hero">
+<img class="bg" src="../images/hero-bathroom.jpg" alt="" fetchpriority="high">
+<div class="shade"></div>
+<div class="wrap">
+<p class="eyebrow" style="color:#fff">VIGO Pro · For the trade</p>
+<h1>The whole bath from one brand. Delivered to the job.</h1>
+<p class="sub">Shower doors, shower panels, faucets and sinks matched in one finish, priced for the trade from your first order and shipped to the site. One Pro desk from spec to handover.</p>
+<ul class="chips" aria-label="What you get">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>10% Pro price from the first order</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free delivery to the job site</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free finish samples</li>
+</ul>
+<div class="ctas"><a class="btn btn-light" href="#apply" data-cta="hero">Apply in 2 minutes</a><a class="btn btn-ghost" style="color:#fff" href="#terms">Bigger project? Get personal terms</a></div>
+<p class="trust">Free to join · No minimum order · A real person replies within 1 business day</p>
+<p class="already">Already have a VIGO business account? Your Pro price is waiting. <a href="cabinet.html">Sign in</a></p>
 </div>
-<div style="margin-top: 8px; border-left: 2px solid #FFFFFF; padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 4px; max-width: 600px;">
-<p style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF;">Already approved for a VIGO business account?</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #E0E0E0;">Your Pro price and level are already in your account. <a href="cabinet.html" style="color: #FFFFFF; text-decoration: underline;">Sign in to see it</a></p>
+</section>
+
+<section class="proof" aria-label="Projects">
+<div class="wrap">
+<small>In projects for</small>
+<div class="names"><span>Hilton</span><span>Marriott</span><span>Warwick</span><span>Hard Rock</span><span>Hotel Indigo</span></div>
+<small style="text-transform:none;letter-spacing:0;font-weight:500;color:#3A3A3A;font-size:14px">Designed in New York · Limited lifetime warranty</small>
+</div>
+</section>
+
+<section id="how" class="sec" aria-labelledby="how-h">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px"><p class="eyebrow">How it works</p><h2 id="how-h">Approved tomorrow, ordering at your Pro price the same day</h2></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Apply in 2 minutes</h3><p>Five short fields and one proof of trade: a license number, EIN or your business website.</p></div>
+<div class="step"><b>02</b><h3>Approved in 1 business day</h3><p>A real person reviews it. Your Pro prices show as soon as you sign in.</p></div>
+<div class="step"><b>03</b><h3>Order for the job</h3><p>Build a project list, order in one go and ship free to your shop or the site.</p></div>
 </div>
 </div>
 </section>
 
-<section aria-label="Proof" style="background: #FFFFFF; border-bottom: 1px solid #E5E5E5;">
-<div style="max-width: 1296px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #616161;">In projects for</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #3A3A3A;">
-<span>Hilton</span><span>Marriott</span><span>Warwick</span><span>Hard Rock</span><span>Hotel Indigo</span>
-</div>
-<p style="margin: 0; font-size: 14px; color: #3A3A3A;">Designed in New York · Limited lifetime warranty</p>
-</div>
-</section>
-
-<section id="why" aria-labelledby="why-h" style="max-width: 1296px; margin: 0 auto; padding: 88px 32px 24px; display: flex; flex-direction: column; gap: 36px;">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #616161;">Why pros build with VIGO</p>
-<h2 id="why-h" style="margin: 0; font-size: 40px; line-height: 1.12; font-weight: 700;">Fewer suppliers, fewer calls, fewer trips to site</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 19px; font-weight: 700;">One finish, one order</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Door, shower panel, faucet and sink matched in Matte Black, Matte Brushed Gold, Stainless Steel or Chrome. One project list instead of three suppliers.</p></div>
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 19px; font-weight: 700;">Straight from the brand</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Specs, CAD, stock and warranty from the team that designs the product. One call instead of back-and-forth between a store and a manufacturer.</p></div>
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 19px; font-weight: 700;">To the job site, on your schedule</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Free delivery to your shop or the site. Partners get deliveries split by building and floor; picking a delivery date is coming soon for Pro Plus.</p></div>
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 19px; font-weight: 700;">Your price stays yours</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Coming soon: quotes for your client with your logo and site prices. The difference to your Pro price stays with you.</p></div>
-</div>
-</section>
-
-<section id="tiers" style="max-width: 1296px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-direction: column; gap: 40px;">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #616161;">Program levels</p>
-<h2 style="margin: 0; font-size: 40px; line-height: 1.12; font-weight: 700;">Your level grows with your work, and so does what we do for you</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3A3A;">Your level is set by your purchases in the last 12 months and updates on its own. Once you reach a level, you keep it for 12 months.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-<div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; text-transform: uppercase;">Pro</h3>
-<p style="margin: 0; font-size: 14px; color: #616161;">On approval, within 1 business day</p>
-</div>
-<p style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700;">10% below <span style="display: block; font-size: 15px; font-weight: 500; color: #616161; margin-top: 4px;">the site price, on every order</span></p>
-<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5;"><li>Free delivery to your shop or the job site</li><li>3 free finish samples a month</li><li>Pro desk by phone and email</li><li>CAD files, spec sheets, install videos</li><li>Project lists and quick order by SKU</li><li style="color: #616161;">Coming soon: quotes for your client with your logo</li><li style="color: #616161;">Coming soon: 5% account credit when a client you refer orders on vigoindustries.com</li></ul>
-</div>
-<div style="background: #000000; color: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; text-transform: uppercase;">Pro Plus</h3>
-<p style="margin: 0; font-size: 14px; color: #CFCFCF;">$10,000+ in the last 12 months</p>
-</div>
-<p style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700;">12% below <span style="display: block; font-size: 15px; font-weight: 500; color: #CFCFCF; margin-top: 4px;">the site price, on every order</span></p>
-<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5;"><li>Everything in Pro</li><li>Your own account manager</li><li>6 free finish samples a month</li><li>Quotes held for 30 days</li><li style="color: #CFCFCF;">Coming soon: pick your delivery date</li><li style="color: #CFCFCF;">Coming soon: listing in Find a VIGO Installer</li></ul>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700; text-transform: uppercase;">Partner</h3>
-<p style="margin: 0; font-size: 14px; color: #616161;">$25,000+ in the last 12 months, or one project of $10,000+</p>
-</div>
-<p style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700;">Personal terms <span style="display: block; font-size: 15px; font-weight: 500; color: #616161; margin-top: 4px;">set for your business</span></p>
-<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5;"><li>Project price, held for the whole job (up to 6 months)</li><li>Net 30 payment terms, after credit approval</li><li>Phased deliveries by building or floor</li><li>A catalog of your standard specs for quick reorder</li><li>Submittals and spec packages</li><li>One account manager from spec to handover</li></ul>
-<a href="#terms" style="margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid #000000; color: #000000; font-size: 15px; font-weight: 600; text-decoration: none;">Request personal terms</a>
-</div>
-</div>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #616161;">Pro and Pro Plus prices are set against the price on vigoindustries.com. If an item is on sale below your Pro price, you get the sale price; promo codes don’t apply on top. Levels count product purchases after returns, before tax and shipping. Tax-exempt purchasing with a valid resale certificate.</p>
-</section>
-
-<section id="terms" aria-labelledby="terms-h" style="background: #000000; color: #FFFFFF;">
-<div style="max-width: 1296px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #CFCFCF;">Personal terms</p>
-<h2 id="terms-h" style="margin: 0; font-size: 40px; line-height: 1.12; font-weight: 700;">Bigger jobs get their own terms</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #CFCFCF;">For developers, hotels, multi-unit builders and high-volume remodelers, we put terms around your work instead of handing you a price list. Open to Partner level, or to any approved pro with a single project of $10,000 or more.</p>
-<a href="#apply" style="align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; background: #FFFFFF; color: #000000; font-size: 15px; font-weight: 600; text-decoration: none;">Request personal terms</a>
-</div>
-<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Project pricing</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Send the schedule of fixtures and get a project price within 1 business day, held for the whole job.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Payment terms</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Net 30 invoices after credit approval, so you pay when your client pays you.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Delivery plan</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Deliveries booked ahead and split by building or floor, so nothing waits on site.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Your catalog</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Your standard doors, faucets and finishes saved in your account for one-click reorder on the next job.</p></div>
+<section id="why" class="sec" style="padding-top:0" aria-labelledby="why-h">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:760px"><p class="eyebrow">Why pros build with VIGO</p><h2 id="why-h">Fewer suppliers, fewer calls, fewer trips to pick up</h2></div>
+<div class="grid4">
+<div class="why"><h3>One finish, one order</h3><p>Door, shower panel, faucet and sink matched in Matte Black, Matte Brushed Gold, Stainless Steel or Chrome. One project list instead of three suppliers.</p></div>
+<div class="why"><h3>Straight from the brand</h3><p>Specs, CAD, stock and warranty from the team that designs the product. One call instead of back-and-forth between a store and a manufacturer.</p></div>
+<div class="why"><h3>To the job site</h3><p>Free delivery to your shop or the site. Partners get deliveries split by building and floor. <span class="soon">Soon</span>Pro Plus picks the date.</p></div>
+<div class="why"><h3>Your price stays yours</h3><p><span class="soon">Soon</span>Quotes for your client with your logo and site prices. The difference to your Pro price stays with you.</p></div>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="who" style="max-width: 1296px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 36px;">
-<h2 id="who" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700;">Built for how you work</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6"><path d="M3 21h18"></path><path d="M5 21V10l7-6 7 6v11"></path><path d="M10 21v-6h4v6"></path></svg>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Remodelers and GCs</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Keep each bathroom as a project list, order at your Pro price and ship free to the job site.</p>
+<section id="levels" class="sec" style="padding-top:24px" aria-labelledby="lv-h">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:780px"><p class="eyebrow">Program levels</p><h2 id="lv-h">Your level grows with your work, and so does what we do for you</h2><p class="lead">Your level is set by your purchases in the last 12 months and updates on its own. Once you reach a level, you keep it for 12 months.</p></div>
+<div class="levels">
+<article class="lvl"><span class="badge">Start here</span>
+<div><h3>Pro</h3><p class="q">On approval, within 1 business day</p></div>
+<p class="price">10% below<span>the site price, on every order</span></p>
+<ul><li>Free delivery to your shop or the job site</li><li>3 free finish samples a month</li><li>Pro desk by phone and email</li><li>CAD files, spec sheets, install videos</li><li>Project lists and quick order by SKU</li><li class="s">Soon: quotes for your client with your logo</li><li class="s">Soon: 5% account credit when a client you refer orders on vigoindustries.com</li></ul>
+<a class="btn btn-dark" href="#apply" data-vol="Under $10,000">Apply free</a>
+</article>
+<article class="lvl dark">
+<div><h3>Pro Plus</h3><p class="q">$10,000+ in the last 12 months</p></div>
+<p class="price">12% below<span>the site price, on every order</span></p>
+<ul><li>Everything in Pro</li><li>Your own account manager</li><li>6 free finish samples a month</li><li>Quotes held for 30 days</li><li class="s">Soon: pick your delivery date</li><li class="s">Soon: listing in Find a VIGO Installer</li></ul>
+<a class="btn btn-light" href="#apply" data-vol="$10,000–$25,000">Apply free</a>
+</article>
+<article class="lvl">
+<div><h3>Partner</h3><p class="q">$25,000+ in the last 12 months, or one project of $10,000+</p></div>
+<p class="price">Personal terms<span>set for your business</span></p>
+<ul><li>Project price, held for the whole job (up to 6 months)</li><li>Net 30 payment terms, after credit approval</li><li>Phased deliveries by building or floor</li><li>A catalog of your standard specs for quick reorder</li><li>Submittals and spec packages</li><li>One account manager from spec to handover</li></ul>
+<a class="btn btn-dark" href="#apply" data-vol="One project of $10,000+">Request personal terms</a>
+</article>
 </div>
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6"><path d="M14 7l3-3 3 3-3 3"></path><path d="M17 4v6"></path><path d="M4 20l8-8"></path><path d="M10 10l4 4"></path></svg>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Installers and plumbers</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Rough-in specs and install videos for every model and help with parts. Coming soon: jobs from VIGO buyers near you.</p>
+
+<div class="est" aria-labelledby="est-h">
+<div>
+<label id="est-h" for="spend">What do you expect to buy from VIGO in a year?</label>
+<output class="spend" id="spendOut" for="spend">$12,000</output>
+<input id="spend" type="range" min="2000" max="60000" step="1000" value="12000" aria-describedby="estRes">
+<div class="scale"><span>$2K</span><span>$10K</span><span>$25K</span><span>$60K</span></div>
 </div>
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle><circle cx="9" cy="10" r="1.3"></circle><circle cx="14" cy="9" r="1.3"></circle><circle cx="15.5" cy="13.5" r="1.3"></circle></svg>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Interior designers</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Finish samples to put in your client’s hands, CAD for your drawings, and one finish across the whole bath.</p>
+<div class="res" id="estRes" aria-live="polite">
+<span class="l" id="estLvl">Pro Plus</span>
+<span class="v" id="estVal">$1,440</span>
+<p id="estTxt">a year below site prices, plus your own account manager.</p>
 </div>
-<div style="border-top: 2px solid #000000; padding-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.6"><path d="M4 21V5l6-2v18"></path><path d="M10 9h10v12"></path><path d="M7 8h0M7 12h0M7 16h0M14 13h3M14 17h3"></path></svg>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Developers and hotels</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Personal terms for multi-unit and hospitality work: project pricing, Net 30, submittals and phased deliveries.</p>
+</div>
+<p class="fine">Pro and Pro Plus prices are set against the price on vigoindustries.com. If an item is on sale below your Pro price, you get the sale price; promo codes don’t apply on top. Levels count product purchases after returns, before tax and shipping. Tax-exempt purchasing with a valid resale certificate.</p>
+</div>
+</section>
+
+<section id="terms" class="terms" aria-labelledby="terms-h">
+<div class="wrap">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p class="eyebrow">Personal terms</p>
+<h2 id="terms-h">Bigger jobs get their own terms</h2>
+<p class="lead">For developers, hotels, multi-unit builders and high-volume remodelers, we put terms around your work instead of handing you a price list. Open to Partner level, or to any approved pro with a single project of $10,000 or more.</p>
+<a class="btn btn-light" style="align-self:flex-start" href="#apply" data-vol="One project of $10,000+">Request personal terms</a>
+</div>
+<div class="tgrid">
+<div><h3>Project pricing</h3><p>Send the schedule of fixtures and get a project price within 1 business day, held for the whole job.</p></div>
+<div><h3>Payment terms</h3><p>Net 30 invoices after credit approval, so you pay when your client pays you.</p></div>
+<div><h3>Delivery plan</h3><p>Deliveries booked ahead and split by building or floor, so nothing waits on site.</p></div>
+<div><h3>Your catalog</h3><p>Your standard doors, faucets and finishes saved in your account for one-click reorder on the next job.</p></div>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="finish" style="background: #FFFFFF; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5;">
-<div style="max-width: 1296px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
-<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
-<img src="../images/elan-hart-mb.jpg" alt="Elan Hart frameless door in Matte Black" style="width: 100%; height: 320px; object-fit: cover; display: block;">
-<img src="../images/ellington-mb.jpg" alt="Ellington shower panel in Matte Black" style="width: 100%; height: 320px; object-fit: cover; display: block;">
-<img src="../images/montauk-mb.jpg" alt="Montauk vessel sink set in Matte Black" style="width: 100%; height: 320px; object-fit: cover; display: block;">
+<section class="finish" aria-labelledby="finish-h">
+<div class="wrap">
+<div class="pics">
+<img src="../images/elan-hart-mb.jpg" alt="Elan Hart frameless door in Matte Black" width="862" height="864" loading="lazy">
+<img src="../images/ellington-mb.jpg" alt="Ellington shower panel in Matte Black" width="575" height="576" loading="lazy">
+<img src="../images/montauk-mb.jpg" alt="Montauk vessel sink set in Matte Black" width="575" height="576" loading="lazy">
 </div>
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #616161;">The whole bath, one finish</p>
-<h2 id="finish" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700;">Spec a complete bathroom in one order</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3A3A;">Door, shower panel and sink set matched in one finish, ready as a project list. Order finish samples to show your client before you commit.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 18px;">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #1C1C1C; border: 1px solid #C9C9C9;"></span>Matte Black</div>
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #B8975A; border: 1px solid #C9C9C9;"></span>Matte Brushed Gold</div>
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #B9BCBF; border: 1px solid #C9C9C9;"></span>Stainless Steel</div>
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px;"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #DADDE0; border: 1px solid #C9C9C9;"></span>Chrome</div>
-</div>
-<a href="#apply" style="align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; background: #000000; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none;">Get free finish samples</a>
+<div style="display:flex;flex-direction:column;gap:18px">
+<p class="eyebrow">The whole bath, one finish</p>
+<h2 id="finish-h">Spec a complete bathroom in one order</h2>
+<p class="lead">Door, shower panel and sink set matched in one finish, ready as a project list. Put finish samples in your client’s hands before you commit.</p>
+<div class="sw"><span><i style="background:#1C1C1C"></i>Matte Black</span><span><i style="background:#B8975A"></i>Matte Brushed Gold</span><span><i style="background:#B9BCBF"></i>Stainless Steel</span><span><i style="background:#DADDE0"></i>Chrome</span></div>
+<a class="btn btn-dark" style="align-self:flex-start" href="#apply">Apply and get free samples</a>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="how" style="max-width: 1296px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 36px;">
-<h2 id="how" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700;">How it works</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;">
-<div style="display: flex; flex-direction: column; gap: 10px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 56px; font-weight: 700; line-height: 1;">01</p>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Apply in 2 minutes</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Five fields and one proof of trade: license number, EIN or your business website.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 56px; font-weight: 700; line-height: 1;">02</p>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Approved in 1 business day</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">A real person reviews it. Your Pro prices show as soon as you sign in.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px;">
-<p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 56px; font-weight: 700; line-height: 1;">03</p>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700;">Order at your Pro price</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A3A3A;">Build a project list, order in one go, and ship free to your shop or the job site.</p>
+<section class="tools sec" aria-labelledby="tools-h">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 id="tools-h">Everything you need on site</h2>
+<div class="grid4">
+<div><h3>CAD and spec sheets</h3><p>Download per model, ready for your drawings.</p></div>
+<div><h3>Install videos</h3><p>Step-by-step installs for doors, panels and sinks.</p></div>
+<div><h3>Quick order</h3><p>Type SKUs, reorder past jobs in one click.</p></div>
+<div><h3>Parts and warranty</h3><p>Limited lifetime warranty for residential use. File a claim for your client through the Pro desk.</p></div>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="tools" style="background: #000000; color: #FFFFFF;">
-<div style="max-width: 1296px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 32px;">
-<h2 id="tools" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700;">Everything you need on site</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">CAD and spec sheets</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Download per model, ready for your drawings.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Install videos</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Step-by-step installs for doors, panels and sinks.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Quick order</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Type SKUs, reorder past jobs in one click.</p></div>
-<div style="border-top: 1px solid #5A5A5A; padding-top: 18px; display: flex; flex-direction: column; gap: 8px;"><h3 style="margin: 0; font-size: 18px; font-weight: 700;">Parts and warranty</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #CFCFCF;">Limited lifetime warranty for residential use. File a claim for your client through the Pro desk.</p></div>
+<section class="sec" aria-labelledby="proj-h">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<h2 id="proj-h">Specified in hotels and residences</h2>
+<div class="proj">
+<div><small>Hospitality</small><p>Warwick Allerton Chicago</p></div>
+<div><small>Hospitality</small><p>Hilton St. Louis</p></div>
+<div><small>Hospitality</small><p>Rock Center Hotel New York</p></div>
+<div><small>Residential</small><p>720 West End Avenue</p></div>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="projects" style="max-width: 1296px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px;">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;">
-<h2 id="projects" style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700;">Specified in hotels and residences</h2>
-<a href="#portfolio" style="font-size: 15px; font-weight: 600;">See all projects</a>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-<div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 24px; display: flex; flex-direction: column; gap: 6px;"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #616161;">Hospitality</p><p style="margin: 0; font-size: 18px; font-weight: 700;">Warwick Allerton Chicago</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 24px; display: flex; flex-direction: column; gap: 6px;"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #616161;">Hospitality</p><p style="margin: 0; font-size: 18px; font-weight: 700;">Hilton St. Louis</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 24px; display: flex; flex-direction: column; gap: 6px;"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #616161;">Hospitality</p><p style="margin: 0; font-size: 18px; font-weight: 700;">Rock Center Hotel New York</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 24px; display: flex; flex-direction: column; gap: 6px;"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #616161;">Residential</p><p style="margin: 0; font-size: 18px; font-weight: 700;">720 West End Avenue</p></div>
-</div>
-</section>
-
-<section aria-labelledby="faq" style="background: #FFFFFF; border-top: 1px solid #E5E5E5;">
-<div style="max-width: 960px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 8px;">
-<h2 id="faq" style="margin: 0 0 16px; font-size: 36px; line-height: 1.15; font-weight: 700;">Questions pros ask</h2>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;" open=""><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">Who can join VIGO Pro?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Licensed contractors, remodelers, installers, plumbers, interior designers, architects and developers. We ask for one proof of trade: a license number, EIN or business website. VIGO Pro is for pros who install or specify; if you resell VIGO in a showroom or store, ask the Pro desk about becoming a dealer.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">Can I use promo codes on top of Pro pricing?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">No. Your Pro price is your everyday price, so there is nothing to wait for. If an item is on sale below your Pro price, you get the sale price.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">I already have a VIGO business account. Do I need to apply again?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">No. If your business account was approved, you are already VIGO Pro. Sign in to see your Pro price and your level.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">How do levels work?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Your level is based on product purchases in the last 12 months, after returns and before tax and shipping. Reach $10,000 for Pro Plus or $25,000 for Partner, and the new level applies from your next order. You keep a level for 12 months after reaching it.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">Can I get personal terms for one big project?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Yes. Any approved pro with a single project of $10,000 or more can request project pricing, payment terms and a delivery plan. Send the fixture schedule and dates to the Pro desk.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">Can you ship to the job site?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Yes, and delivery is free. Add the site as the shipping address. Delivery usually takes 5–8 days. Picking a delivery date is coming soon.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">Do you offer tax-exempt purchasing?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Yes. Upload your resale certificate in your account.</p></details>
-<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0;"><summary style="font-size: 17px; font-weight: 600; cursor: pointer; min-height: 28px;">What if my client changes their mind?</summary><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Uninstalled items in their original packaging can be returned within 14 days of delivery; a 15% restocking fee applies. Report shipping damage within 48 hours and the Pro desk will arrange a replacement.</p></details>
+<section id="faq" class="faq sec" aria-labelledby="faq-h">
+<div class="wrap">
+<h2 id="faq-h" style="margin-bottom:16px">Questions pros ask</h2>
+<details open><summary>Who can join VIGO Pro?</summary><p>Licensed contractors, remodelers, installers, plumbers, interior designers, architects and developers. We ask for one proof of trade: a license number, EIN or business website. VIGO Pro is for pros who install or specify; if you resell VIGO in a showroom or store, ask the Pro desk about becoming a dealer.</p></details>
+<details><summary>Does it cost anything to join?</summary><p>No. VIGO Pro is free and there is no minimum order.</p></details>
+<details><summary>How do levels work?</summary><p>Your level is based on product purchases in the last 12 months, after returns and before tax and shipping. Reach $10,000 for Pro Plus or $25,000 for Partner, and the new level applies from your next order. You keep a level for 12 months after reaching it.</p></details>
+<details><summary>Can I get personal terms for one big project?</summary><p>Yes. Any approved pro with a single project of $10,000 or more can request project pricing, payment terms and a delivery plan. Send the fixture schedule and dates to the Pro desk.</p></details>
+<details><summary>Can I use promo codes on top of Pro pricing?</summary><p>No. Your Pro price is your everyday price, so there is nothing to wait for. If an item is on sale below your Pro price, you get the sale price.</p></details>
+<details><summary>I already have a VIGO business account. Do I need to apply again?</summary><p>No. If your business account was approved, you are already VIGO Pro. Sign in to see your Pro price and your level.</p></details>
+<details><summary>Can you ship to the job site?</summary><p>Yes, and delivery is free. Add the site as the shipping address. Delivery usually takes 5–8 days. Picking a delivery date is coming soon.</p></details>
+<details><summary>Do you offer tax-exempt purchasing?</summary><p>Yes. Upload your resale certificate in your account.</p></details>
+<details><summary>What if my client changes their mind?</summary><p>Uninstalled items in their original packaging can be returned within 14 days of delivery; a 15% restocking fee applies. Report shipping damage within 48 hours and the Pro desk will arrange a replacement.</p></details>
 </div>
 </section>
 
-<section id="apply" aria-labelledby="apply-h" style="max-width: 1296px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px;">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
-<h2 id="apply-h" style="margin: 0; font-size: 40px; line-height: 1.12; font-weight: 700;">Apply for VIGO Pro</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3A3A;">Two minutes now. We reply within 1 business day, and your Pro prices show the moment you sign in. Applying for personal terms works the same way.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A3A3A;">Already approved for a business account? You don’t need to apply. <a href="cabinet.html">Sign in</a></p>
-<div id="desk" style="margin-top: 12px; border-top: 1px solid #E5E5E5; padding-top: 20px; display: flex; flex-direction: column; gap: 6px;">
-<p style="margin: 0; font-size: 15px; font-weight: 700;">Pro desk</p>
-<p style="margin: 0; font-size: 15px; color: #3A3A3A;">[Phone] · [Email] · Mon–Fri [hours] ET</p>
+<section id="apply" class="sec" aria-labelledby="apply-h">
+<div class="wrap apply">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h2 id="apply-h">Apply for VIGO Pro</h2>
+<p class="lead">Two minutes now. We reply within 1 business day, and your Pro prices show the moment you sign in.</p>
+<ul class="gets"><li>10% below the site price from your first order</li><li>Free delivery to your shop or the job site</li><li>3 free finish samples a month</li><li>Personal terms for projects of $10,000+</li></ul>
+<p style="margin:0;font-size:15px;color:var(--ink2)">Already approved for a business account? You don’t need to apply. <a href="cabinet.html">Sign in</a></p>
+<div class="desk" id="desk"><b style="color:#000">Pro desk</b><br>[Phone] · [Email] · Mon–Fri [hours] ET</div>
 </div>
-</div>
-<form style="flex: 1 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E5E5E5; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;">
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="type" style="font-size: 13px; font-weight: 600;">Business type</label>
-<select id="type" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px; background: #FFFFFF;"><option>Remodeler or GC</option><option>Installer or plumber</option><option>Interior designer</option><option>Developer or hotel</option><option>Architect</option></select>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="company" style="font-size: 13px; font-weight: 600;">Company</label>
-<input id="company" type="text" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px;">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="name" style="font-size: 13px; font-weight: 600;">Full name</label>
-<input id="name" type="text" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px;">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="email" style="font-size: 13px; font-weight: 600;">Work email</label>
-<input id="email" type="email" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px;">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="phone" style="font-size: 13px; font-weight: 600;">Phone</label>
-<input id="phone" type="tel" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px;">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="volume" style="font-size: 13px; font-weight: 600;">Purchases expected in the next 12 months</label>
-<select id="volume" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px; background: #FFFFFF;"><option>Under $10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>One project of $10,000+</option></select>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<label for="proof" style="font-size: 13px; font-weight: 600;">License #, EIN or website</label>
-<input id="proof" type="text" style="min-height: 48px; border: 1px solid #BDBDBD; padding: 0 12px; font-size: 15px;">
-</div>
-<button type="button" style="grid-column: 1 / -1; min-height: 52px; background: #000000; color: #FFFFFF; border: 0; font-size: 15px; font-weight: 600; cursor: pointer;">Apply for VIGO Pro</button>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 12px; color: #616161;">By applying you agree to the VIGO Pro terms. Pick $25,000+ or a project of $10,000+, and your account manager will contact you about personal terms.</p>
+<form id="applyForm" novalidate>
+<div class="f"><label for="type">Business type</label><select id="type" name="type" autocomplete="organization-title"><option>Remodeler or GC</option><option>Installer or plumber</option><option>Interior designer</option><option>Architect</option><option>Developer or hotel</option></select></div>
+<div class="f"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required><span class="err" id="e-company">Enter your company name</span></div>
+<div class="f"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required><span class="err" id="e-name">Enter your name</span></div>
+<div class="f"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err" id="e-email">Enter a valid email</span></div>
+<div class="f"><label for="phone">Phone <em>(optional)</em></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div class="f"><label for="proof">License #, EIN or website</label><input id="proof" name="proof" type="text" required><span class="err" id="e-proof">Add one proof of trade</span></div>
+<div class="f full"><label for="volume">Purchases expected in the next 12 months</label><select id="volume" name="volume"><option>Under $10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>One project of $10,000+</option></select></div>
+<div class="f full" id="projWrap" hidden><label for="project">Tell us about the project <em>(optional)</em></label><textarea id="project" name="project" placeholder="Number of bathrooms, finish, start date"></textarea></div>
+<button class="btn btn-dark" type="submit" style="grid-column:1/-1;border:0">Apply for VIGO Pro</button>
+<p class="form-note">By applying you agree to the VIGO Pro terms. We use your details only to review your application.</p>
+<div class="ok" id="ok" role="status" tabindex="-1"><b>Thanks, your application is in.</b><br>We’ll reply to your work email within 1 business day. <span id="okTerms" hidden>Your account manager will also contact you about personal terms.</span></div>
 </form>
+</div>
 </section>
+</main>
 
-<footer style="background: #000000; color: #CFCFCF;">
-<div style="max-width: 1296px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px;">
-<span>© VIGO Industries · Designed in New York</span>
-<span>Trade · Samples · Projects · Warranty · Support</span>
-</div>
-</footer>
+<footer><div class="wrap"><span>© VIGO Industries · Designed in New York</span><span>Trade · Samples · Projects · Warranty · Support</span></div></footer>
 
-</div>
+<div class="mcta" id="mcta" aria-hidden="true"><a class="btn btn-light" href="#apply" tabindex="-1">Apply free · 2 min</a></div>
 
+<script>
+(function(){
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var r=document.getElementById('spend'),o=document.getElementById('spendOut'),lv=document.getElementById('estLvl'),v=document.getElementById('estVal'),t=document.getElementById('estTxt');
+  function upd(){var s=+r.value;o.textContent=fmt(s);
+    if(s<10000){lv.textContent='Pro';v.textContent=fmt(s*0.10);t.textContent='a year below site prices. '+fmt(10000-s)+' more in a year unlocks Pro Plus at 12%.';}
+    else if(s<25000){lv.textContent='Pro Plus';v.textContent=fmt(s*0.12);t.textContent='a year below site prices, plus your own account manager.';}
+    else{lv.textContent='Partner';v.textContent='Personal terms';t.textContent='Project pricing, Net 30 and a delivery plan set for your business. At Pro Plus prices alone that is '+fmt(s*0.12)+' a year.';}}
+  r.addEventListener('input',upd);upd();
+
+  var vol=document.getElementById('volume'),pw=document.getElementById('projWrap');
+  function big(){return /25,000\+|project/.test(vol.value)}
+  function sync(){pw.hidden=!big()}
+  vol.addEventListener('change',sync);
+  document.querySelectorAll('[data-vol]').forEach(function(a){a.addEventListener('click',function(){vol.value=a.getAttribute('data-vol');sync();});});
+  sync();
+
+  var f=document.getElementById('applyForm');
+  f.addEventListener('submit',function(e){e.preventDefault();var bad=null;
+    ['company','name','email','proof'].forEach(function(id){var el=document.getElementById(id),err=document.getElementById('e-'+id);
+      var ok=el.value.trim()!==''&&(id!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid',!ok);err.classList.toggle('on',!ok);if(!ok&&!bad)bad=el;});
+    if(bad){bad.focus();return}
+    var ok=document.getElementById('ok');document.getElementById('okTerms').hidden=!big();
+    Array.prototype.forEach.call(f.children,function(c){if(c!==ok)c.style.display='none'});ok.style.display='block';ok.focus();});
+
+  var m=document.getElementById('mcta'),hero=document.getElementById('top'),ap=document.getElementById('apply');
+  if('IntersectionObserver' in window){var hv=true,av=false;
+    function s(){m.classList.toggle('on',!hv&&!av)}
+    new IntersectionObserver(function(e){hv=e[0].isIntersecting;s()}).observe(hero);
+    new IntersectionObserver(function(e){av=e[0].isIntersecting;s()}).observe(ap);}
+})();
+</script>
 </body>
 </html>
