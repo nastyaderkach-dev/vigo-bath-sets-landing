@@ -84,7 +84,7 @@ New concept replacing the 3-piece set: a collection page per finish (room tabs: 
 
 ## VIGO Pro v3 (pro-v3/): Wayfair Professional structure, bath + kitchen
 
-Lenny named Wayfair Professional as the example to follow (Dec 2026). v3 follows its block structure; copy is written for VIGO (no shared phrases with Wayfair).
+Lenny named Wayfair Professional as the example to follow (Dec 2026). v3 follows its block order (hero → brands/projects strip → 4 benefits → selection: bath and kitchen in one finish → Pro pricing → who it is for → support → testimonials → FAQ → join: 3 steps + form); copy is written for VIGO (no shared phrases with Wayfair).
 - Scope: bath and kitchen. Hero "Showers, faucets and sinks for every job, from one brand"; "One supplier for the wet areas of the job".
 - One program, no public levels and no discount percentage (Pro price shows after sign-in). Bigger jobs: "Project quote" (fixture schedule → one quote; payment terms and phased deliveries only as "ask the Pro desk").
 - Finishes: full bath + kitchen match only in Matte Black and Matte Brushed Gold (catalog check: no Chrome shower panels, no Stainless Steel bath faucets); Chrome, Stainless Steel and Brushed Nickel "on many pieces".
