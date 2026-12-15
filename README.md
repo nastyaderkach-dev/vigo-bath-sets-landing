@@ -81,3 +81,13 @@ New concept replacing the 3-piece set: a collection page per finish (room tabs: 
 - Launch scope from Dec 1 (MVP): application, 1-business-day approval, Pro price (10% off the site price, Pro Plus 12%), free delivery. Marked "Coming soon": client quotes, picking a delivery date, Find a VIGO Installer. Net-30 removed.
 - Returns follow the site policy (14 days, 15% restocking fee). Free delivery for oversized items depends on VIGO removing the $99 surcharge.
 - Elan Hart price is the site price on 2026-11-09 ($919.90); other prices in the account are demo data.
+
+## VIGO Pro v3 (pro-v3/): Wayfair Professional structure
+
+Lenny named Wayfair Professional as the example to follow (Dec 2026). v3 keeps v2's content and form but follows wayfair.com/trade:
+- One program, no public levels (Pro / Pro Plus / Partner removed from the page); bigger jobs get "Project pricing" (fixture schedule → price in 1 business day, held 90 days; Net 30 after credit approval; phased deliveries; account manager).
+- Hero "Your one-stop shop for the whole bath" + "Save up to [X]% every day" (number to be set by VIGO; MAP check).
+- New "Who it's for" block: contractors/remodelers, installers/plumbers, designers/architects, builders/developers, hospitality/property management; dealers routed to a separate partnership (form shows a dealer note).
+- "Exclusive Pro savings": everyday Pro price, project pricing, tax-exempt. "Support from spec to handover": spec & measure (incl. measuring guides), delivery to the job, warranty & claims, project tools (incl. team access).
+- No "Soon" features on the public page. Testimonials are placeholders; hotel project names need VIGO confirmation.
+- Yellow placeholders: savings %, Pro desk phone/email/hours, testimonials. Account pages still link to pro-v2.
