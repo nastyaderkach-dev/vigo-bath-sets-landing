@@ -86,8 +86,8 @@ New concept replacing the 3-piece set: a collection page per finish (room tabs: 
 
 Lenny named Wayfair Professional as the example to follow (Dec 2026). v3 keeps v2's content and form but follows wayfair.com/trade:
 - One program, no public levels (Pro / Pro Plus / Partner removed from the page); bigger jobs get "Project pricing" (fixture schedule → price in 1 business day, held 90 days; Net 30 after credit approval; phased deliveries; account manager).
-- Hero "Your one-stop shop for the whole bath" + "Save up to [X]% every day" (number to be set by VIGO; MAP check).
+- Hero "Every bath on the job, from one brand"; no discount percentage on the page (Pro price shows after sign-in). Copy is written for VIGO, not copied from Wayfair (checked for shared phrases).
 - New "Who it's for" block: contractors/remodelers, installers/plumbers, designers/architects, builders/developers, hospitality/property management; dealers routed to a separate partnership (form shows a dealer note).
 - "Exclusive Pro savings": everyday Pro price, project pricing, tax-exempt. "Support from spec to handover": spec & measure (incl. measuring guides), delivery to the job, warranty & claims, project tools (incl. team access).
 - No "Soon" features on the public page. Testimonials are placeholders; hotel project names need VIGO confirmation.
-- Yellow placeholders: savings %, Pro desk phone/email/hours, testimonials. Account pages still link to pro-v2.
+- Yellow placeholders: Pro desk phone/email/hours, testimonials. Account pages still link to pro-v2.
