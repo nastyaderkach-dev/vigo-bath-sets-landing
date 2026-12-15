@@ -82,12 +82,12 @@ New concept replacing the 3-piece set: a collection page per finish (room tabs: 
 - Returns follow the site policy (14 days, 15% restocking fee). Free delivery for oversized items depends on VIGO removing the $99 surcharge.
 - Elan Hart price is the site price on 2026-11-09 ($919.90); other prices in the account are demo data.
 
-## VIGO Pro v3 (pro-v3/): Wayfair Professional structure
+## VIGO Pro v3 (pro-v3/): Wayfair Professional structure, bath + kitchen
 
-Lenny named Wayfair Professional as the example to follow (Dec 2026). v3 keeps v2's content and form but follows wayfair.com/trade:
-- One program, no public levels (Pro / Pro Plus / Partner removed from the page); bigger jobs get "Project pricing" (fixture schedule → price in 1 business day, held 90 days; Net 30 after credit approval; phased deliveries; account manager).
-- Hero "Every bath on the job, from one brand"; no discount percentage on the page (Pro price shows after sign-in). Copy is written for VIGO, not copied from Wayfair (checked for shared phrases).
-- New "Who it's for" block: contractors/remodelers, installers/plumbers, designers/architects, builders/developers, hospitality/property management; dealers routed to a separate partnership (form shows a dealer note).
-- "Exclusive Pro savings": everyday Pro price, project pricing, tax-exempt. "Support from spec to handover": spec & measure (incl. measuring guides), delivery to the job, warranty & claims, project tools (incl. team access).
-- No "Soon" features on the public page. Testimonials are placeholders; hotel project names need VIGO confirmation.
-- Yellow placeholders: Pro desk phone/email/hours, testimonials. Account pages still link to pro-v2.
+Lenny named Wayfair Professional as the example to follow (Dec 2026). v3 follows its block structure; copy is written for VIGO (no shared phrases with Wayfair).
+- Scope: bath and kitchen. Hero "Showers, faucets and sinks for every job, from one brand"; "One supplier for the wet areas of the job".
+- One program, no public levels and no discount percentage (Pro price shows after sign-in). Bigger jobs: "Project quote" (fixture schedule → one quote; payment terms and phased deliveries only as "ask the Pro desk").
+- Finishes: full bath + kitchen match only in Matte Black and Matte Brushed Gold (catalog check: no Chrome shower panels, no Stainless Steel bath faucets); Chrome, Stainless Steel and Brushed Nickel "on many pieces".
+- Only claims confirmed on vigoindustries.com or kept by Nastya's decision: free delivery (kept, but the Shipping Policy still lists a $99 oversized surcharge — VIGO to update), limited lifetime warranty for residential installations, returns within 14 days with a 15% restocking fee, damage reported within 48 hours, spec sheets and installation manuals on product pages.
+- Removed until VIGO confirms: finish samples, CAD files, measuring guides, approval within 1 business day, 90-day price hold, Net 30, account manager, delivery 5–8 days, team access, sale-price rule, Marriott.
+- To confirm with VIGO / Ihor: Pro price level, project quote process, tax-exempt setup in Shopify B2B, dealer path, hotel names (Hilton, Warwick, Hard Rock, Hotel Indigo appear on vigoindustries.com), testimonials, Pro desk contacts. Account pages still link to pro-v2.
