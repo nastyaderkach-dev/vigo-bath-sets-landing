@@ -225,6 +225,8 @@ function nearest(){ // closest doors when nothing fits: same space, sorted by ho
 const GUIDE='https://vigoindustries.com/blogs/all/what-size-shower-door-do-i-need-the-measuring-guide';
 const TUBGUIDE='https://vigoindustries.com/blogs/all/how-to-measure-for-a-tub-door-or-bath-screen-free-printable-worksheet';
 const guideUrl=()=>a.space==='tub'?TUBGUIDE:GUIDE;
+const LEAD_ENDPOINT=''; // Google Apps Script web app URL; empty = leads are not sent (demo)
+function sendLead(p){if(!LEAD_ENDPOINT)return;try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({page:location.href.split('?')[0]},p))}).catch(()=>{})}catch(e){}}
 const HOLD_CORNER=true; // enclosures on hold until VIGO Operations confirms which ship profitably
 const SALE={label:'January Sale',dates:'Jan 5 – Feb 3',min:25};
 function flow(){
@@ -265,7 +267,7 @@ function measureForm(compact){
   return '<form id="measure" class="measure">'+guideBox()+'<div class="fields">'+f.map(([k,l,d])=>'<label>'+DIAG[d]+'<span>'+l+'</span><input type="number" inputmode="decimal" step="any" min="0" name="'+k+'" '+(['plumb','curb'].includes(k)?'':'required')+' value="'+(m[k]??'')+'" placeholder="in."></label>').join('')+'<button class="primary">'+(compact?'Check the fit':'Continue')+'</button></div></form>';
 }
 function leadForm(id,title,sub,btn,skip,help){
-  return '<form id="'+id+'" class="lead"><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'<div class="two"><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><label>First name <i>(optional)</i><input name="first" autocomplete="given-name"></label>'+(help?'<label class="full">What do you need help with? <i>(optional)</i><input name="note" placeholder="e.g. my opening is 61 in. wide"></label>':'')+'</div><label class="chk"><input type="checkbox" name="pro"> I’m a contractor or designer</label><label class="chk"><input type="checkbox" name="news"> Email me VIGO news and offers</label><div class="formacts"><button class="primary">'+btn+'</button>'+(skip?'<button type="button" class="link" data-act="skiplead">'+skip+'</button>':'')+'</div><small>We use your email to send what you asked for. <a href="https://vigoindustries.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></small></form>';
+  return '<form id="'+id+'" class="lead"><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'<div class="two"><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><label>First name <i>(optional)</i><input name="first" autocomplete="given-name"></label>'+(help?'<label class="full">What do you need help with? <i>(optional)</i><input name="note" placeholder="e.g. my opening is 61 in. wide"></label>':'')+'</div><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><label class="chk"><input type="checkbox" name="pro"> I’m a contractor or designer</label><label class="chk"><input type="checkbox" name="news"> Email me VIGO news and offers</label><div class="formacts"><button class="primary">'+btn+'</button>'+(skip?'<button type="button" class="link" data-act="skiplead">'+skip+'</button>':'')+'</div><small>We use your email to send what you asked for. <a href="https://vigoindustries.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></small></form>';
 }
 function payload(d,source){
   const r=results().slice(0,6);
@@ -366,7 +368,7 @@ root.addEventListener('click',e=>{
 });
 root.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
   if(f.id==='measure'){const m={};Object.entries(d).forEach(([k,v])=>{if(v!=='')m[k]=parseFloat(v)});a.m=m;a.mode='exact';track('fit_check',{measurements:m});if(openMeasure){openMeasure=false;render()}else next();return}
-  leadSent=payload(d,{lead:'quiz_lead_step',lead2:'results_page',help:'help_me_choose'}[f.id]);track('generate_lead',{source:leadSent.source,is_pro:!!d.pro});
+  if(d.website)return;leadSent=payload(d,{lead:'quiz_lead_step',lead2:'results_page',help:'help_me_choose'}[f.id]);track('generate_lead',{source:leadSent.source,is_pro:!!d.pro});sendLead(leadSent);
   if(f.id==='lead'&&flow()[step]==='lead')next();else{helpOpen=false;render()}
 });}
 window.VQ3={init};
