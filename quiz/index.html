@@ -235,7 +235,7 @@ function nearest(){ // closest doors when nothing fits: same space, sorted by ho
 const GUIDE='https://vigoindustries.com/blogs/all/what-size-shower-door-do-i-need-the-measuring-guide';
 const TUBGUIDE='https://vigoindustries.com/blogs/all/how-to-measure-for-a-tub-door-or-bath-screen-free-printable-worksheet';
 const guideUrl=()=>a.space==='tub'?TUBGUIDE:GUIDE;
-const LEAD_ENDPOINT=''; // Google Apps Script web app URL; empty = leads are not sent (demo)
+const LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbxxzCqbDXdhnwTaEx-lsgMb6vuPrQCJfiUuf2M3MeWByI-7IMPhYwZ8xLb24KIcGxSD/exec'; // Google Apps Script web app URL; empty = leads are not sent (demo)
 function sendLead(p){if(!LEAD_ENDPOINT)return;try{fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({page:location.href.split('?')[0]},p))}).catch(()=>{})}catch(e){}}
 const HOLD_CORNER=true; // enclosures on hold until VIGO Operations confirms which ship profitably
 const SALE={label:'January Sale',dates:'Jan 5 – Feb 3',min:25};
