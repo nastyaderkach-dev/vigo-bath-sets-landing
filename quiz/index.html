@@ -86,6 +86,7 @@
 .vq .setb .save{color:#2E7D4F;font-size:13px}.vq .setb .ghost{margin-top:8px}
 .vq output{display:block;font-size:13px;color:#2E7D4F;margin-top:6px}
 .vq .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.vq .cards.scroll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}.vq .cards.scroll>article{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
 .vq .cards .body{padding:16px 18px}.vq .cards h2{font-size:20px}.vq .cards .price{font-size:19px}
 .vq .wide{display:block;margin:16px auto}
 .vq .panel{background:#fff;border:1px solid #000;padding:20px;margin:14px 0;text-align:left}
@@ -110,6 +111,7 @@
  .vq .res .best .im img{min-height:0;aspect-ratio:4/3}
  .vq .res .body{padding:18px 16px}
  .vq .cards{grid-template-columns:1fr}
+ .vq .cards.scroll>article{flex:0 0 82%}
  .vq .trust{grid-template-columns:1fr}
  .vq .sticky{display:flex}
 }
@@ -124,7 +126,7 @@ const SWF={'Matte Black':'Matte_Black.png','Matte Brushed Gold':'Matte_Brushed_G
 const img=(f,w)=>CDN+f+'?width='+(w||700);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const money=x=>'$'+x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-const inch=x=>{if(x==null||isNaN(x))return'';const w=Math.floor(x),f=Math.round((x-w)*8);const fr=['','⅛','¼','⅜','½','⅝','¾','⅞'];return f===8?(w+1)+'':w+(f?fr[f]:'')};
+const inch=x=>{if(x==null||isNaN(x))return'';const w=Math.floor(x),f=Math.round((x-w)*8);const fr=['','⅛','¼','⅜','½','⅝','¾','⅞'];return f===8?(w+1)+'':(w||!f?w:'')+(f?fr[f]:'')};
 const SPACES=[['alcove','Alcove shower','Three walls and a curb or base'],['tub','Bathtub with shower','A shower over a tub'],['corner','Corner shower','Two walls meet in a corner'],['walkin','Walk-in or open shower','One open side, no door']];
 const OPEN={sliding:['Sliding','No swing space needed'],swing:['Swings open','Pivot or hinged; needs room in front'],fixed:['Fixed glass panel','No moving door']};
 const FINS=['Matte Black','Matte Brushed Gold','Chrome','Stainless Steel','Brushed Nickel'];
@@ -190,6 +192,35 @@ function results(){
 }
 
 
+function sizeGap(v){ // inches outside the size this door fits (0 = fits)
+  const m=a.m;
+  if(v.shape){const A=m?m.A:(a.size&&a.size.A),B=m?m.B:(a.size&&a.size.B);if(!(A&&B))return 0;
+    return Math.min(Math.max(Math.abs(v.A-A),Math.abs(v.B-B)),Math.max(Math.abs(v.B-A),Math.abs(v.A-B)))}
+  let lo,hi;if(m){const ws=[m.top,m.middle,m.bottom].filter(x=>x>0);if(!ws.length)return 0;lo=Math.min(...ws);hi=Math.max(...ws)}else if(a.size&&a.size.t){lo=hi=a.size.t}else return 0;
+  let g=0;
+  if(v.panel){const need=v.panel+(a.space==='walkin'?T.walk:0);g=Math.max(0,need-lo)}
+  else g=Math.max(0,v.min-lo,hi-v.max);
+  if(m&&m.height&&v.fam.h)g=Math.max(g,T.margin-(m.height-v.fam.h));
+  return Math.max(0,g);
+}
+function nearLine(v){ // why a closest option is not an exact fit, in the user's numbers
+  const m=a.m,f=v.fam,L=[];let yours='';
+  if(m){const ws=[m.top,m.middle,m.bottom].filter(x=>x>0);if(ws.length)yours=inch(Math.min(...ws))+(Math.max(...ws)-Math.min(...ws)>=0.125?'–'+inch(Math.max(...ws)):'')}else if(a.size&&a.size.t)yours=a.sizeLabel||inch(a.size.t);
+  if(v.shape)L.push('Base '+v.A+' × '+v.B+' in.'+(m&&m.A?'; your walls are '+inch(m.A)+' × '+inch(m.B)+' in.':''));
+  else if(v.panel)L.push('Panel '+v.panel+' in. wide'+(yours?'; your space is '+yours+(m?' in.':''):''));
+  else L.push('Fits openings '+inch(v.min)+'–'+inch(v.max)+' in.'+(yours?'; yours is '+yours+(m?' in.':''):''));
+  if(m&&m.height&&f.h&&m.height-f.h<T.margin)L.push('Door is '+inch(f.h)+' in. tall; needs '+inch(T.margin-(m.height-f.h))+' in. more height.');
+  return '<p class="fit '+(sizeGap(v)?'no':'tight')+'"><b>'+(sizeGap(v)?'Closest size':'Close match')+'</b> '+esc(L.join(' '))+' A VIGO expert can confirm the options.</p>';
+}
+function nearest(){ // closest doors when nothing fits: same space, sorted by how far off the size is, then by answers
+  let cand=V.filter(v=>baseOk(v));
+  if(!cand.length)cand=V.filter(v=>v.fam.space===a.space);
+  const pref=v=>(a.opening&&a.opening!==ANY&&v.fam.opening!==a.opening?4:0)+(a.finish&&a.finish!==ANY&&v.fin!==a.finish?2:0)+(a.glass&&a.glass!==ANY&&v.glass!==a.glass?1:0);
+  const by={};cand.forEach(v=>{(by[v.f]=by[v.f]||[]).push(v)});
+  return Object.values(by).map(list=>{list.sort((x,y)=>sizeGap(x)-sizeGap(y)||pref(x)-pref(y)||x.price-y.price);return{v:list[0],all:list,gap:sizeGap(list[0]),near:true}})
+    .sort((x,y)=>x.gap-y.gap||pref(x.v)-pref(y.v)||x.v.fam.rank-y.v.fam.rank).slice(0,6);
+}
+
 /* ---------- screens (v3) ---------- */
 const GUIDE='https://vigoindustries.com/blogs/all/what-size-shower-door-do-i-need-the-measuring-guide';
 const TUBGUIDE='https://vigoindustries.com/blogs/all/how-to-measure-for-a-tub-door-or-bath-screen-free-printable-worksheet';
@@ -200,7 +231,7 @@ function flow(){
   if(a.space==='tub')s.push('tubtype');
   if(a.space==='corner')s.push('shape');
   if(!(a.space==='tub'&&a.tubType==='free')){s.push('measure');if(a.mode&&a.mode!=='exact')s.push('size');if(a.mode==='exact')s.push('exact');s.push('opening','finish','glass')}
-  s.push('lead','results');return s;
+  if(a.tubType==='free'||results().length)s.push('lead');s.push('results');return s;
 }
 const head=()=>'<header><a class="logo" href="https://vigoindustries.com" target="_blank" rel="noopener"><img alt="VIGO" src="https://vigoindustries.com/cdn/shop/files/Logo_d812d4e1-0207-4a5f-944e-9aee0abcbfd0.png?width=200" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\'VIGO\'}))"></a><span>Shower door finder</span></header>';
 function progress(){const f=flow().filter(x=>!['lead','results'].includes(x));const i=f.indexOf(flow()[step]);if(i<0)return'';return '<div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+f.length+'" aria-valuenow="'+(i+1)+'"><i style="width:'+((i+1)/f.length*100)+'%"></i></div><p class="eyebrow">Step '+(i+1)+' of '+f.length+'</p>'}
@@ -249,7 +280,7 @@ function render(){
   else if(s==='space'){h=progress()+'<h1>What kind of space is it?</h1><p>Choose the layout closest to yours.</p><div class="grid">'+SPACES.map(([k,t,d])=>card(k,t,d,PH[k],a.space===k)).join('')+'</div>'+nav();}
   else if(s==='tubtype'){h=progress()+'<h1>How is your tub installed?</h1><p>Glass doors sit on the tub rim between walls.</p><div class="grid three">'+[['alcove','Between three walls','Standard alcove tub: sliding doors and screens fit'],['oneWall','Wall on one side only','A fixed screen can fit'],['free','Freestanding or clawfoot','No wall to mount glass on']].map(([k,t,d])=>card(k,t,d,null,a.tubType===k,'<span class="ico" aria-hidden="true">'+(k==='free'?'◯':k==='oneWall'?'▕▁':'▕▁▏')+'</span>')).join('')+'</div>'+nav();}
   else if(s==='shape'){h=progress()+'<h1>What shape is your shower base?</h1><p>Look at the base from above.</p><div class="grid">'+[['neo','Neo-angle','Diamond shape, angled front'],['rect','Square or rectangle','Two glass sides meet at a corner']].map(([k,t,d])=>card(k,t,d,null,a.shape===k,'<svg class="shape" viewBox="0 0 100 60" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="'+(k==='neo'?'M25 5H75V35L55 55H25Z':'M25 5H75V55H25Z')+'"/></svg>')).join('')+'</div>'+nav();}
-  else if(s==='measure'){h=progress()+'<h1>Do you have your measurements?</h1><p>Most door returns come down to size. With your numbers we check every door for you.</p><div class="grid three">'+[['exact','Yes, I’ll enter them','We check every door against your space','📏'],['approx','Not yet, pick a size','See doors now and check the exact fit later','≈'],['guide','Show me how to measure','2-minute guide, then pick a size','?']].map(([k,t,d,i])=>card(k,t,d,null,a.mode===k,'<span class="ico" aria-hidden="true">'+i+'</span>')).join('')+'</div>'+nav();}
+  else if(s==='measure'){h=progress()+'<h1>Do you have your measurements?</h1><p>With your numbers we check every door for you.</p><div class="grid three">'+[['exact','Yes, I’ll enter them','We check every door against your space','📏'],['approx','Not yet, pick a size','See doors now and check the exact fit later','≈'],['guide','Show me how to measure','2-minute guide, then pick a size','?']].map(([k,t,d,i])=>card(k,t,d,null,a.mode===k,'<span class="ico" aria-hidden="true">'+i+'</span>')).join('')+'</div>'+nav();}
   else if(s==='size'){const o=sizeOptions();h=progress()+(a.mode==='guide'?guideBox():'')+'<h1>'+(a.space==='corner'?'About what size is the base?':a.space==='tub'?'About how long is the tub?':a.space==='walkin'?'About how long is the shower?':'About how wide is the opening?')+'</h1><p>'+(a.space==='tub'?'Not sure? Most standard bathtubs are about 60 in. long.':a.space==='alcove'?'Wall to wall where the door will go. Not sure? Pick the closest; you can check the exact fit later.':'Pick the closest size; you can check the exact fit later.')+'</p><div class="grid sizes">'+o.map((x,i)=>'<button class="choice size'+(a.sizeLabel===x.label?' sel':'')+'" data-size="'+i+'"><span class="ico" aria-hidden="true">↔</span><b>'+x.label+'</b>'+(x.sub?'<small>'+x.sub+'</small>':'')+'</button>').join('')+'</div>'+nav();}
   else if(s==='exact'){h=progress()+'<h1>Enter your measurements</h1><p>We’ll check every door against them and show only what fits.</p>'+measureForm(false)+nav();}
   else if(s==='opening'){const p=pool('opening');const ks=['sliding','swing','fixed'].filter(k=>p.some(v=>v.fam.opening===k));if(ks.length===1&&!a.opening){a.opening=ks[0];}h=progress()+'<h1>How should the door open?</h1><p>Think about the space in front of your shower.</p><div class="grid">'+ks.map(k=>card(k,OPEN[k][0],OPEN[k][1]+' · '+pl(new Set(p.filter(v=>v.fam.opening===k).map(v=>v.f)).size,'model'),PH[k],a.opening===k)).join('')+'</div>'+nav('No preference');}
@@ -276,20 +307,24 @@ function why(v){const f=v.fam,F=a.m?fit(v,a.m):null,L=[];
   return '<ul class="why">'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';}
 function setBlock(v,i){const s=v.set;if(!s||!(s.sale&&s.save>=SALE.min))return''; // only sets in the January Sale that save $25+: other sets can cost more than the pieces
   const sale=true;
-  return '<div class="setb'+(sale?' on':'')+'">'+(sale?'<p class="eyebrow">Buy the set. Save more.</p>':'<p class="eyebrow">Complete the look</p>')+'<p><b>'+esc(v.fam.name)+' + '+esc(s.what||'matching accessories')+'</b> in '+v.fin+'</p><p class="price"><b>'+money(s.price)+'</b>'+(sale?' <del>'+money(s.sum)+'</del>':'')+'</p>'+(sale?'<p class="save">Save '+money(s.save)+' vs. buying separately · '+SALE.label+', '+SALE.dates+'</p>':'')+'<button class="ghost" data-addset="'+i+'">Add the set to cart</button></div>';}
+  return '<div class="setb'+(sale?' on':'')+'">'+(sale?'<p class="eyebrow">Renovate for less. Buy the set.</p>':'<p class="eyebrow">Complete the look</p>')+'<p><b>'+esc(v.fam.name)+' + '+esc(s.what||'matching accessories')+'</b> in '+v.fin+'</p><p class="price"><b>'+money(s.price)+'</b>'+(sale?' <del>'+money(s.sum)+'</del>':'')+'</p>'+(sale?'<p class="save">Save '+money(s.save)+' vs. buying separately · '+SALE.label+', '+SALE.dates+'</p>':'')+'<button class="ghost" data-addset="'+i+'">Add the set to cart</button></div>';}
 function prodCard(x,i){
   const v=x.cur||x.v,f=v.fam,F=a.m?fit(v,a.m):null;
   const fins=[...new Set(x.all.map(y=>y.fin))];
-  const fitline=F?'<p class="fit '+F.status+'"><b>'+({fits:'✓ Fits your space',tight:'! Tight fit',unknown:'? Check fit',no:'✕ Doesn’t fit'})[F.status]+'</b> '+esc(F.reasons.join(' '))+'</p>':'<button class="link small" data-act="measure">Have a tape measure? Check the exact fit</button>';
+  const fitline=x.near?nearLine(v):F?'<p class="fit '+F.status+'"><b>'+({fits:'✓ Fits your space',tight:'! Tight fit',unknown:'? Check fit',no:'✕ Doesn’t fit'})[F.status]+'</b> '+esc(F.reasons.join(' '))+'</p>':'<button class="link small" data-act="measure">Have a tape measure? Check the exact fit</button>';
   const diff=i>0?[a.opening&&a.opening!==ANY&&f.opening!==a.opening&&OPEN[f.opening][0],a.finish&&a.finish!==ANY&&v.fin!==a.finish&&'In '+v.fin,a.glass&&a.glass!==ANY&&v.glass!==a.glass&&v.glass+' glass'].filter(Boolean).join(' · '):'';
-  return '<article class="'+(i===0?'best':'alt')+'" data-card="'+i+'"><div class="im"><span class="tag">'+(i===0?'Best match':'Also fits')+'</span><img loading="lazy" alt="'+esc(f.name+' in '+v.fin)+'" src="'+img(v.img,i===0?1000:700)+'" onerror="this.onerror=null;this.src=\''+img(PH[v.fin]||PH.hero,700)+'\'"></div><div class="body"><h2>'+esc(f.name)+'</h2>'+(diff?'<p class="diff">Differs: '+diff+'</p>':'')+why(v)+fitline+'<div class="sws" role="group" aria-label="Finish">'+fins.map(fn=>'<button class="swb'+(fn===v.fin?' on':'')+'" data-fin="'+esc(fn)+'" title="'+fn+'" aria-label="'+fn+'"><img alt="" src="'+SW+SWF[fn]+'"></button>').join('')+'</div><p class="price"><b>'+money(v.price)+'</b>'+(v.was>v.price?' <del>'+money(v.was)+'</del>':'')+'</p><div class="acts"><button class="primary" data-add="'+i+'">Add to cart</button><a href="https://vigoindustries.com/products/'+f.handle+'" target="_blank" rel="noopener" data-view="'+i+'">View details</a></div>'+setBlock(v,i)+'<output aria-live="polite"></output></div></article>';
+  return '<article class="'+(i===0&&!x.near?'best':'alt')+'" data-card="'+i+'"><div class="im"><span class="tag">'+(x.near?(x.gap?'Closest size':'Close match'):(i===0?'Best match':'Also fits'))+'</span><img loading="lazy" alt="'+esc(f.name+' in '+v.fin)+'" src="'+img(v.img,i===0?1000:700)+'" onerror="this.onerror=null;this.src=\''+img(PH[v.fin]||PH.hero,700)+'\'"></div><div class="body"><h2>'+esc(f.name)+'</h2>'+(diff?'<p class="diff">Differs: '+diff+'</p>':'')+why(v)+fitline+'<div class="sws" role="group" aria-label="Finish">'+fins.map(fn=>'<button class="swb'+(fn===v.fin?' on':'')+'" data-fin="'+esc(fn)+'" title="'+fn+'" aria-label="'+fn+'"><img alt="" src="'+SW+SWF[fn]+'"></button>').join('')+'</div><p class="price"><b>'+money(v.price)+'</b>'+(v.was>v.price?' <del>'+money(v.was)+'</del>':'')+'</p><div class="acts">'+(x.near?'':'<button class="primary" data-add="'+i+'">Add to cart</button>')+'<a href="https://vigoindustries.com/products/'+f.handle+'" target="_blank" rel="noopener" data-view="'+i+'">View details</a></div>'+(x.near?'':setBlock(v,i))+'<output aria-live="polite"></output></div></article>';
 }
 let R=[],showAll=false,helpOpen=false;
 function trust(){return '<ul class="trust"><li><b>Designed in New York</b>Doors, drains and hardware made to match in the same finish</li><li><b>Ships ready to install</b>Installation by a qualified, licensed professional</li><li><b>Not sure about the size?</b><a href="'+guideUrl()+'" target="_blank" rel="noopener">Measuring guide</a> · <button class="link" data-act="help">Ask a VIGO expert</button></li></ul>'}
 function showResults(){
   R=results();
   if(a.tubType==='free')return '<h1>Thanks'+(leadSent?', '+esc(leadSent.first_name||''):'')+'</h1><p>'+(leadSent?'A VIGO expert will reply to '+esc(leadSent.email)+'.':'Tell us about your bathroom and we’ll help you choose.')+'</p>'+(leadSent?'':leadForm('help','Talk to a VIGO expert','','Send','',true))+'<button class="ghost" data-act="reset">Start over</button>'+debug();
-  if(!R.length)return '<h1>No door fits these answers yet</h1><p>'+(a.m?'Your measurements are outside the sizes we have in stock.':'Try another size or opening.')+' Tell us your sizes and a VIGO expert will help you find an option.</p>'+chips()+(leadSent?'':leadForm('help','Help me choose','','Send','',true))+'<button class="ghost" data-act="reset">Start over</button>'+debug();
+  if(!R.length){R=nearest();track('quiz_no_match',{closest:R.slice(0,3).map(x=>x.v.sku)});
+    return '<p class="eyebrow">Your results</p><h1>We didn’t find an exact fit</h1><p>'+(a.m?'None of the doors in stock fits these exact measurements.':'None of the doors in stock fits this size.')+' Here are the closest options to look at, or tell us your sizes and a VIGO expert will help you choose.</p>'+chips()
+    +(R.length?'<div class="res"><h2 class="sub">Closest options</h2><div class="cards scroll">'+R.map((x,i)=>prodCard(x,i)).join('')+'</div></div>':'')
+    +(leadSent?'<p class="sum">Sent to '+esc(leadSent.email)+'. A VIGO expert will reply by email.</p>':'<div class="inline">'+leadForm('help','Help me choose','Tell us your sizes and what you’re looking for. We’ll reply by email.','Send','',true)+'</div>')
+    +trust()+'<button class="ghost" data-act="reset">Start over</button>'+debug();}
   const shown=showAll?R:R.slice(0,4);
   const stats=a.m?R.reduce((o,x)=>{const s=fit(x.cur||x.v,a.m).status;o[s]=(o[s]||0)+1;return o},{}):null;
   let h='<p class="eyebrow">Your results</p><h1>Your best matches</h1>'+chips()+'<p class="sum">'+R.length+' model'+(R.length===1?'':'s')+' in stock fit'+(R.length===1?'s':'')+' your answers'+(stats?' · '+(stats.fits||0)+' fit exactly, '+(stats.tight||0)+' tight':'')+(leadSent?' · Sent to '+esc(leadSent.email):'')+'</p>';
