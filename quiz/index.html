@@ -85,6 +85,7 @@
 .vq .setb .eyebrow{margin:0 0 6px;color:#000}.vq .setb p{margin:4px 0;color:#000;font-size:14px}.vq .setb .price{font-size:18px}
 .vq .setb .save{color:#2E7D4F;font-size:13px}.vq .setb .ghost{margin-top:8px}
 .vq output{display:block;font-size:13px;color:#2E7D4F;margin-top:6px}
+.vq .peek{margin-top:28px;text-align:left}.vq .peekgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vq .peekcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:1px solid #e5e2dd;padding:0 0 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}.vq .peekcard .ph{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#F8F7F5}.vq .peekcard img{width:100%;height:100%;object-fit:cover;display:block}.vq .peekcard b,.vq .peekcard small{padding:0 12px}.vq .peekcard small{color:#666}
 .vq .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 .vq .cards.scroll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}.vq .cards.scroll>article{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
 .vq .cards .body{padding:16px 18px}.vq .cards h2{font-size:20px}.vq .cards .price{font-size:19px}
@@ -111,6 +112,7 @@
  .vq .res .best .im img{min-height:0;aspect-ratio:4/3}
  .vq .res .body{padding:18px 16px}
  .vq .cards{grid-template-columns:1fr}
+ .vq .peekgrid{grid-template-columns:repeat(2,1fr)}
  .vq .cards.scroll>article{flex:0 0 82%}
  .vq .trust{grid-template-columns:1fr}
  .vq .sticky{display:flex}
@@ -280,6 +282,12 @@ function measureForm(compact){
 function leadForm(id,title,sub,btn,skip,help){
   return '<form id="'+id+'" class="lead"><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'<div class="two"><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><label>First name <i>(optional)</i><input name="first" autocomplete="given-name"></label>'+(help?'<label class="full">What do you need help with? <i>(optional)</i><input name="note" placeholder="e.g. my opening is 61 in. wide"></label>':'')+'</div><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><label class="chk"><input type="checkbox" name="pro"> I’m a contractor or designer</label><label class="chk"><input type="checkbox" name="news"> Email me VIGO news and offers</label><div class="formacts"><button class="primary">'+btn+'</button>'+(skip?'<button type="button" class="link" data-act="skiplead">'+skip+'</button>':'')+'</div><small>We use your email to send what you asked for. <a href="https://vigoindustries.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></small></form>';
 }
+function peek(){ // photos of the top matches under the email form, so people see what they get
+  const r=results().slice(0,4);if(!r.length)return '';
+  return '<div class="peek"><h2 class="sub">Your top matches</h2><div class="peekgrid">'+r.map(x=>{const v=x.v,f=v.fam,F=a.m?fit(v,a.m):null;
+    return '<button type="button" class="peekcard" data-act="skiplead" aria-label="See '+esc(f.name)+'"><span class="ph"><img loading="lazy" alt="'+esc(f.name+' in '+v.fin)+'" src="'+img(v.img,500)+'" onerror="this.onerror=null;this.src=\''+img(PH[v.fin]||PH.hero,500)+'\'"></span><b>'+esc(f.name)+'</b><small>'+(F&&F.status==='tight'?'Tight fit · ':'')+v.fin+' · '+money(v.price)+'</small></button>'}).join('')+'</div>'
+    +(results().length>4?'<p class="note">+ '+(results().length-4)+' more on the next page</p>':'')+'</div>';
+}
 function payload(d,source){
   const r=results().slice(0,6);
   return {source,email:d.email,first_name:d.first||'',note:d.note||'',marketing_consent:!!d.news,is_pro:!!d.pro,
@@ -300,7 +308,7 @@ function render(){
   else if(s==='opening'){const p=pool('opening');const ks=['sliding','swing','fixed'].filter(k=>p.some(v=>v.fam.opening===k));if(ks.length===1&&!a.opening){a.opening=ks[0];}h=progress()+'<h1>How should the door open?</h1><p>Think about the space in front of your shower.</p><div class="grid">'+ks.map(k=>card(k,OPEN[k][0],OPEN[k][1]+' · '+pl(new Set(p.filter(v=>v.fam.opening===k).map(v=>v.f)).size,'model'),PH[k],a.opening===k)).join('')+'</div>'+nav('No preference');}
   else if(s==='finish'){const p=pool('finish');const ks=FINS.filter(k=>p.some(v=>v.fin===k));h=progress()+'<h1>Which finish?</h1><p>Match your faucet and towel bar. Every finish comes with matching drains and bath hardware.</p><div class="grid">'+ks.map(k=>card(k,k,pl(p.filter(v=>v.fin===k).length,'option'),PH[k],a.finish===k,'<img class="sw" alt="" src="'+SW+SWF[k]+'">')).join('')+'</div>'+nav('No preference');}
   else if(s==='glass'){const p=pool('glass');const ks=Object.keys(GLASS).filter(k=>p.some(v=>v.glass===k));h=progress()+'<h1>What kind of glass?</h1><p>Choose how much you want to see through.</p><div class="grid">'+ks.map(k=>card(k,k,GLASS[k],PH[k],a.glass===k)).join('')+'</div>'+nav('No preference');}
-  else if(s==='lead'){const n=results().length;h=(a.tubType==='free'?'<h1>Glass doors need a wall to mount on</h1><p>A freestanding tub has no wall for a door or screen. Tell us about your bathroom and a VIGO expert will suggest options, such as a walk-in shower with a fixed screen.</p>'+leadForm('lead','Talk to a VIGO expert','','Send','Start over',true):'<p class="eyebrow">Almost done</p><h1>'+n+' door'+(n===1?'':'s')+' fit your '+SPACEWORD[a.space]+'</h1><p>Want a copy? We’ll email your matches'+(a.m?', your fit report':'')+' and the measuring guide, so you can check with your installer.</p>'+leadForm('lead','Email me my matches','','Show my matches','Skip, just show my matches'));}
+  else if(s==='lead'){const n=results().length;h=(a.tubType==='free'?'<h1>Glass doors need a wall to mount on</h1><p>A freestanding tub has no wall for a door or screen. Tell us about your bathroom and a VIGO expert will suggest options, such as a walk-in shower with a fixed screen.</p>'+leadForm('lead','Talk to a VIGO expert','','Send','Start over',true):'<p class="eyebrow">Almost done</p><h1>'+n+' door'+(n===1?'':'s')+' fit your '+SPACEWORD[a.space]+'</h1><p>Want a copy? We’ll email your matches'+(a.m?', your fit report':'')+' and the measuring guide, so you can check with your installer.</p>'+leadForm('lead','Email me my matches','','Show my matches','Skip, just show my matches')+peek());}
   else if(s==='results')h=showResults();
   root.innerHTML=head()+'<main><section tabindex="-1">'+h+'</section></main>';
   root.querySelector('section').focus({preventScroll:true});window.scrollTo(0,0);
